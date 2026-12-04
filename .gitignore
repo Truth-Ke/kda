@@ -2,8 +2,7 @@ data/
 outputs/
 runs/
 profile/
-*.ncu-rep
-*.nsys-rep
+profile-artifacts/
 *.sqlite
 __pycache__/
 *.py[cod]
@@ -12,3 +11,5 @@ __pycache__/
 build/
 dist/
 *.egg-info/
+
+.vscode

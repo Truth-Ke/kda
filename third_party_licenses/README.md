@@ -1,13 +1,10 @@
 # Third-Party License Texts
 
-These files are verbatim copies of the license files published by the upstream
-projects identified in `../THIRD_PARTY_NOTICES.md`. The source revision for each
-copy is recorded there.
+This fork distributes no third-party source code inside the KDA repository.
+The only external component is the `MetaX-KernelWiki` Git submodule at
+`skills/MetaX-KernelWiki`, which carries its own `LICENSE` and `NOTICE`
+(MIT, Copyright (c) 2026 MetaX KernelWiki contributors).
 
-- `MIT-hanlab.txt`: KernelWiki and ncu-report-skill
-- `MIT-DeepGEMM.txt`: DeepGEMM
-- `BSD-3-Clause-CUTLASS.txt`: NVIDIA CUTLASS
-- `BSD-3-Clause-PyTorch.txt`: PyTorch
-- `Apache-2.0-FlashInfer.txt`: FlashInfer, including its upstream component summary
-- `Apache-2.0-SGLang.txt`: SGLang
-- `Apache-2.0-vLLM.txt`: vLLM
+The verbatim NVIDIA artifact licenses that accompanied the removed
+`KernelWiki` and `ncu-report-skill` submodules are intentionally not kept
+here. See `../THIRD_PARTY_NOTICES.md`.

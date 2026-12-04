@@ -1,50 +1,157 @@
-# Agent Flow
+# Agent Flow — MetaX Kernel Work
 
-Kernel Design Agents is a repeatable loop for agent-driven implementation work. The loop is useful when a task needs both exploration and evidence-based promotion decisions.
+KDA MetaX is a repeatable loop for agent-driven MetaX MACA kernel work: explore
+the task and the knowledge base, implement, validate, measure, decide and
+record. The loop is guidance, not a mechanical state machine; the three hard
+constraints below always apply.
 
-## Principle
+## Hard Constraints
 
-Keep the reusable workflow separate from the task workspace. This repository explains the flow. The task workspace owns code, tests, datasets, benchmark scripts, private rules, and generated artifacts.
+1. **Correctness first.** A candidate that fails its correctness matrix never
+   promotes.
+2. **Comparable benchmark only.** A performance claim requires the same source,
+   build command, binary, environment and workload; otherwise it is reported as
+   not comparable.
+3. **Evidence before knowledge.** Nothing becomes "verified knowledge" without
+   recorded evidence. Wiki write-back is a separate, reviewed step.
 
-MLSys-style benchmark work is one possible application of this loop. The same flow can also be used for compiler passes, runtime kernels, infrastructure changes, or other performance-sensitive tasks.
+## Loop
 
-## Minimal Loop
+```text
+Task Contract
+      |
+      v
+Inspect workspace + query MetaX-KernelWiki
+      |
+      v
+Probe environment (scripts/kda.py probe)
+      |
+      v
+Inspect baseline
+      |
+      v
+docs/draft.md  ->  docs/plan.md
+      |
+      v
+Implement candidate
+      |
+      v
+Build (scripts/kda.py run --stage build)
+      |
+      v
+Correctness (scripts/kda.py run --stage validate)
+      |
+      v
+Benchmark (scripts/kda.py run --stage benchmark)
+      |
+      v
+Profile when needed (scripts/kda.py profile)
+      |
+      v
+Keep / Revise / Reject
+      |
+      v
+Record evidence
+      |
+      v
+Promote validated knowledge (reviewed)
+```
 
-1. Define the task contract.
-2. Let the agent inspect the local workspace.
-3. Make the agent write `docs/draft.md`.
-4. Convert the draft into an executable plan.
-5. Implement the first candidate.
-6. Validate correctness.
-7. Measure the target metric when applicable.
-8. Record evidence and decide whether to keep, revise, or reject the candidate.
-9. Repeat until the promotion criteria are met or the remaining blockers are explicit.
+The agent may reorder research, decide whether profiling is needed, explore
+several directions in parallel or specialize by shape. Only the three hard
+constraints are fixed.
 
 ## Task Contract
 
-Each task should state:
+Each task workspace states:
 
-- Objective.
-- Inputs and outputs.
-- Correctness requirements.
-- Constraints on implementation language, dependencies, APIs, or deployment.
-- Validation command.
-- Evaluation command, if different from validation.
-- Promotion criteria.
+- `task`: name and objective.
+- `target`: `platform: metax`, `chip`, `sdk_version: detect`,
+  `compiler_version: detect`.
+- `kernel`: operator, language (`cuda_cpp`, `mctlass`, `triton`, `tilelang`),
+  dtype, layouts, workloads.
+- `commands`: exact build, validate, benchmark and optional diagnose commands.
+- `acceptance`: correctness requirement, benchmark requirement, optional
+  performance target, regression policy.
 
-## Evidence Records
+`platform` and `language` are independent dimensions: the same MetaX backend
+runs mcTlass, mcTriton or TileLang tasks; their build commands come from the
+task, not from a new backend.
 
-Use simple files in the task workspace:
+## Draft and Plan
 
-- `docs/draft.md` for the first plan draft.
-- `docs/plan.md` for the executable plan.
-- `benchmark.csv` or another tabular log for measurable results.
-- `candidates.jsonl` for candidate names, parent links, and status.
-- `profile/` for profiler output or report summaries.
-- `runs/` or `outputs/` for generated artifacts.
+- `docs/draft.md`: baseline state, validation path, risks/unknowns, ranked
+  candidate directions, first steps, exact commands, evidence required to
+  promote/revise/reject.
+- `docs/plan.md`: the executable plan with frozen semantics, shapes,
+  tolerances, measurement method, gates and thresholds.
 
-The exact format is less important than consistency. A future reader should be able to reconstruct what changed, what was measured, and why a candidate was promoted.
+Do not edit operator code before the draft exists; do not freeze thresholds
+after seeing candidate data.
+
+## Evidence and Failure Classification
+
+Every run writes into `runs/<run_id>/`:
+
+```text
+runs/<run_id>/
+├── environment.json     # from scripts/kda.py probe
+├── command.json         # per stage, written by command_runner
+├── artifacts.json       # per stage, when --artifact/--expect-json is used
+├── stdout.log           # per stage
+├── stderr.log           # per stage
+├── correctness.json     # task-produced, full-output comparison
+├── benchmark.json       # task-produced, with raw samples
+└── profile/
+    ├── raw/             # tool raw output
+    ├── profile.log
+    ├── profile.json     # status / returncode / message
+    └── summary.md
+```
+
+`kda.py run --expect-json <path>` parses a declared JSON artifact and records
+its sha256/size in the stage's `artifacts.json`; a missing or malformed file
+fails the stage with exit 5. `--artifact <path>` records any produced file
+(binary, log, build manifest) the same way. Relative paths resolve against
+`--cwd`. Declare the evidence the task contract promises; do not rely on the
+command's exit code alone.
+
+| Class | Examples | Handling |
+| --- | --- | --- |
+| ENV | SDK path, device invisible, missing library | fix environment; do not optimize |
+| BUILD | compile, link, ABI | locate the build problem |
+| LOAD | extension import | check Python/Torch/ABI |
+| RUNTIME | crash, hang, OOM, trap | fix the runtime error first |
+| CORRECTNESS | numeric or boundary error | fix correctness before timing |
+| PERF | no improvement or regression | re-analyze; record the decision |
+| PROFILE | permission, RPC, counter failure | record; do not misjudge the kernel |
+
+## Candidate Record
+
+`candidates.jsonl` keeps one record per candidate with at least:
+
+```json
+{
+  "candidate_id": "candidate_001",
+  "parent": "baseline",
+  "source_hash": "sha256:...",
+  "platform": "metax",
+  "chip": "C500",
+  "sdk_version": "...",
+  "compiler_version": "...",
+  "language": "mctlass",
+  "build_command": "...",
+  "correctness": "pass",
+  "benchmark_run": "run_001",
+  "profile_run": "profile_001",
+  "decision": "keep",
+  "reason": "..."
+}
+```
 
 ## Promotion Rule
 
-Promote a candidate only when it satisfies the task contract and has evidence that it improves or preserves the target metric. If a candidate is rejected, record the reason instead of silently discarding it.
+Promote only when the candidate satisfies the task contract and has evidence
+that it improves or preserves the target metric. Record rejected candidates
+with their reason. A newer implementation does not automatically supersede an
+older one: scope the comparison by chip, dtype, shape, SDK and test coverage.

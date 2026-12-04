@@ -1,31 +1,59 @@
 # Contributing
 
-We welcome outside contributions to Kernel Design Agents through GitHub issues and pull requests.
+We welcome contributions to KDA MetaX through GitHub issues and pull requests.
+For substantial changes to the workflow, backend or evidence rules, open an
+issue first so the scope can be discussed. Keep changes focused, use English
+for repository-facing content, and include validation or evidence relevant to
+the change.
 
-For substantial changes to KDA itself, open an issue first so the proposed scope and approach can be discussed. Kernel wishlist submissions can go directly to a pull request as described below. Keep changes focused, use English for repository-facing content, and include any validation or supporting evidence relevant to the change.
+## Scope
 
-## Kernel Wishlist Submissions
+- This repository owns the MetaX workflow, the platform backend, the CLI and
+  the evidence rules. Operator source, datasets, benchmark logs and candidate
+  artifacts belong to external task workspaces, not to this repository.
+- NVIDIA-only skills, export tooling, architecture targets and benchmark
+  wishlists are out of scope for this fork.
+- The only knowledge source is the `skills/MetaX-KernelWiki` submodule. Do not
+  copy or rebuild Wiki content here.
+- Backend changes must keep `PATH`, `LD_LIBRARY_PATH`, `MACA_PATH`, `CUCC_PATH`
+  and `CUDA_PATH` merge-safe and must not fabricate profiling evidence.
 
-Submit kernel optimization requests directly as pull requests (PRs) targeting `wishlist`; no issue is required. Follow the [submission guide](https://github.com/NVlabs/kda/tree/wishlist#submit), copy the example into `requests/<github-username>-<kernel-name>/`, and keep the request details in that directory's `README.md`. Enter your fork and branch on the [submission page](https://nvlabs.github.io/kda/#submit) to open the correct comparison with the [wishlist template](.github/PULL_REQUEST_TEMPLATE/wishlist.md), which asks for the request directory, a short summary, and target hardware. An existing discussion link is optional. The wishlist currently supports NVIDIA B200 and B300 GPUs only.
+## Validation
 
-If you have an idea or need help preparing the files, [discuss a kernel idea](https://github.com/NVlabs/kda/issues/new?title=%5Bwishlist%5D%20). Complete files and benchmark results are optional for that discussion. Merging a wishlist PR records the request; optimization progress and result links are tracked on the original PR.
+Run the unit tests before opening a pull request:
 
-The wishlist PR template and issue chooser settings are maintained on `main`; website changes belong on `pages`.
+```bash
+python3 -m unittest discover -s tests
+```
+
+A backend change should also be validated on a real MetaX environment with
+`python3 scripts/kda.py probe --platform metax --output <path>` and, when
+relevant, one `run`/`profile` invocation. Record the environment in the pull
+request description.
 
 ## Licensing
 
-By submitting a contribution, you agree that it may be distributed under the applicable terms in [LICENSE](LICENSE):
+By submitting a contribution, you agree that it may be distributed under the
+applicable terms in [LICENSE](LICENSE):
 
-- Documentation, prompts, skills-style content, and assets are licensed under CC-BY-4.0.
+- Documentation, prompts, skills-style content, and assets are licensed under
+  CC-BY-4.0.
 - Source code is licensed under Apache-2.0.
 
-Third-party material must retain its original license and attribution information and must be documented in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) when it is distributed with this project.
+Third-party material must retain its original license and attribution and must
+be documented in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) when it is
+distributed with this project. The `MetaX-KernelWiki` submodule keeps its own
+MIT license and is not relicensed by this repository.
 
-This project uses the Developer Certificate of Origin (DCO), not a Contributor License Agreement (CLA).
+This project uses the Developer Certificate of Origin (DCO), not a Contributor
+License Agreement (CLA).
 
 ## Signing Off Your Work
 
-All contributors must sign off each commit. The sign-off certifies that the contribution is your original work, that you have the right to submit it under the applicable open-source license, or that another person who made the same certification provided it to you.
+All contributors must sign off each commit. The sign-off certifies that the
+contribution is your original work, that you have the right to submit it under
+the applicable open-source license, or that another person who made the same
+certification provided it to you.
 
 Use the `--signoff` or `-s` option when creating commits:
 

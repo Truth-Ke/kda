@@ -1,103 +1,145 @@
-# Kernel Design Agents
+# KDA MetaX
 
-Kernel Design Agents (KDA) is an agent-centric workflow for using coding agents to research, implement, verify, and iterate on performance-sensitive CUDA kernel tasks.
+Kernel Design Agents for MetaX MACA GPUs. This repository is a direct fork of
+[NVlabs/kda](https://github.com/NVlabs/kda) at
+`acdd79343c5e9d0c7cb96289f26fd3f1051ce785`, adapted in place into a MetaX
+kernel optimization workflow. NVIDIA-only skills, export tooling and hardware
+targets have been removed; the shared workflow, evidence rules and promotion
+decisions remain.
 
-This repository documents an early research prototype and remains under active development. Community feedback and contributions are welcome. If you are interested in HAN Lab Mafia's solutions ranking #1–3 on tracks at the MLSys Kernel Contest, see [mit-han-lab/mlsys2026-flashinfer-contest](https://github.com/mit-han-lab/mlsys2026-flashinfer-contest) for performance evaluation and reproduction.
+## What this repository owns
 
-## Contents
+| Component | Responsibility |
+| --- | --- |
+| KDA workflow | Task Contract, draft → plan, implementation loop, evidence, Candidate Keep/Revise/Reject |
+| Platform backend | Device/SDK/tool identification, safe environment preparation, profiling dispatch (`scripts/platforms/`) |
+| Knowledge source | [MetaX-KernelWiki](https://github.com/Truth-Ke/MetaX-KernelWiki) as a pinned Git submodule at `skills/MetaX-KernelWiki` |
 
-| Path | Purpose |
-|---|---|
-| `docs/agent-flow.md` | Minimal end-to-end KDA workflow. |
-| `prompts/README.md` | How to use prompt templates. |
-| `prompts/basic-flow.md` | Generic starter prompt for a new task. |
-| `CLAUDE.md` | Repository-facing agent instructions. |
-| `CONTRIBUTING.md` | Contribution process and DCO sign-off requirements. |
-| `THIRD_PARTY_NOTICES.md` | Third-party component and license disclosures. |
-| `third_party_licenses/` | Verbatim upstream license files for distributed third-party components. |
+Task workspaces live outside this repository, as in upstream KDA. The companion
+sample workspaces for this checkout live in the sibling `metax-tasks/`
+directory; their runs, builds and profile artifacts never enter this
+repository. KDA does not embed a second workflow, a second knowledge base or a
+plugin framework.
 
-## Community Kernel Wishlist
-
-Have a kernel that needs optimization? [Submit a request](https://github.com/NVlabs/kda/tree/wishlist#submit) directly as a pull request to `wishlist`, with a reproducible definition, representative workloads, and your best-known baseline implementation. No issue is required. The community wishlist currently supports NVIDIA B200 and B300 GPUs only.
-
-[Browse and upvote requests](https://github.com/NVlabs/kda/pulls?q=is%3Apr%20base%3Awishlist), [discuss an idea](https://github.com/NVlabs/kda/issues/new?title=%5Bwishlist%5D%20) if you need help preparing the files, or visit the [project website](https://nvlabs.github.io/kda/). Keep request details in `requests/<github-username>-<kernel-name>/README.md` and use the [wishlist PR template](.github/PULL_REQUEST_TEMPLATE/wishlist.md) for the short description. Merging records the request, while optimization progress and result links remain on the original pull request. Website source lives on `pages`; the PR template and issue chooser settings are maintained on `main`.
-
-## Getting Started
-Install the agent workflow dependencies before starting the agent session:
+## Quick start
 
 ```bash
-git clone --recurse-submodules https://github.com/mit-han-lab/kernel-design-agents.git
-cd kernel-design-agents
+# 1. Initialize the knowledge submodule
+git submodule update --init --recursive
 
-# link skills
+# 2. Make the Wiki skill discoverable by Claude Code (optional but recommended)
 mkdir -p ~/.claude/skills
-ln -s "$(pwd)/skills/ncu-report-skill" ~/.claude/skills/ncu-report-skill
-ln -s "$(pwd)/skills/KernelWiki" ~/.claude/skills/KernelWiki
+ln -s "$(pwd)/skills/MetaX-KernelWiki" ~/.claude/skills/MetaX-KernelWiki
 
-# or clone the independently licensed ncu skill directly
-mkdir -p ~/.claude/skills && cd ~/.claude/skills
-git clone https://github.com/mit-han-lab/ncu-report-skill.git
+# 3. Identify the environment
+python3 scripts/kda.py probe --platform metax --output runs/run_001/environment.json
+
+# 4. Execute Task Contract stages (exact commands come from the task)
+python3 scripts/kda.py run --platform metax --stage build \
+  --log-dir runs/run_001/build -- bash -c 'make clean && make'
+python3 scripts/kda.py run --platform metax --stage validate \
+  --log-dir runs/run_001/validate \
+  --expect-json runs/run_001/correctness.json \
+  -- <task validate command>
+python3 scripts/kda.py run --platform metax --stage benchmark \
+  --log-dir runs/run_001/benchmark \
+  --expect-json runs/run_001/benchmark.json \
+  -- <task benchmark command>
+
+# 5. Collect profiling evidence when needed
+python3 scripts/kda.py profile --platform metax --tool mctracer \
+  --output-dir runs/run_001/profile -- bash benchmark.sh
 ```
 
-Use KernelWiki from this repository's pinned submodule. A direct upstream
-checkout may contain artifact snapshots governed by additional terms that are
-omitted from this distribution.
+Exit codes: `0` success, `2` usage, `3` environment/problem or profiling
+unavailable, `4` profiling tool failure, `5` a declared evidence artifact is
+missing or not valid JSON; `run` returns the executed command's exit code
+unchanged (a failing command wins over an evidence failure).
 
-## Submodules
-
-The following third-party projects are included as Git submodules. The source URLs and revisions below are intentional and match the gitlinks recorded in this repository.
-
-| Path | Source | Pinned revision | License |
-|---|---|---|---|
-| `skills/KernelWiki` | [mit-han-lab/KernelWiki](https://github.com/mit-han-lab/KernelWiki.git) | Based on [`76d27b56f804e7e7295d4c570e1e5d7eef4b0a75`](https://github.com/mit-han-lab/KernelWiki/commit/76d27b56f804e7e7295d4c570e1e5d7eef4b0a75), with the repository-maintained release sanitization recorded by the gitlink | MIT for original material; embedded artifacts retain their upstream terms; restricted CuTe DSL artifacts are omitted |
-| `skills/ncu-report-skill` | [mit-han-lab/ncu-report-skill](https://github.com/mit-han-lab/ncu-report-skill.git) | [`d1887948c7d53690cfe6605f59c1329b8a1c6bb5`](https://github.com/mit-han-lab/ncu-report-skill/commit/d1887948c7d53690cfe6605f59c1329b8a1c6bb5) | MIT |
-
-These submodules are not covered by this repository's first-party license. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for the applicable license text and additional details.
-
-Install the `humanize` Claude Code plugin from the Claude Code plugin UI:
+## Repository layout
 
 ```text
-/plugin marketplace add PolyArch/humanize
-/plugin install humanize@PolyArch
+kda/
+├── README.md
+├── CLAUDE.md
+├── LICENSE                  # upstream mixed license, retained
+├── CONTRIBUTING.md
+├── .gitmodules              # MetaX-KernelWiki only
+├── docs/
+│   ├── agent-flow.md        # the MetaX task loop and hard constraints
+│   └── metax-platform.md    # environment, backend, build, benchmark, profiling rules
+├── prompts/
+│   ├── README.md
+│   └── basic-flow.md        # MetaX task prompt
+├── skills/
+│   └── MetaX-KernelWiki/    # pinned submodule, the only knowledge source
+├── scripts/
+│   ├── kda.py               # CLI: probe / run / profile
+│   ├── command_runner.py    # command execution + evidence logging
+│   └── platforms/
+│       ├── __init__.py      # get_backend factory
+│       ├── base.py          # PlatformBackend Protocol + value types
+│       └── metax.py         # the only backend implementation
+└── tests/
+    └── test_metax_backend.py
 ```
 
-## Minimal Flow
+## Task Contract
 
-1. Create a separate implementation workspace for the target task.
-2. Define the task contract: objective, constraints, validation command, and promotion criteria.
-3. Start an agent session in the implementation workspace.
-4. Give the agent `prompts/basic-flow.md`, filled in with the task-specific details.
-5. Ask the agent to write a short plan draft to `docs/draft.md` in the implementation workspace.
-6. Convert the draft into an executable plan, either manually or with a planning tool such as Humanize.
-7. Implement in small iterations, verifying after each meaningful change.
-8. Record candidates, benchmark or evaluation results, profiling evidence, and final promotion decisions.
+Each task workspace carries a contract like:
 
-The workflow is intentionally independent of any single benchmark harness or hardware target. A downstream task can add its own evaluator, datasets, profiling tools, and domain-specific references.
+```yaml
+task:
+  name: mctlass-gemm-single-card
+  objective: reproduce and evaluate a MetaX GEMM implementation
 
-Validated CuTe candidates can be [exported as Hugging Face kernels](docs/huggingface-export.md).
+target:
+  platform: metax
+  chip: C500
+  sdk_version: detect
+  compiler_version: detect
 
-## Recommended Workspace Layout
+kernel:
+  operator: GEMM
+  language: mctlass
+  dtype: bf16
+  layouts: []
+  workloads: []
 
-Use this repository as reference material, then do implementation work elsewhere:
+commands:
+  build: "<exact build command>"
+  validate: "<exact correctness command>"
+  benchmark: "<exact benchmark command>"
+  diagnose: "<optional diagnostic command>"
 
-```text
-task-workspace/
-  docs/
-    draft.md
-    plan.md
-  runs/
-  outputs/
-  profile/
-  benchmark.csv
-  candidates.jsonl
+acceptance:
+  correctness: required
+  benchmark: required
+  performance_target: "<optional measurable target>"
+  regression_policy: "<task-specific policy>"
 ```
 
-The exact files can change by domain. The important rule is that the agent records enough context for another engineer to understand what was tried, what passed validation, and why the final candidate was selected.
+The backend fills `sdk_version` and `compiler_version` via `probe`; the task
+owns the three commands. See `docs/agent-flow.md` for the loop,
+`docs/metax-platform.md` for platform rules and `prompts/basic-flow.md` for the
+agent entry prompt.
 
-## Contributing
+## Status and limitations
 
-This project accepts outside contributions under the Developer Certificate of Origin process. See [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request.
+- The first version supports one platform (`metax`) and the CUDA-compatible
+  C/C++ path (`cucc`); mcTlass, mcTriton and TileLang remain task-level
+  choices with their own build commands.
+- `mcTracer` collection requires a reachable tracer RPC endpoint; when it is
+  unavailable the CLI records `failed` and never blocks correctness or
+  benchmark evidence.
+- `mcProfiler` is reported as `manual_required` unless a version-specific
+  collection interface is configured; no metrics are fabricated.
+- Sample operator work and its final evidence live in the external
+  `metax-tasks/` workspace, not in this repository.
 
-## License
+## License and attribution
 
-Except for the third-party submodules identified above, first-party documentation, prompts, skills-style content, and assets are licensed under the [Creative Commons Attribution 4.0 International License](LICENSE), and first-party source code is licensed under the [Apache License 2.0](LICENSE).
+This fork retains the upstream mixed license (source: Apache-2.0,
+documentation/skills: CC-BY-4.0) and the original NVIDIA copyright notices for
+inherited code. The `MetaX-KernelWiki` submodule carries its own MIT license.
+See [LICENSE](LICENSE) and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

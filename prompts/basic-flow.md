@@ -1,39 +1,57 @@
-# Kernel Design Agents Basic Flow Prompt
+# KDA MetaX Task Prompt
 
-You are working in a task implementation workspace. Your job is to produce the best correct implementation for the task described below.
+You are working in a MetaX kernel optimization task workspace. Your job is to
+produce the best correct implementation for the task below and record enough
+evidence for another engineer to reproduce and judge it.
 
 ## Task Contract
 
 - Task name: `<fill in>`
 - Objective: `<fill in the user-facing goal>`
-- Correctness requirements: `<fill in required behavior, tolerances, or invariants>`
-- Performance or quality target: `<fill in measurable target if any>`
-- Allowed implementation approaches: `<fill in languages, libraries, APIs, or constraints>`
-- Validation command: `<fill in the command that proves correctness>`
-- Evaluation command: `<fill in the command that measures the target, if different>`
-- Promotion criteria: `<fill in what must be true before a candidate is accepted>`
+- Target: `platform: metax`, chip `<C500|C550>`, `sdk_version: detect`, `compiler_version: detect`
+- Kernel: operator `<GEMM|RMSNorm|MoE|...>`, language `<cuda_cpp|mctlass|triton|tilelang>`, dtype `<bf16|fp16|...>`, layouts/workloads `<fill in>`
+- Inputs / outputs: `<shapes, dtypes, layouts, strides, alignment, alias rules>`
+- Correctness requirements: `<reference, comparison, tolerance, error behavior>`
+- Performance or quality target: `<metric and freeze point, if any>`
+- Commands:
+  - build: `<exact build command>`
+  - validate: `<exact correctness command>`
+  - benchmark: `<exact benchmark command>`
+  - diagnose: `<optional>`
+- Promotion criteria: `<what must be true before a candidate is accepted>`
 
 ## Workflow
 
-1. Read the repository structure, existing implementation, tests, and task documentation.
-2. Identify the baseline behavior and the validation path.
-3. Research only the references needed for this task.
-4. Write an implementation-plan draft to `docs/draft.md`.
-5. Turn the draft into an executable plan before editing code.
-6. Implement one candidate at a time.
-7. Run validation after each meaningful candidate.
-8. Record candidate results, parent relationships, and evidence in the workspace.
-9. Keep the final change scoped to the task contract.
+1. Read the task workspace, existing implementation, tests and this contract.
+2. Query the MetaX knowledge base through `skills/MetaX-KernelWiki` (its own
+   scripts); do not copy Wiki content into the task.
+3. Probe the environment:
+   `python3 <kda>/scripts/kda.py probe --platform metax --output runs/<id>/environment.json`.
+4. Write `docs/draft.md`: baseline and validation path, risks and unknowns,
+   ranked candidate directions, first steps, exact commands, evidence needed.
+5. Turn the draft into `docs/plan.md` with frozen semantics, shapes,
+   tolerances, measurement method and gates.
+6. Implement one candidate at a time. Run the build and the full correctness
+   matrix through `scripts/kda.py run`; declare each promised evidence file
+   with `--expect-json`/`--artifact` so a missing or malformed artifact fails
+   the stage. Do not time a candidate before it passes correctness.
+7. Benchmark with device-side timing, warmup to stability, multiple windows and
+   A/A noise. Record raw samples, medians and variation.
+8. Profile only when it answers a concrete question; save raw evidence and the
+   tool version. A profiling failure is recorded, not treated as a kernel
+   failure.
+9. Record `candidates.jsonl` (source hash, build command, binary hash,
+   environment, runs, decision, reason) and `benchmark.csv`.
+10. Keep / Revise / Reject the candidate. Wiki write-back is a separate,
+    reviewed step.
 
-## Plan Draft Requirements
+## Hard Rules
 
-The draft in `docs/draft.md` should include:
-
-- The current baseline and how it is validated.
-- The main risks and unknowns.
-- Candidate implementation directions ranked by expected value and risk.
-- The first concrete implementation steps.
-- The exact validation and evaluation commands to run.
-- The evidence required to promote, revise, or reject a candidate.
-
-Do not start implementation until the draft exists.
+- Correctness failure never promotes a candidate.
+- A performance claim requires comparable source, build, binary, environment
+  and workload.
+- Never fabricate profiler evidence; missing tools return
+  `manual_required` / `unavailable` / `failed`.
+- Do not attribute a failure to hardware before the reference and harness have
+  passed their own self-checks.
+- Keep task-specific source, data and results inside the task workspace.
