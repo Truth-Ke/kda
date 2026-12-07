@@ -1,0 +1,881 @@
+{
+  "artifacts": [
+    "runs/run_devdet/build/source.sha256",
+    "runs/run_devdet/build/binary.sha256",
+    "runs/run_devdet/build/runner"
+  ],
+  "build_dir": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/flashattn-layer-norm/runs/run_devdet/build",
+  "builds": [
+    {
+      "artifacts": [
+        {
+          "exists": true,
+          "expected_sha256": "f19a9ba0cb6fee2e474aca77f292f62f4aea4f4ba41ea9dca4c3a6f298661351",
+          "matches": false,
+          "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/flashattn-layer-norm/runs/run_devdet/build/source.sha256",
+          "sha256": "7fe4db4250039185f901a56c66edca3301f6734ffdb9addd4c2c6fe4daf53d14",
+          "size": 65
+        },
+        {
+          "exists": true,
+          "expected_sha256": "9d4561d887bd98f44dc2f82ecd664ba3db637e475da0a807e9bead97b4ca8aba",
+          "matches": false,
+          "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/flashattn-layer-norm/runs/run_devdet/build/binary.sha256",
+          "sha256": "8c0c1c06d1cbf8124721d0f6ca253f196dde0401c07c59c8b2db3ba4578e8903",
+          "size": 65
+        },
+        {
+          "exists": true,
+          "expected_sha256": "9d4561d887bd98f44dc2f82ecd664ba3db637e475da0a807e9bead97b4ca8aba",
+          "matches": true,
+          "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/flashattn-layer-norm/runs/run_devdet/build/runner",
+          "sha256": "9d4561d887bd98f44dc2f82ecd664ba3db637e475da0a807e9bead97b4ca8aba",
+          "size": 346232
+        }
+      ],
+      "binary_sha256": "9d4561d887bd98f44dc2f82ecd664ba3db637e475da0a807e9bead97b4ca8aba",
+      "binary_size": 346232,
+      "command": [
+        "bash",
+        "scripts/build.sh",
+        "run_devdet"
+      ],
+      "duration_s": 4.972,
+      "exit_code": 0,
+      "label": "pair_01_first",
+      "log": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/flashattn-layer-norm/runs/run_devdet/build_determinism/pair_01_first.log",
+      "manifest_sha256": "06b8b22e2da73463abc70eb05a8663a8324c4e5043a5ab2a083b2e3283a6c1c4",
+      "problems": [
+        "artifact does not match: runs/run_devdet/build/source.sha256",
+        "artifact does not match: runs/run_devdet/build/binary.sha256"
+      ],
+      "source_sha256": "f19a9ba0cb6fee2e474aca77f292f62f4aea4f4ba41ea9dca4c3a6f298661351",
+      "timed_out": false,
+      "verify": {
+        "artifacts": [
+          {
+            "declared_sha256": "f19a9ba0cb6fee2e474aca77f292f62f4aea4f4ba41ea9dca4c3a6f298661351",
+            "expected_sha256": "f19a9ba0cb6fee2e474aca77f292f62f4aea4f4ba41ea9dca4c3a6f298661351",
+            "label": "source.sha256",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/flashattn-layer-norm/runs/run_devdet/build/source.sha256"
+          },
+          {
+            "declared_sha256": "9d4561d887bd98f44dc2f82ecd664ba3db637e475da0a807e9bead97b4ca8aba",
+            "expected_sha256": "9d4561d887bd98f44dc2f82ecd664ba3db637e475da0a807e9bead97b4ca8aba",
+            "label": "binary.sha256",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/flashattn-layer-norm/runs/run_devdet/build/binary.sha256"
+          },
+          {
+            "actual_sha256": "9d4561d887bd98f44dc2f82ecd664ba3db637e475da0a807e9bead97b4ca8aba",
+            "exists": true,
+            "expected_sha256": "9d4561d887bd98f44dc2f82ecd664ba3db637e475da0a807e9bead97b4ca8aba",
+            "label": "runner",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/flashattn-layer-norm/runs/run_devdet/build/runner"
+          }
+        ],
+        "binary_sha256": "9d4561d887bd98f44dc2f82ecd664ba3db637e475da0a807e9bead97b4ca8aba",
+        "manifest": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/flashattn-layer-norm/runs/run_devdet/build/manifest.json",
+        "manifest_sha256": "06b8b22e2da73463abc70eb05a8663a8324c4e5043a5ab2a083b2e3283a6c1c4",
+        "observed_binary_sha256": "9d4561d887bd98f44dc2f82ecd664ba3db637e475da0a807e9bead97b4ca8aba",
+        "observed_source_sha256": "f19a9ba0cb6fee2e474aca77f292f62f4aea4f4ba41ea9dca4c3a6f298661351",
+        "passed": true,
+        "problems": [],
+        "source_files": [
+          {
+            "actual_sha256": "772fcda001a8cf91ad4be4f6e4456719000ecdea97e48614d1635018336c9f32",
+            "exists": true,
+            "expected_sha256": "772fcda001a8cf91ad4be4f6e4456719000ecdea97e48614d1635018336c9f32",
+            "label": "src/runner.cu",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/flashattn-layer-norm/src/runner.cu"
+          }
+        ],
+        "source_sha256": "f19a9ba0cb6fee2e474aca77f292f62f4aea4f4ba41ea9dca4c3a6f298661351"
+      },
+      "verify_passed": true
+    },
+    {
+      "artifacts": [
+        {
+          "exists": true,
+          "expected_sha256": "f19a9ba0cb6fee2e474aca77f292f62f4aea4f4ba41ea9dca4c3a6f298661351",
+          "matches": false,
+          "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/flashattn-layer-norm/runs/run_devdet/build/source.sha256",
+          "sha256": "7fe4db4250039185f901a56c66edca3301f6734ffdb9addd4c2c6fe4daf53d14",
+          "size": 65
+        },
+        {
+          "exists": true,
+          "expected_sha256": "9d4561d887bd98f44dc2f82ecd664ba3db637e475da0a807e9bead97b4ca8aba",
+          "matches": false,
+          "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/flashattn-layer-norm/runs/run_devdet/build/binary.sha256",
+          "sha256": "8c0c1c06d1cbf8124721d0f6ca253f196dde0401c07c59c8b2db3ba4578e8903",
+          "size": 65
+        },
+        {
+          "exists": true,
+          "expected_sha256": "9d4561d887bd98f44dc2f82ecd664ba3db637e475da0a807e9bead97b4ca8aba",
+          "matches": true,
+          "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/flashattn-layer-norm/runs/run_devdet/build/runner",
+          "sha256": "9d4561d887bd98f44dc2f82ecd664ba3db637e475da0a807e9bead97b4ca8aba",
+          "size": 346232
+        }
+      ],
+      "binary_sha256": "9d4561d887bd98f44dc2f82ecd664ba3db637e475da0a807e9bead97b4ca8aba",
+      "binary_size": 346232,
+      "command": [
+        "bash",
+        "scripts/build.sh",
+        "run_devdet"
+      ],
+      "duration_s": 4.971,
+      "exit_code": 0,
+      "label": "pair_01_second",
+      "log": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/flashattn-layer-norm/runs/run_devdet/build_determinism/pair_01_second.log",
+      "manifest_sha256": "06b8b22e2da73463abc70eb05a8663a8324c4e5043a5ab2a083b2e3283a6c1c4",
+      "problems": [
+        "artifact does not match: runs/run_devdet/build/source.sha256",
+        "artifact does not match: runs/run_devdet/build/binary.sha256"
+      ],
+      "source_sha256": "f19a9ba0cb6fee2e474aca77f292f62f4aea4f4ba41ea9dca4c3a6f298661351",
+      "timed_out": false,
+      "verify": {
+        "artifacts": [
+          {
+            "declared_sha256": "f19a9ba0cb6fee2e474aca77f292f62f4aea4f4ba41ea9dca4c3a6f298661351",
+            "expected_sha256": "f19a9ba0cb6fee2e474aca77f292f62f4aea4f4ba41ea9dca4c3a6f298661351",
+            "label": "source.sha256",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/flashattn-layer-norm/runs/run_devdet/build/source.sha256"
+          },
+          {
+            "declared_sha256": "9d4561d887bd98f44dc2f82ecd664ba3db637e475da0a807e9bead97b4ca8aba",
+            "expected_sha256": "9d4561d887bd98f44dc2f82ecd664ba3db637e475da0a807e9bead97b4ca8aba",
+            "label": "binary.sha256",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/flashattn-layer-norm/runs/run_devdet/build/binary.sha256"
+          },
+          {
+            "actual_sha256": "9d4561d887bd98f44dc2f82ecd664ba3db637e475da0a807e9bead97b4ca8aba",
+            "exists": true,
+            "expected_sha256": "9d4561d887bd98f44dc2f82ecd664ba3db637e475da0a807e9bead97b4ca8aba",
+            "label": "runner",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/flashattn-layer-norm/runs/run_devdet/build/runner"
+          }
+        ],
+        "binary_sha256": "9d4561d887bd98f44dc2f82ecd664ba3db637e475da0a807e9bead97b4ca8aba",
+        "manifest": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/flashattn-layer-norm/runs/run_devdet/build/manifest.json",
+        "manifest_sha256": "06b8b22e2da73463abc70eb05a8663a8324c4e5043a5ab2a083b2e3283a6c1c4",
+        "observed_binary_sha256": "9d4561d887bd98f44dc2f82ecd664ba3db637e475da0a807e9bead97b4ca8aba",
+        "observed_source_sha256": "f19a9ba0cb6fee2e474aca77f292f62f4aea4f4ba41ea9dca4c3a6f298661351",
+        "passed": true,
+        "problems": [],
+        "source_files": [
+          {
+            "actual_sha256": "772fcda001a8cf91ad4be4f6e4456719000ecdea97e48614d1635018336c9f32",
+            "exists": true,
+            "expected_sha256": "772fcda001a8cf91ad4be4f6e4456719000ecdea97e48614d1635018336c9f32",
+            "label": "src/runner.cu",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/flashattn-layer-norm/src/runner.cu"
+          }
+        ],
+        "source_sha256": "f19a9ba0cb6fee2e474aca77f292f62f4aea4f4ba41ea9dca4c3a6f298661351"
+      },
+      "verify_passed": true
+    },
+    {
+      "artifacts": [
+        {
+          "exists": true,
+          "expected_sha256": "f19a9ba0cb6fee2e474aca77f292f62f4aea4f4ba41ea9dca4c3a6f298661351",
+          "matches": false,
+          "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/flashattn-layer-norm/runs/run_devdet/build/source.sha256",
+          "sha256": "7fe4db4250039185f901a56c66edca3301f6734ffdb9addd4c2c6fe4daf53d14",
+          "size": 65
+        },
+        {
+          "exists": true,
+          "expected_sha256": "9d4561d887bd98f44dc2f82ecd664ba3db637e475da0a807e9bead97b4ca8aba",
+          "matches": false,
+          "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/flashattn-layer-norm/runs/run_devdet/build/binary.sha256",
+          "sha256": "8c0c1c06d1cbf8124721d0f6ca253f196dde0401c07c59c8b2db3ba4578e8903",
+          "size": 65
+        },
+        {
+          "exists": true,
+          "expected_sha256": "9d4561d887bd98f44dc2f82ecd664ba3db637e475da0a807e9bead97b4ca8aba",
+          "matches": true,
+          "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/flashattn-layer-norm/runs/run_devdet/build/runner",
+          "sha256": "9d4561d887bd98f44dc2f82ecd664ba3db637e475da0a807e9bead97b4ca8aba",
+          "size": 346232
+        }
+      ],
+      "binary_sha256": "9d4561d887bd98f44dc2f82ecd664ba3db637e475da0a807e9bead97b4ca8aba",
+      "binary_size": 346232,
+      "command": [
+        "bash",
+        "scripts/build.sh",
+        "run_devdet"
+      ],
+      "duration_s": 5.074,
+      "exit_code": 0,
+      "label": "pair_02_first",
+      "log": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/flashattn-layer-norm/runs/run_devdet/build_determinism/pair_02_first.log",
+      "manifest_sha256": "06b8b22e2da73463abc70eb05a8663a8324c4e5043a5ab2a083b2e3283a6c1c4",
+      "problems": [
+        "artifact does not match: runs/run_devdet/build/source.sha256",
+        "artifact does not match: runs/run_devdet/build/binary.sha256"
+      ],
+      "source_sha256": "f19a9ba0cb6fee2e474aca77f292f62f4aea4f4ba41ea9dca4c3a6f298661351",
+      "timed_out": false,
+      "verify": {
+        "artifacts": [
+          {
+            "declared_sha256": "f19a9ba0cb6fee2e474aca77f292f62f4aea4f4ba41ea9dca4c3a6f298661351",
+            "expected_sha256": "f19a9ba0cb6fee2e474aca77f292f62f4aea4f4ba41ea9dca4c3a6f298661351",
+            "label": "source.sha256",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/flashattn-layer-norm/runs/run_devdet/build/source.sha256"
+          },
+          {
+            "declared_sha256": "9d4561d887bd98f44dc2f82ecd664ba3db637e475da0a807e9bead97b4ca8aba",
+            "expected_sha256": "9d4561d887bd98f44dc2f82ecd664ba3db637e475da0a807e9bead97b4ca8aba",
+            "label": "binary.sha256",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/flashattn-layer-norm/runs/run_devdet/build/binary.sha256"
+          },
+          {
+            "actual_sha256": "9d4561d887bd98f44dc2f82ecd664ba3db637e475da0a807e9bead97b4ca8aba",
+            "exists": true,
+            "expected_sha256": "9d4561d887bd98f44dc2f82ecd664ba3db637e475da0a807e9bead97b4ca8aba",
+            "label": "runner",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/flashattn-layer-norm/runs/run_devdet/build/runner"
+          }
+        ],
+        "binary_sha256": "9d4561d887bd98f44dc2f82ecd664ba3db637e475da0a807e9bead97b4ca8aba",
+        "manifest": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/flashattn-layer-norm/runs/run_devdet/build/manifest.json",
+        "manifest_sha256": "06b8b22e2da73463abc70eb05a8663a8324c4e5043a5ab2a083b2e3283a6c1c4",
+        "observed_binary_sha256": "9d4561d887bd98f44dc2f82ecd664ba3db637e475da0a807e9bead97b4ca8aba",
+        "observed_source_sha256": "f19a9ba0cb6fee2e474aca77f292f62f4aea4f4ba41ea9dca4c3a6f298661351",
+        "passed": true,
+        "problems": [],
+        "source_files": [
+          {
+            "actual_sha256": "772fcda001a8cf91ad4be4f6e4456719000ecdea97e48614d1635018336c9f32",
+            "exists": true,
+            "expected_sha256": "772fcda001a8cf91ad4be4f6e4456719000ecdea97e48614d1635018336c9f32",
+            "label": "src/runner.cu",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/flashattn-layer-norm/src/runner.cu"
+          }
+        ],
+        "source_sha256": "f19a9ba0cb6fee2e474aca77f292f62f4aea4f4ba41ea9dca4c3a6f298661351"
+      },
+      "verify_passed": true
+    },
+    {
+      "artifacts": [
+        {
+          "exists": true,
+          "expected_sha256": "f19a9ba0cb6fee2e474aca77f292f62f4aea4f4ba41ea9dca4c3a6f298661351",
+          "matches": false,
+          "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/flashattn-layer-norm/runs/run_devdet/build/source.sha256",
+          "sha256": "7fe4db4250039185f901a56c66edca3301f6734ffdb9addd4c2c6fe4daf53d14",
+          "size": 65
+        },
+        {
+          "exists": true,
+          "expected_sha256": "9d4561d887bd98f44dc2f82ecd664ba3db637e475da0a807e9bead97b4ca8aba",
+          "matches": false,
+          "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/flashattn-layer-norm/runs/run_devdet/build/binary.sha256",
+          "sha256": "8c0c1c06d1cbf8124721d0f6ca253f196dde0401c07c59c8b2db3ba4578e8903",
+          "size": 65
+        },
+        {
+          "exists": true,
+          "expected_sha256": "9d4561d887bd98f44dc2f82ecd664ba3db637e475da0a807e9bead97b4ca8aba",
+          "matches": true,
+          "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/flashattn-layer-norm/runs/run_devdet/build/runner",
+          "sha256": "9d4561d887bd98f44dc2f82ecd664ba3db637e475da0a807e9bead97b4ca8aba",
+          "size": 346232
+        }
+      ],
+      "binary_sha256": "9d4561d887bd98f44dc2f82ecd664ba3db637e475da0a807e9bead97b4ca8aba",
+      "binary_size": 346232,
+      "command": [
+        "bash",
+        "scripts/build.sh",
+        "run_devdet"
+      ],
+      "duration_s": 5.021,
+      "exit_code": 0,
+      "label": "pair_02_second",
+      "log": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/flashattn-layer-norm/runs/run_devdet/build_determinism/pair_02_second.log",
+      "manifest_sha256": "06b8b22e2da73463abc70eb05a8663a8324c4e5043a5ab2a083b2e3283a6c1c4",
+      "problems": [
+        "artifact does not match: runs/run_devdet/build/source.sha256",
+        "artifact does not match: runs/run_devdet/build/binary.sha256"
+      ],
+      "source_sha256": "f19a9ba0cb6fee2e474aca77f292f62f4aea4f4ba41ea9dca4c3a6f298661351",
+      "timed_out": false,
+      "verify": {
+        "artifacts": [
+          {
+            "declared_sha256": "f19a9ba0cb6fee2e474aca77f292f62f4aea4f4ba41ea9dca4c3a6f298661351",
+            "expected_sha256": "f19a9ba0cb6fee2e474aca77f292f62f4aea4f4ba41ea9dca4c3a6f298661351",
+            "label": "source.sha256",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/flashattn-layer-norm/runs/run_devdet/build/source.sha256"
+          },
+          {
+            "declared_sha256": "9d4561d887bd98f44dc2f82ecd664ba3db637e475da0a807e9bead97b4ca8aba",
+            "expected_sha256": "9d4561d887bd98f44dc2f82ecd664ba3db637e475da0a807e9bead97b4ca8aba",
+            "label": "binary.sha256",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/flashattn-layer-norm/runs/run_devdet/build/binary.sha256"
+          },
+          {
+            "actual_sha256": "9d4561d887bd98f44dc2f82ecd664ba3db637e475da0a807e9bead97b4ca8aba",
+            "exists": true,
+            "expected_sha256": "9d4561d887bd98f44dc2f82ecd664ba3db637e475da0a807e9bead97b4ca8aba",
+            "label": "runner",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/flashattn-layer-norm/runs/run_devdet/build/runner"
+          }
+        ],
+        "binary_sha256": "9d4561d887bd98f44dc2f82ecd664ba3db637e475da0a807e9bead97b4ca8aba",
+        "manifest": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/flashattn-layer-norm/runs/run_devdet/build/manifest.json",
+        "manifest_sha256": "06b8b22e2da73463abc70eb05a8663a8324c4e5043a5ab2a083b2e3283a6c1c4",
+        "observed_binary_sha256": "9d4561d887bd98f44dc2f82ecd664ba3db637e475da0a807e9bead97b4ca8aba",
+        "observed_source_sha256": "f19a9ba0cb6fee2e474aca77f292f62f4aea4f4ba41ea9dca4c3a6f298661351",
+        "passed": true,
+        "problems": [],
+        "source_files": [
+          {
+            "actual_sha256": "772fcda001a8cf91ad4be4f6e4456719000ecdea97e48614d1635018336c9f32",
+            "exists": true,
+            "expected_sha256": "772fcda001a8cf91ad4be4f6e4456719000ecdea97e48614d1635018336c9f32",
+            "label": "src/runner.cu",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/flashattn-layer-norm/src/runner.cu"
+          }
+        ],
+        "source_sha256": "f19a9ba0cb6fee2e474aca77f292f62f4aea4f4ba41ea9dca4c3a6f298661351"
+      },
+      "verify_passed": true
+    },
+    {
+      "artifacts": [
+        {
+          "exists": true,
+          "expected_sha256": "f19a9ba0cb6fee2e474aca77f292f62f4aea4f4ba41ea9dca4c3a6f298661351",
+          "matches": false,
+          "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/flashattn-layer-norm/runs/run_devdet/build/source.sha256",
+          "sha256": "7fe4db4250039185f901a56c66edca3301f6734ffdb9addd4c2c6fe4daf53d14",
+          "size": 65
+        },
+        {
+          "exists": true,
+          "expected_sha256": "9d4561d887bd98f44dc2f82ecd664ba3db637e475da0a807e9bead97b4ca8aba",
+          "matches": false,
+          "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/flashattn-layer-norm/runs/run_devdet/build/binary.sha256",
+          "sha256": "8c0c1c06d1cbf8124721d0f6ca253f196dde0401c07c59c8b2db3ba4578e8903",
+          "size": 65
+        },
+        {
+          "exists": true,
+          "expected_sha256": "9d4561d887bd98f44dc2f82ecd664ba3db637e475da0a807e9bead97b4ca8aba",
+          "matches": true,
+          "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/flashattn-layer-norm/runs/run_devdet/build/runner",
+          "sha256": "9d4561d887bd98f44dc2f82ecd664ba3db637e475da0a807e9bead97b4ca8aba",
+          "size": 346232
+        }
+      ],
+      "binary_sha256": "9d4561d887bd98f44dc2f82ecd664ba3db637e475da0a807e9bead97b4ca8aba",
+      "binary_size": 346232,
+      "command": [
+        "bash",
+        "scripts/build.sh",
+        "run_devdet"
+      ],
+      "duration_s": 5.073,
+      "exit_code": 0,
+      "label": "pair_03_first",
+      "log": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/flashattn-layer-norm/runs/run_devdet/build_determinism/pair_03_first.log",
+      "manifest_sha256": "06b8b22e2da73463abc70eb05a8663a8324c4e5043a5ab2a083b2e3283a6c1c4",
+      "problems": [
+        "artifact does not match: runs/run_devdet/build/source.sha256",
+        "artifact does not match: runs/run_devdet/build/binary.sha256"
+      ],
+      "source_sha256": "f19a9ba0cb6fee2e474aca77f292f62f4aea4f4ba41ea9dca4c3a6f298661351",
+      "timed_out": false,
+      "verify": {
+        "artifacts": [
+          {
+            "declared_sha256": "f19a9ba0cb6fee2e474aca77f292f62f4aea4f4ba41ea9dca4c3a6f298661351",
+            "expected_sha256": "f19a9ba0cb6fee2e474aca77f292f62f4aea4f4ba41ea9dca4c3a6f298661351",
+            "label": "source.sha256",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/flashattn-layer-norm/runs/run_devdet/build/source.sha256"
+          },
+          {
+            "declared_sha256": "9d4561d887bd98f44dc2f82ecd664ba3db637e475da0a807e9bead97b4ca8aba",
+            "expected_sha256": "9d4561d887bd98f44dc2f82ecd664ba3db637e475da0a807e9bead97b4ca8aba",
+            "label": "binary.sha256",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/flashattn-layer-norm/runs/run_devdet/build/binary.sha256"
+          },
+          {
+            "actual_sha256": "9d4561d887bd98f44dc2f82ecd664ba3db637e475da0a807e9bead97b4ca8aba",
+            "exists": true,
+            "expected_sha256": "9d4561d887bd98f44dc2f82ecd664ba3db637e475da0a807e9bead97b4ca8aba",
+            "label": "runner",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/flashattn-layer-norm/runs/run_devdet/build/runner"
+          }
+        ],
+        "binary_sha256": "9d4561d887bd98f44dc2f82ecd664ba3db637e475da0a807e9bead97b4ca8aba",
+        "manifest": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/flashattn-layer-norm/runs/run_devdet/build/manifest.json",
+        "manifest_sha256": "06b8b22e2da73463abc70eb05a8663a8324c4e5043a5ab2a083b2e3283a6c1c4",
+        "observed_binary_sha256": "9d4561d887bd98f44dc2f82ecd664ba3db637e475da0a807e9bead97b4ca8aba",
+        "observed_source_sha256": "f19a9ba0cb6fee2e474aca77f292f62f4aea4f4ba41ea9dca4c3a6f298661351",
+        "passed": true,
+        "problems": [],
+        "source_files": [
+          {
+            "actual_sha256": "772fcda001a8cf91ad4be4f6e4456719000ecdea97e48614d1635018336c9f32",
+            "exists": true,
+            "expected_sha256": "772fcda001a8cf91ad4be4f6e4456719000ecdea97e48614d1635018336c9f32",
+            "label": "src/runner.cu",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/flashattn-layer-norm/src/runner.cu"
+          }
+        ],
+        "source_sha256": "f19a9ba0cb6fee2e474aca77f292f62f4aea4f4ba41ea9dca4c3a6f298661351"
+      },
+      "verify_passed": true
+    },
+    {
+      "artifacts": [
+        {
+          "exists": true,
+          "expected_sha256": "f19a9ba0cb6fee2e474aca77f292f62f4aea4f4ba41ea9dca4c3a6f298661351",
+          "matches": false,
+          "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/flashattn-layer-norm/runs/run_devdet/build/source.sha256",
+          "sha256": "7fe4db4250039185f901a56c66edca3301f6734ffdb9addd4c2c6fe4daf53d14",
+          "size": 65
+        },
+        {
+          "exists": true,
+          "expected_sha256": "9d4561d887bd98f44dc2f82ecd664ba3db637e475da0a807e9bead97b4ca8aba",
+          "matches": false,
+          "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/flashattn-layer-norm/runs/run_devdet/build/binary.sha256",
+          "sha256": "8c0c1c06d1cbf8124721d0f6ca253f196dde0401c07c59c8b2db3ba4578e8903",
+          "size": 65
+        },
+        {
+          "exists": true,
+          "expected_sha256": "9d4561d887bd98f44dc2f82ecd664ba3db637e475da0a807e9bead97b4ca8aba",
+          "matches": true,
+          "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/flashattn-layer-norm/runs/run_devdet/build/runner",
+          "sha256": "9d4561d887bd98f44dc2f82ecd664ba3db637e475da0a807e9bead97b4ca8aba",
+          "size": 346232
+        }
+      ],
+      "binary_sha256": "9d4561d887bd98f44dc2f82ecd664ba3db637e475da0a807e9bead97b4ca8aba",
+      "binary_size": 346232,
+      "command": [
+        "bash",
+        "scripts/build.sh",
+        "run_devdet"
+      ],
+      "duration_s": 4.921,
+      "exit_code": 0,
+      "label": "pair_03_second",
+      "log": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/flashattn-layer-norm/runs/run_devdet/build_determinism/pair_03_second.log",
+      "manifest_sha256": "06b8b22e2da73463abc70eb05a8663a8324c4e5043a5ab2a083b2e3283a6c1c4",
+      "problems": [
+        "artifact does not match: runs/run_devdet/build/source.sha256",
+        "artifact does not match: runs/run_devdet/build/binary.sha256"
+      ],
+      "source_sha256": "f19a9ba0cb6fee2e474aca77f292f62f4aea4f4ba41ea9dca4c3a6f298661351",
+      "timed_out": false,
+      "verify": {
+        "artifacts": [
+          {
+            "declared_sha256": "f19a9ba0cb6fee2e474aca77f292f62f4aea4f4ba41ea9dca4c3a6f298661351",
+            "expected_sha256": "f19a9ba0cb6fee2e474aca77f292f62f4aea4f4ba41ea9dca4c3a6f298661351",
+            "label": "source.sha256",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/flashattn-layer-norm/runs/run_devdet/build/source.sha256"
+          },
+          {
+            "declared_sha256": "9d4561d887bd98f44dc2f82ecd664ba3db637e475da0a807e9bead97b4ca8aba",
+            "expected_sha256": "9d4561d887bd98f44dc2f82ecd664ba3db637e475da0a807e9bead97b4ca8aba",
+            "label": "binary.sha256",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/flashattn-layer-norm/runs/run_devdet/build/binary.sha256"
+          },
+          {
+            "actual_sha256": "9d4561d887bd98f44dc2f82ecd664ba3db637e475da0a807e9bead97b4ca8aba",
+            "exists": true,
+            "expected_sha256": "9d4561d887bd98f44dc2f82ecd664ba3db637e475da0a807e9bead97b4ca8aba",
+            "label": "runner",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/flashattn-layer-norm/runs/run_devdet/build/runner"
+          }
+        ],
+        "binary_sha256": "9d4561d887bd98f44dc2f82ecd664ba3db637e475da0a807e9bead97b4ca8aba",
+        "manifest": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/flashattn-layer-norm/runs/run_devdet/build/manifest.json",
+        "manifest_sha256": "06b8b22e2da73463abc70eb05a8663a8324c4e5043a5ab2a083b2e3283a6c1c4",
+        "observed_binary_sha256": "9d4561d887bd98f44dc2f82ecd664ba3db637e475da0a807e9bead97b4ca8aba",
+        "observed_source_sha256": "f19a9ba0cb6fee2e474aca77f292f62f4aea4f4ba41ea9dca4c3a6f298661351",
+        "passed": true,
+        "problems": [],
+        "source_files": [
+          {
+            "actual_sha256": "772fcda001a8cf91ad4be4f6e4456719000ecdea97e48614d1635018336c9f32",
+            "exists": true,
+            "expected_sha256": "772fcda001a8cf91ad4be4f6e4456719000ecdea97e48614d1635018336c9f32",
+            "label": "src/runner.cu",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/flashattn-layer-norm/src/runner.cu"
+          }
+        ],
+        "source_sha256": "f19a9ba0cb6fee2e474aca77f292f62f4aea4f4ba41ea9dca4c3a6f298661351"
+      },
+      "verify_passed": true
+    },
+    {
+      "artifacts": [
+        {
+          "exists": true,
+          "expected_sha256": "f19a9ba0cb6fee2e474aca77f292f62f4aea4f4ba41ea9dca4c3a6f298661351",
+          "matches": false,
+          "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/flashattn-layer-norm/runs/run_devdet/build/source.sha256",
+          "sha256": "7fe4db4250039185f901a56c66edca3301f6734ffdb9addd4c2c6fe4daf53d14",
+          "size": 65
+        },
+        {
+          "exists": true,
+          "expected_sha256": "9d4561d887bd98f44dc2f82ecd664ba3db637e475da0a807e9bead97b4ca8aba",
+          "matches": false,
+          "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/flashattn-layer-norm/runs/run_devdet/build/binary.sha256",
+          "sha256": "8c0c1c06d1cbf8124721d0f6ca253f196dde0401c07c59c8b2db3ba4578e8903",
+          "size": 65
+        },
+        {
+          "exists": true,
+          "expected_sha256": "9d4561d887bd98f44dc2f82ecd664ba3db637e475da0a807e9bead97b4ca8aba",
+          "matches": true,
+          "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/flashattn-layer-norm/runs/run_devdet/build/runner",
+          "sha256": "9d4561d887bd98f44dc2f82ecd664ba3db637e475da0a807e9bead97b4ca8aba",
+          "size": 346232
+        }
+      ],
+      "binary_sha256": "9d4561d887bd98f44dc2f82ecd664ba3db637e475da0a807e9bead97b4ca8aba",
+      "binary_size": 346232,
+      "command": [
+        "bash",
+        "scripts/build.sh",
+        "run_devdet"
+      ],
+      "duration_s": 5.173,
+      "exit_code": 0,
+      "label": "pair_04_first",
+      "log": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/flashattn-layer-norm/runs/run_devdet/build_determinism/pair_04_first.log",
+      "manifest_sha256": "06b8b22e2da73463abc70eb05a8663a8324c4e5043a5ab2a083b2e3283a6c1c4",
+      "problems": [
+        "artifact does not match: runs/run_devdet/build/source.sha256",
+        "artifact does not match: runs/run_devdet/build/binary.sha256"
+      ],
+      "source_sha256": "f19a9ba0cb6fee2e474aca77f292f62f4aea4f4ba41ea9dca4c3a6f298661351",
+      "timed_out": false,
+      "verify": {
+        "artifacts": [
+          {
+            "declared_sha256": "f19a9ba0cb6fee2e474aca77f292f62f4aea4f4ba41ea9dca4c3a6f298661351",
+            "expected_sha256": "f19a9ba0cb6fee2e474aca77f292f62f4aea4f4ba41ea9dca4c3a6f298661351",
+            "label": "source.sha256",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/flashattn-layer-norm/runs/run_devdet/build/source.sha256"
+          },
+          {
+            "declared_sha256": "9d4561d887bd98f44dc2f82ecd664ba3db637e475da0a807e9bead97b4ca8aba",
+            "expected_sha256": "9d4561d887bd98f44dc2f82ecd664ba3db637e475da0a807e9bead97b4ca8aba",
+            "label": "binary.sha256",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/flashattn-layer-norm/runs/run_devdet/build/binary.sha256"
+          },
+          {
+            "actual_sha256": "9d4561d887bd98f44dc2f82ecd664ba3db637e475da0a807e9bead97b4ca8aba",
+            "exists": true,
+            "expected_sha256": "9d4561d887bd98f44dc2f82ecd664ba3db637e475da0a807e9bead97b4ca8aba",
+            "label": "runner",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/flashattn-layer-norm/runs/run_devdet/build/runner"
+          }
+        ],
+        "binary_sha256": "9d4561d887bd98f44dc2f82ecd664ba3db637e475da0a807e9bead97b4ca8aba",
+        "manifest": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/flashattn-layer-norm/runs/run_devdet/build/manifest.json",
+        "manifest_sha256": "06b8b22e2da73463abc70eb05a8663a8324c4e5043a5ab2a083b2e3283a6c1c4",
+        "observed_binary_sha256": "9d4561d887bd98f44dc2f82ecd664ba3db637e475da0a807e9bead97b4ca8aba",
+        "observed_source_sha256": "f19a9ba0cb6fee2e474aca77f292f62f4aea4f4ba41ea9dca4c3a6f298661351",
+        "passed": true,
+        "problems": [],
+        "source_files": [
+          {
+            "actual_sha256": "772fcda001a8cf91ad4be4f6e4456719000ecdea97e48614d1635018336c9f32",
+            "exists": true,
+            "expected_sha256": "772fcda001a8cf91ad4be4f6e4456719000ecdea97e48614d1635018336c9f32",
+            "label": "src/runner.cu",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/flashattn-layer-norm/src/runner.cu"
+          }
+        ],
+        "source_sha256": "f19a9ba0cb6fee2e474aca77f292f62f4aea4f4ba41ea9dca4c3a6f298661351"
+      },
+      "verify_passed": true
+    },
+    {
+      "artifacts": [
+        {
+          "exists": true,
+          "expected_sha256": "f19a9ba0cb6fee2e474aca77f292f62f4aea4f4ba41ea9dca4c3a6f298661351",
+          "matches": false,
+          "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/flashattn-layer-norm/runs/run_devdet/build/source.sha256",
+          "sha256": "7fe4db4250039185f901a56c66edca3301f6734ffdb9addd4c2c6fe4daf53d14",
+          "size": 65
+        },
+        {
+          "exists": true,
+          "expected_sha256": "9d4561d887bd98f44dc2f82ecd664ba3db637e475da0a807e9bead97b4ca8aba",
+          "matches": false,
+          "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/flashattn-layer-norm/runs/run_devdet/build/binary.sha256",
+          "sha256": "8c0c1c06d1cbf8124721d0f6ca253f196dde0401c07c59c8b2db3ba4578e8903",
+          "size": 65
+        },
+        {
+          "exists": true,
+          "expected_sha256": "9d4561d887bd98f44dc2f82ecd664ba3db637e475da0a807e9bead97b4ca8aba",
+          "matches": true,
+          "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/flashattn-layer-norm/runs/run_devdet/build/runner",
+          "sha256": "9d4561d887bd98f44dc2f82ecd664ba3db637e475da0a807e9bead97b4ca8aba",
+          "size": 346232
+        }
+      ],
+      "binary_sha256": "9d4561d887bd98f44dc2f82ecd664ba3db637e475da0a807e9bead97b4ca8aba",
+      "binary_size": 346232,
+      "command": [
+        "bash",
+        "scripts/build.sh",
+        "run_devdet"
+      ],
+      "duration_s": 5.021,
+      "exit_code": 0,
+      "label": "pair_04_second",
+      "log": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/flashattn-layer-norm/runs/run_devdet/build_determinism/pair_04_second.log",
+      "manifest_sha256": "06b8b22e2da73463abc70eb05a8663a8324c4e5043a5ab2a083b2e3283a6c1c4",
+      "problems": [
+        "artifact does not match: runs/run_devdet/build/source.sha256",
+        "artifact does not match: runs/run_devdet/build/binary.sha256"
+      ],
+      "source_sha256": "f19a9ba0cb6fee2e474aca77f292f62f4aea4f4ba41ea9dca4c3a6f298661351",
+      "timed_out": false,
+      "verify": {
+        "artifacts": [
+          {
+            "declared_sha256": "f19a9ba0cb6fee2e474aca77f292f62f4aea4f4ba41ea9dca4c3a6f298661351",
+            "expected_sha256": "f19a9ba0cb6fee2e474aca77f292f62f4aea4f4ba41ea9dca4c3a6f298661351",
+            "label": "source.sha256",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/flashattn-layer-norm/runs/run_devdet/build/source.sha256"
+          },
+          {
+            "declared_sha256": "9d4561d887bd98f44dc2f82ecd664ba3db637e475da0a807e9bead97b4ca8aba",
+            "expected_sha256": "9d4561d887bd98f44dc2f82ecd664ba3db637e475da0a807e9bead97b4ca8aba",
+            "label": "binary.sha256",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/flashattn-layer-norm/runs/run_devdet/build/binary.sha256"
+          },
+          {
+            "actual_sha256": "9d4561d887bd98f44dc2f82ecd664ba3db637e475da0a807e9bead97b4ca8aba",
+            "exists": true,
+            "expected_sha256": "9d4561d887bd98f44dc2f82ecd664ba3db637e475da0a807e9bead97b4ca8aba",
+            "label": "runner",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/flashattn-layer-norm/runs/run_devdet/build/runner"
+          }
+        ],
+        "binary_sha256": "9d4561d887bd98f44dc2f82ecd664ba3db637e475da0a807e9bead97b4ca8aba",
+        "manifest": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/flashattn-layer-norm/runs/run_devdet/build/manifest.json",
+        "manifest_sha256": "06b8b22e2da73463abc70eb05a8663a8324c4e5043a5ab2a083b2e3283a6c1c4",
+        "observed_binary_sha256": "9d4561d887bd98f44dc2f82ecd664ba3db637e475da0a807e9bead97b4ca8aba",
+        "observed_source_sha256": "f19a9ba0cb6fee2e474aca77f292f62f4aea4f4ba41ea9dca4c3a6f298661351",
+        "passed": true,
+        "problems": [],
+        "source_files": [
+          {
+            "actual_sha256": "772fcda001a8cf91ad4be4f6e4456719000ecdea97e48614d1635018336c9f32",
+            "exists": true,
+            "expected_sha256": "772fcda001a8cf91ad4be4f6e4456719000ecdea97e48614d1635018336c9f32",
+            "label": "src/runner.cu",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/flashattn-layer-norm/src/runner.cu"
+          }
+        ],
+        "source_sha256": "f19a9ba0cb6fee2e474aca77f292f62f4aea4f4ba41ea9dca4c3a6f298661351"
+      },
+      "verify_passed": true
+    }
+  ],
+  "command": [
+    "bash",
+    "scripts/build.sh",
+    "run_devdet"
+  ],
+  "comparison": {
+    "binary_equal": true,
+    "size_equal": true,
+    "source_equal": true
+  },
+  "compiler": {
+    "found": true,
+    "name": "cucc",
+    "path": "/opt/maca-3.8.2/tools/cu-bridge/bin/cucc",
+    "problems": [],
+    "sha256": "b589e8c42532401aa363ef288ca056a9aad555b29f7370997a416372c4cac7fe",
+    "version": "mxcc version 1.0.0 (890c70f3aa)",
+    "version_output": "mxcc version 1.0.0 (890c70f3aa)\nTarget: x86_64-unknown-linux-gnu\nThread model: posix\nInstalledDir: /opt/maca-3.8.2/mxgpu_llvm/bin"
+  },
+  "created_at": "2026-12-06T04:38:48.046244+00:00",
+  "log_dir": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/flashattn-layer-norm/runs/run_devdet/build_determinism",
+  "manifest": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/flashattn-layer-norm/runs/run_devdet/build/manifest.json",
+  "mode": "clean",
+  "pair_results": [
+    {
+      "binary_sha256": [
+        "9d4561d887bd98f44dc2f82ecd664ba3db637e475da0a807e9bead97b4ca8aba",
+        "9d4561d887bd98f44dc2f82ecd664ba3db637e475da0a807e9bead97b4ca8aba"
+      ],
+      "binary_size": [
+        346232,
+        346232
+      ],
+      "builds": [
+        "pair_01_first",
+        "pair_01_second"
+      ],
+      "comparison": {
+        "binary_equal": true,
+        "size_equal": true,
+        "source_equal": true
+      },
+      "equal": true,
+      "pair": 1,
+      "source_sha256": [
+        "f19a9ba0cb6fee2e474aca77f292f62f4aea4f4ba41ea9dca4c3a6f298661351",
+        "f19a9ba0cb6fee2e474aca77f292f62f4aea4f4ba41ea9dca4c3a6f298661351"
+      ]
+    },
+    {
+      "binary_sha256": [
+        "9d4561d887bd98f44dc2f82ecd664ba3db637e475da0a807e9bead97b4ca8aba",
+        "9d4561d887bd98f44dc2f82ecd664ba3db637e475da0a807e9bead97b4ca8aba"
+      ],
+      "binary_size": [
+        346232,
+        346232
+      ],
+      "builds": [
+        "pair_02_first",
+        "pair_02_second"
+      ],
+      "comparison": {
+        "binary_equal": true,
+        "size_equal": true,
+        "source_equal": true
+      },
+      "equal": true,
+      "pair": 2,
+      "source_sha256": [
+        "f19a9ba0cb6fee2e474aca77f292f62f4aea4f4ba41ea9dca4c3a6f298661351",
+        "f19a9ba0cb6fee2e474aca77f292f62f4aea4f4ba41ea9dca4c3a6f298661351"
+      ]
+    },
+    {
+      "binary_sha256": [
+        "9d4561d887bd98f44dc2f82ecd664ba3db637e475da0a807e9bead97b4ca8aba",
+        "9d4561d887bd98f44dc2f82ecd664ba3db637e475da0a807e9bead97b4ca8aba"
+      ],
+      "binary_size": [
+        346232,
+        346232
+      ],
+      "builds": [
+        "pair_03_first",
+        "pair_03_second"
+      ],
+      "comparison": {
+        "binary_equal": true,
+        "size_equal": true,
+        "source_equal": true
+      },
+      "equal": true,
+      "pair": 3,
+      "source_sha256": [
+        "f19a9ba0cb6fee2e474aca77f292f62f4aea4f4ba41ea9dca4c3a6f298661351",
+        "f19a9ba0cb6fee2e474aca77f292f62f4aea4f4ba41ea9dca4c3a6f298661351"
+      ]
+    },
+    {
+      "binary_sha256": [
+        "9d4561d887bd98f44dc2f82ecd664ba3db637e475da0a807e9bead97b4ca8aba",
+        "9d4561d887bd98f44dc2f82ecd664ba3db637e475da0a807e9bead97b4ca8aba"
+      ],
+      "binary_size": [
+        346232,
+        346232
+      ],
+      "builds": [
+        "pair_04_first",
+        "pair_04_second"
+      ],
+      "comparison": {
+        "binary_equal": true,
+        "size_equal": true,
+        "source_equal": true
+      },
+      "equal": true,
+      "pair": 4,
+      "source_sha256": [
+        "f19a9ba0cb6fee2e474aca77f292f62f4aea4f4ba41ea9dca4c3a6f298661351",
+        "f19a9ba0cb6fee2e474aca77f292f62f4aea4f4ba41ea9dca4c3a6f298661351"
+      ]
+    }
+  ],
+  "passed": true,
+  "problems": [],
+  "restore_problems": [],
+  "retry_policy": {
+    "identity_check": "pre_post",
+    "max_attempts": 16
+  },
+  "sampling": {
+    "confidence": "sampled",
+    "escalation": "conflict_marks_nondeterministic",
+    "min_pairs": 4,
+    "pairs_completed": 4,
+    "pairs_requested": 4
+  },
+  "schema": "kda-build-determinism/2",
+  "snapshot_restored": true,
+  "state": "deterministic",
+  "workspace": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/flashattn-layer-norm"
+}

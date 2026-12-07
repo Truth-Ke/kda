@@ -1,0 +1,572 @@
+{
+  "campaign_id": "rsi-v21-continuous",
+  "manifest_sha256": "fb95d978ba4833f3623cd037613e2a2c634708f47125432f50891b1455241865",
+  "freeze_sha256": "0b7e4d3288fcb4743789ca415e13efc5e6e52ea3fab76fe9dcc80b5548c60caf",
+  "preflight_sha256": "ad29a504ff45f96df9f9f14d3253c494b1a8283929899a8093d91ede2846c269",
+  "lineage_sha256": "ccb1bb50685b6892fd618192faf39ac628709eadfd7732fb8a7f53e399e51ba1",
+  "selection_sha256": "92ad6b5e9e73428a08b11efd6742279a4e4b4b83b7f50f34ef64e015fa2c0226",
+  "test_decision_sha256": "9ef682f3eb644442c735d61b00b8243eea6afb5a667ef8f2d4d0476d8c6f210a",
+  "checks": {
+    "freeze": {
+      "passed": true,
+      "detail": []
+    },
+    "preflight_sha256": {
+      "passed": true,
+      "detail": null
+    },
+    "preflight_manifest": {
+      "passed": true,
+      "detail": null
+    },
+    "preflight_split": {
+      "passed": true,
+      "detail": null
+    },
+    "lineage_evidence": {
+      "passed": true,
+      "detail": []
+    },
+    "selection_lineage": {
+      "passed": true,
+      "detail": []
+    },
+    "test_decision": {
+      "passed": true,
+      "detail": []
+    },
+    "paired_items": {
+      "passed": true,
+      "detail": 74
+    },
+    "seven_measured_families": {
+      "passed": true,
+      "detail": [
+        "flashattn-layer-norm",
+        "mcflashinfer-block-sparse-offsets",
+        "mcoplib",
+        "mctlass",
+        "tilekernels-batched-transpose",
+        "tileops-min-p-mask",
+        "vllm-silu-and-mul"
+      ]
+    },
+    "eight_packages": {
+      "passed": true,
+      "detail": null
+    },
+    "test_one_family": {
+      "passed": true,
+      "detail": [
+        "tilelang-topk"
+      ]
+    },
+    "build_guards": {
+      "passed": true,
+      "detail": [
+        {
+          "package_id": "mctlass-dense-gemm-v14",
+          "run_id": "run_001",
+          "replay": {
+            "mode": "not_required",
+            "reason": "the determinism probe classified the toolchain nondeterministic; the pre/post identity check is kept and the build retries to the frozen lineage binary"
+          },
+          "determinism": "nondeterministic",
+          "determinism_retry": {
+            "identity_check": "pre_post",
+            "max_attempts": 16
+          },
+          "phases": [
+            "post",
+            "pre"
+          ],
+          "passed": true
+        },
+        {
+          "package_id": "mctlass-dense-gemm-v14",
+          "run_id": "run_002",
+          "replay": {
+            "mode": "not_required",
+            "reason": "the determinism probe classified the toolchain nondeterministic; the pre/post identity check is kept and the build retries to the frozen lineage binary"
+          },
+          "determinism": "nondeterministic",
+          "determinism_retry": {
+            "identity_check": "pre_post",
+            "max_attempts": 16
+          },
+          "phases": [
+            "post",
+            "pre"
+          ],
+          "passed": true
+        },
+        {
+          "package_id": "mcoplib-moe-gate-v14",
+          "run_id": "run_001",
+          "replay": {
+            "mode": "required",
+            "reason": null
+          },
+          "determinism": "deterministic",
+          "determinism_retry": null,
+          "phases": [
+            "post",
+            "pre",
+            "rebuild"
+          ],
+          "passed": true
+        },
+        {
+          "package_id": "mcoplib-moe-gate-v14",
+          "run_id": "run_003",
+          "replay": {
+            "mode": "required",
+            "reason": null
+          },
+          "determinism": "deterministic",
+          "determinism_retry": null,
+          "phases": [
+            "post",
+            "pre",
+            "rebuild"
+          ],
+          "passed": true
+        },
+        {
+          "package_id": "mcflashinfer-block-sparse-offsets-v17",
+          "run_id": "run_001",
+          "replay": {
+            "mode": "required",
+            "reason": null
+          },
+          "determinism": "deterministic",
+          "determinism_retry": null,
+          "phases": [
+            "post",
+            "pre",
+            "rebuild"
+          ],
+          "passed": true
+        },
+        {
+          "package_id": "mcflashinfer-block-sparse-offsets-v17",
+          "run_id": "run_002",
+          "replay": {
+            "mode": "required",
+            "reason": null
+          },
+          "determinism": "deterministic",
+          "determinism_retry": null,
+          "phases": [
+            "post",
+            "pre",
+            "rebuild"
+          ],
+          "passed": true
+        },
+        {
+          "package_id": "tileops-min-p-mask-v19",
+          "run_id": "run_001",
+          "replay": {
+            "mode": "required",
+            "reason": null
+          },
+          "determinism": "deterministic",
+          "determinism_retry": null,
+          "phases": [
+            "post",
+            "pre",
+            "rebuild"
+          ],
+          "passed": true
+        },
+        {
+          "package_id": "tileops-min-p-mask-v19",
+          "run_id": "run_002",
+          "replay": {
+            "mode": "required",
+            "reason": null
+          },
+          "determinism": "deterministic",
+          "determinism_retry": null,
+          "phases": [
+            "post",
+            "pre",
+            "rebuild"
+          ],
+          "passed": true
+        },
+        {
+          "package_id": "flashattn-layer-norm-v19",
+          "run_id": "run_001",
+          "replay": {
+            "mode": "required",
+            "reason": null
+          },
+          "determinism": "deterministic",
+          "determinism_retry": null,
+          "phases": [
+            "post",
+            "pre",
+            "rebuild"
+          ],
+          "passed": true
+        },
+        {
+          "package_id": "flashattn-layer-norm-v19",
+          "run_id": "run_002",
+          "replay": {
+            "mode": "required",
+            "reason": null
+          },
+          "determinism": "deterministic",
+          "determinism_retry": null,
+          "phases": [
+            "post",
+            "pre",
+            "rebuild"
+          ],
+          "passed": true
+        },
+        {
+          "package_id": "vllm-silu-and-mul-v20",
+          "run_id": "run_001",
+          "replay": {
+            "mode": "required",
+            "reason": null
+          },
+          "determinism": "deterministic",
+          "determinism_retry": null,
+          "phases": [
+            "post",
+            "pre",
+            "rebuild"
+          ],
+          "passed": true
+        },
+        {
+          "package_id": "vllm-silu-and-mul-v20",
+          "run_id": "run_002",
+          "replay": {
+            "mode": "required",
+            "reason": null
+          },
+          "determinism": "deterministic",
+          "determinism_retry": null,
+          "phases": [
+            "post",
+            "pre",
+            "rebuild"
+          ],
+          "passed": true
+        },
+        {
+          "package_id": "tilekernels-batched-transpose-v21",
+          "run_id": "run_001",
+          "replay": {
+            "mode": "required",
+            "reason": null
+          },
+          "determinism": "deterministic",
+          "determinism_retry": null,
+          "phases": [
+            "post",
+            "pre",
+            "rebuild"
+          ],
+          "passed": true
+        },
+        {
+          "package_id": "tilekernels-batched-transpose-v21",
+          "run_id": "run_002",
+          "replay": {
+            "mode": "required",
+            "reason": null
+          },
+          "determinism": "deterministic",
+          "determinism_retry": null,
+          "phases": [
+            "post",
+            "pre",
+            "rebuild"
+          ],
+          "passed": true
+        }
+      ]
+    },
+    "duels": {
+      "passed": true,
+      "detail": [
+        {
+          "package_id": "mctlass-dense-gemm-v14",
+          "duel": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v21/mctlass-dense-gemm/runs/run_004/duel.json",
+          "decision": "candidate",
+          "selected": "candidate_001",
+          "problems": [],
+          "passed": true
+        },
+        {
+          "package_id": "mcoplib-moe-gate-v14",
+          "duel": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v21/mcoplib-moe-gate/runs/run_005/duel.json",
+          "decision": "candidate",
+          "selected": "candidate_002",
+          "problems": [],
+          "passed": true
+        },
+        {
+          "package_id": "mcflashinfer-block-sparse-offsets-v17",
+          "duel": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v21/mcflashinfer-block-sparse-offsets/runs/run_003/duel.json",
+          "decision": "candidate",
+          "selected": "candidate_002",
+          "problems": [],
+          "passed": true
+        },
+        {
+          "package_id": "tileops-min-p-mask-v19",
+          "duel": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v21/tileops-min-p-mask/runs/run_006/duel.json",
+          "decision": "candidate",
+          "selected": "candidate_002",
+          "problems": [],
+          "passed": true
+        },
+        {
+          "package_id": "flashattn-layer-norm-v19",
+          "duel": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v21/flashattn-layer-norm/runs/run_007/duel.json",
+          "decision": "incumbent",
+          "selected": "candidate_001",
+          "problems": [],
+          "passed": true
+        },
+        {
+          "package_id": "vllm-silu-and-mul-v20",
+          "duel": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v21/vllm-silu-and-mul/runs/run_008/duel.json",
+          "decision": "incumbent",
+          "selected": "candidate_001",
+          "problems": [],
+          "passed": true
+        },
+        {
+          "package_id": "tilekernels-batched-transpose-v21",
+          "duel": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v21/tilekernels-batched-transpose/runs/run_009/duel.json",
+          "decision": "candidate",
+          "selected": "candidate_002",
+          "problems": [],
+          "passed": true
+        }
+      ]
+    },
+    "test_after_selection": {
+      "passed": true,
+      "detail": null
+    },
+    "exact_test_workloads": {
+      "passed": true,
+      "detail": null
+    },
+    "workspace_boundaries": {
+      "passed": true,
+      "detail": [
+        {
+          "workspace": "mctlass-dense-gemm",
+          "violations": []
+        },
+        {
+          "workspace": "mcoplib-moe-gate",
+          "violations": []
+        },
+        {
+          "workspace": "mcflashinfer-block-sparse-offsets",
+          "violations": []
+        },
+        {
+          "workspace": "tileops-min-p-mask",
+          "violations": []
+        },
+        {
+          "workspace": "flashattn-layer-norm",
+          "violations": []
+        },
+        {
+          "workspace": "vllm-silu-and-mul",
+          "violations": []
+        },
+        {
+          "workspace": "tilekernels-batched-transpose",
+          "violations": []
+        },
+        {
+          "workspace": "tilelang-topk",
+          "violations": []
+        }
+      ]
+    },
+    "formal_campaign_checks": {
+      "passed": true,
+      "detail": []
+    },
+    "experiments": {
+      "passed": true,
+      "detail": []
+    },
+    "experience_ledger": {
+      "passed": true,
+      "detail": 8
+    },
+    "negative_controls": {
+      "passed": true,
+      "detail": [
+        {
+          "name": "freeze without preflight",
+          "rejected": true,
+          "detail": "check_freeze reports the missing preflight"
+        },
+        {
+          "name": "freeze with a post-freeze tool edit",
+          "rejected": true,
+          "detail": "check_freeze reports the changed tool content"
+        },
+        {
+          "name": "not_required replay without a determinism probe",
+          "rejected": true,
+          "detail": "campaign lineage rejects the unproven skip"
+        },
+        {
+          "name": "not_required replay with a deterministic probe",
+          "rejected": true,
+          "detail": "campaign lineage rejects the deterministic skip"
+        },
+        {
+          "name": "determinism probe hash mismatch",
+          "rejected": true,
+          "detail": "campaign lineage re-reads the probe and rejects the hash"
+        },
+        {
+          "name": "selection lineage-id swap",
+          "rejected": true,
+          "detail": "check_selection_lineage rejects the swapped lineage id"
+        },
+        {
+          "name": "selection run-id swap",
+          "rejected": true,
+          "detail": "check_selection_lineage rejects the swapped run id"
+        },
+        {
+          "name": "test workload in a validation stage",
+          "rejected": true,
+          "detail": "check_stage rejects a test workload under validation"
+        },
+        {
+          "name": "test stage without selection",
+          "rejected": true,
+          "detail": "check_stage requires a selection for a test stage"
+        },
+        {
+          "name": "duel pair mismatch",
+          "rejected": true,
+          "detail": "check_duel_pair rejects a different candidate run"
+        },
+        {
+          "name": "test-package duel",
+          "rejected": true,
+          "detail": "check_duel_pair rejects a duel for the test package"
+        },
+        {
+          "name": "lineage evidence without a build guard",
+          "rejected": true,
+          "detail": "check_lineage_evidence reports the missing guard"
+        },
+        {
+          "name": "stage-log/ledger mismatch",
+          "rejected": true,
+          "detail": "the stage-log check rejects a reordered log"
+        }
+      ]
+    },
+    "determinism": {
+      "passed": true,
+      "detail": {
+        "flashattn-layer-norm.json": "deterministic",
+        "mcflashinfer-block-sparse-offsets.json": "deterministic",
+        "mcoplib-moe-gate.json": "deterministic",
+        "mctlass-dense-gemm-2.json": "deterministic",
+        "mctlass-dense-gemm-3.json": "deterministic",
+        "mctlass-dense-gemm-4.json": "nondeterministic",
+        "mctlass-dense-gemm.json": "deterministic",
+        "tilekernels-batched-transpose.json": "deterministic",
+        "tilelang-topk.json": "deterministic",
+        "tileops-min-p-mask.json": "deterministic",
+        "vllm-silu-and-mul.json": "deterministic"
+      }
+    }
+  },
+  "negative_controls": [
+    {
+      "name": "freeze without preflight",
+      "rejected": true,
+      "detail": "check_freeze reports the missing preflight"
+    },
+    {
+      "name": "freeze with a post-freeze tool edit",
+      "rejected": true,
+      "detail": "check_freeze reports the changed tool content"
+    },
+    {
+      "name": "not_required replay without a determinism probe",
+      "rejected": true,
+      "detail": "campaign lineage rejects the unproven skip"
+    },
+    {
+      "name": "not_required replay with a deterministic probe",
+      "rejected": true,
+      "detail": "campaign lineage rejects the deterministic skip"
+    },
+    {
+      "name": "determinism probe hash mismatch",
+      "rejected": true,
+      "detail": "campaign lineage re-reads the probe and rejects the hash"
+    },
+    {
+      "name": "selection lineage-id swap",
+      "rejected": true,
+      "detail": "check_selection_lineage rejects the swapped lineage id"
+    },
+    {
+      "name": "selection run-id swap",
+      "rejected": true,
+      "detail": "check_selection_lineage rejects the swapped run id"
+    },
+    {
+      "name": "test workload in a validation stage",
+      "rejected": true,
+      "detail": "check_stage rejects a test workload under validation"
+    },
+    {
+      "name": "test stage without selection",
+      "rejected": true,
+      "detail": "check_stage requires a selection for a test stage"
+    },
+    {
+      "name": "duel pair mismatch",
+      "rejected": true,
+      "detail": "check_duel_pair rejects a different candidate run"
+    },
+    {
+      "name": "test-package duel",
+      "rejected": true,
+      "detail": "check_duel_pair rejects a duel for the test package"
+    },
+    {
+      "name": "lineage evidence without a build guard",
+      "rejected": true,
+      "detail": "check_lineage_evidence reports the missing guard"
+    },
+    {
+      "name": "stage-log/ledger mismatch",
+      "rejected": true,
+      "detail": "the stage-log check rejects a reordered log"
+    }
+  ],
+  "passed": true,
+  "problems": [],
+  "created_at": "2026-12-06T03:29:05.758891+00:00"
+}

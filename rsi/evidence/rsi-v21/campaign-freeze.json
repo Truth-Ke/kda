@@ -1,0 +1,180 @@
+{
+  "schema": "kda-campaign-freeze/2",
+  "campaign_id": "rsi-v21-continuous",
+  "manifest_path": "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/campaign-v21/campaign.yaml",
+  "manifest_sha256": "fb95d978ba4833f3623cd037613e2a2c634708f47125432f50891b1455241865",
+  "split_sha256": "28349f7bc9e10703059f10cf3f2576b832f193fd90e30cd16900e405c9dba97c",
+  "kda_commit": "6dd7fcf60a63c449b2725effb95ff819a52d4667",
+  "wiki_commit": "a732292396d61d1dadf14d689c6c5b0d40a05a8b",
+  "dirty": false,
+  "tool_sha256": "f98ca671dd1121b1256892abc2a2f1a3eab21dd7f7e69972e18ef4aa4ec17f6e",
+  "tool_files": {
+    "scripts/attempt_log.py": "bc3e0dc47bdce2acc67abc4a1d7367b2d3eacfe4528fed91f6f47d78745c940b",
+    "scripts/benchmark_evidence.py": "b8debf3cc9ca49d92ed30d6c966ce83d4cea3e900e7dd4e8f81e313a816ece64",
+    "scripts/build_determinism.py": "4cbc1276ab41841de846ece2f41dcc7b80d2f7d63e1da89f3d7d83ff5db91a69",
+    "scripts/build_guard.py": "c99f2a9ebf220cf15c343412f1a72acda83323aba442073e7b762912527a5ab3",
+    "scripts/campaign.py": "58796c61ab141c30f4e59fe783ce1b5b4cbb2ce66e2ebb4de9db4c1c6b44af45",
+    "scripts/campaign_evidence.py": "2b848b13abdf44be5c9c8445c9bba1a4ee53a2d4370a8a0bbe0e242d411c591a",
+    "scripts/command_runner.py": "38ca3ab30ae732e51e05de6af03d806be0ed1d029ce08a486a9a4da2f3b00853",
+    "scripts/duel_evidence.py": "8788de73812a5b8c94b035a9d2db796f8f9c9f9ca6a3532d32f7c92f942ba9d1",
+    "scripts/kda.py": "b9a273d09e8ddfdcc662c93082a53283ca1d4637befbdb8e77141c5898a08a8f",
+    "scripts/paired_stats.py": "767996b1d8a3c19d18fe5f2ef21fc3cfefc481460b6bbb467160c71dd2ae2143",
+    "scripts/platforms/__init__.py": "06de17345006740791c21681dac222ba63c98aea583f70ae4fbbe961164fc8f2",
+    "scripts/platforms/base.py": "5da560061e628a045eab5f715371e837a37cc3597ada24c5c1db949d577c6e20",
+    "scripts/platforms/metax.py": "6d3dd54ac41f7d815d18dcd71d7713e0549c38a6762dcb9fba9a6564219f2eeb",
+    "scripts/provenance.py": "64b3c58174975bf3ca812b774c088bccb09d04266bc6e32ba04daa011720a824",
+    "scripts/task_package.py": "a220e22c2061b607c78dfb3e8180d4ad16ba764948ec83c8a48f58b1c2480133"
+  },
+  "variance_pilot": {
+    "path": "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/campaign-v14/variance-pilot.json",
+    "sha256": "46528f56689562734b39ca753b2c415518cb6f4a0ca3aa4be92069f6318de2e8",
+    "chosen_estimator": "arm-median-half-split"
+  },
+  "candidate_lineage_sha256": "e95e145831da6212b03f76ff17293aefe5478666c6236de7b9cd824cbae7d6fc",
+  "preflight": {
+    "path": "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/campaign-v21/campaign-preflight.json",
+    "sha256": "ad29a504ff45f96df9f9f14d3253c494b1a8283929899a8093d91ede2846c269",
+    "campaign_id": "rsi-v21-continuous",
+    "manifest_sha256": "fb95d978ba4833f3623cd037613e2a2c634708f47125432f50891b1455241865",
+    "passed": true
+  },
+  "packages": {
+    "mctlass-dense-gemm-v14": {
+      "path": "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/packages/mctlass-dense-gemm-v14",
+      "role": "measured",
+      "operator_family": "mctlass",
+      "manifest_sha256": "c0a270776ac530f0210860d42b8ea7ff975fefec56203cf1dc52533c1589ccd6",
+      "task_yaml_sha256": "9eb35fff6197895bf501929979f8528fb662d7aef837cfed0b5f42152b3ad35c",
+      "evaluator_hashes": {
+        "eval/benchmark.sh": "de9671ed3e9bdacd7ff12e76eb39c0c6c9d31fb3ec4b793cf732fe3ce7814ae4",
+        "eval/duel.sh": "3ae02e7dddd1946939528cd9deac6ab0a8465e61978803eed809b92de29ef7ad",
+        "eval/make_benchmark.py": "5cb4d736b29ce6e92b21ca680e3a1930079d78115a0299195f1b43a41cd59007",
+        "eval/make_duel.py": "8d4c61b5bf10ba01938aacee0ee6d64ef672733b791f480a90f0ee08524fc6bb",
+        "eval/validate.py": "052aa3d14f9d74de088b12b8e452778d7a42a0272e75c7001d97f41ddf5380d0",
+        "eval/validate.sh": "9d8a96e9367051a76329e348467b643481242f2bd74eff17c66e4c51663711a8",
+        "reference.py": "da6782c649d85499c5aa7bbd6026aac075023579acc1880bda9e6deefe0c0b59"
+      },
+      "held_out_sha256": "3f647f6dc23977199fbfe25ee1a57dc0edc7ba683d6770171145fcfc34ac32b1"
+    },
+    "mcoplib-moe-gate-v14": {
+      "path": "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/packages/mcoplib-moe-gate-v14",
+      "role": "measured",
+      "operator_family": "mcoplib",
+      "manifest_sha256": "203ea46d0ef8d00c0151abfe9e613d5c0a9ec90db6fe3c0e4c6d80c0b81fd407",
+      "task_yaml_sha256": "d158583a6ef8bca255c29ce02c66e560b513e6bc64c05e3cdf5b96163034e302",
+      "evaluator_hashes": {
+        "bench/correctness.py": "b90991d78f1a2404cbd5233f1fbd7ebddc030b5934ee033b2bac53476db9b96a",
+        "bench/duel_runner.py": "2b5c2a71bd9d4fdbe65e82620a73c2360e7252768af6064b142c8bf4c64ac5a6",
+        "bench/merge_benchmark.py": "24d857430b166ae2200ec7488a231252424b0fa3403381e38f9692d1626bd5ba",
+        "bench/runner.py": "4e0ca910ceb4e148c03e2891136b5371e686b5e12ef6c14817be9789247e8919",
+        "eval/benchmark.sh": "8de63f21952bc7554d3bf4314aa37df0e1cb96820044583a83cf0ccdb999e7c4",
+        "eval/duel.sh": "da7266c49422162898eaa673e417c3f85173e22e40c912b77de0df204d0aa242",
+        "eval/make_duel.py": "177eeeb4e021c1462d09c98b73b6c979f007065b511dd26d4bc1ec6c0e01830b",
+        "eval/validate.sh": "a1adeb6362e08a842b152c56d3180d702eeca7f8f9465757f44b10eee8f6aab8",
+        "reference.py": "d24a82ea9e3f57297384014f2c9d85806c91981a9d9f5f531b43483fca0cddfd"
+      },
+      "held_out_sha256": null
+    },
+    "mcflashinfer-block-sparse-offsets-v17": {
+      "path": "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/packages/mcflashinfer-block-sparse-offsets-v17",
+      "role": "measured",
+      "operator_family": "mcflashinfer-block-sparse-offsets",
+      "manifest_sha256": "2b9bd966ce2579e60eb750b89b8159ee7ae522a7ba78bf77704140eda0e43213",
+      "task_yaml_sha256": "f6504c353c3bdd6eb920e6aedb11af1711a06c08d9d4579382dd1bf228af9531",
+      "evaluator_hashes": {
+        "eval/benchmark.sh": "59f1781c528334b7d3d63c9152ec83906e29b49a4b9b1dbd7e50079e11adfc5d",
+        "eval/make_benchmark.py": "5327d817fba0ad8252353b4090330d81780be8ec5504b4e86dc74003ba147fbb",
+        "eval/validate.py": "cd9b43e97374eea253f22c56c94a2a1474eb493de40ed3ab5dd5ea88263f5559",
+        "eval/validate.sh": "13bee8d0d2108b34a86f8f868c39e284174f94b5db1601d3fcc8dc3b281135b3",
+        "reference.py": "63e1bd59555091a496295e30f5892ad096b1d01fb8df60afcf2494d80ad46866",
+        "eval/duel.sh": "a0502a008c10fbb0a1edfad2e6327f63abdc4ed83b7e3c4dedd164cc174c2d22",
+        "eval/make_duel.py": "6444c7498b7de0a735633582485de18f5bd45c6edc1b6b9a0e5ca5f6b2a3d7b1"
+      },
+      "held_out_sha256": null
+    },
+    "tileops-min-p-mask-v19": {
+      "path": "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/packages/tileops-min-p-mask-v19",
+      "role": "measured",
+      "operator_family": "tileops-min-p-mask",
+      "manifest_sha256": "0fbd0ab7f20e9e09b9800c59518eef28d98651552f66125f8acad4cdac6be1b7",
+      "task_yaml_sha256": "26900485bd3e66f3f2b316034e3ea577b6659cf33106c5ccf6d05c9d42a5f028",
+      "evaluator_hashes": {
+        "eval/benchmark.sh": "57f7ac7cfbe1274e2f77bc9f3c453ddafc3b6e80a0edcc13c347af23fc125f4a",
+        "eval/duel.sh": "04ad9b658e290f5e53458180192f67e3d6d7016083a98b4cfb75c69c8eef1f14",
+        "eval/make_benchmark.py": "5327d817fba0ad8252353b4090330d81780be8ec5504b4e86dc74003ba147fbb",
+        "eval/make_duel.py": "6444c7498b7de0a735633582485de18f5bd45c6edc1b6b9a0e5ca5f6b2a3d7b1",
+        "eval/validate.py": "f2d4b34ae6a9cdd0ce066fd98e07414c1b78be34f91bc743de371393acc4ae38",
+        "eval/validate.sh": "13bee8d0d2108b34a86f8f868c39e284174f94b5db1601d3fcc8dc3b281135b3",
+        "reference.py": "7a5e0b4a7c593e8a27370702ef7b6f98c1dcc6a2832cbe947ad7c52ebda27e0f"
+      },
+      "held_out_sha256": null
+    },
+    "flashattn-layer-norm-v19": {
+      "path": "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/packages/flashattn-layer-norm-v19",
+      "role": "measured",
+      "operator_family": "flashattn-layer-norm",
+      "manifest_sha256": "50741a27936ce986ae6a285b23eab2531dcb182b57ef75af5ea9b23fd62a2156",
+      "task_yaml_sha256": "615b25b19f3dedf8be27610830f35419327ed2268596ce90f67e2ba983a4d730",
+      "evaluator_hashes": {
+        "eval/benchmark.sh": "c23c27bc532bf0b5db1f837d51d8a7f8ee46c676f83ee9c9c801efd267bca27b",
+        "eval/duel.sh": "0e5e29406e49bada3e491425c0e8ddd081ad915da099aee44829ef46d1d02733",
+        "eval/make_benchmark.py": "5327d817fba0ad8252353b4090330d81780be8ec5504b4e86dc74003ba147fbb",
+        "eval/make_duel.py": "6444c7498b7de0a735633582485de18f5bd45c6edc1b6b9a0e5ca5f6b2a3d7b1",
+        "eval/validate.py": "d2cf94a28cee512f7f47defaaf67d9f673915606167d4880368b7bd03db9de55",
+        "eval/validate.sh": "13bee8d0d2108b34a86f8f868c39e284174f94b5db1601d3fcc8dc3b281135b3",
+        "reference.py": "5a897ad144eda39d54ef0bffd047da98a53bbf0c01e782aea5bd7e02bcc5543d"
+      },
+      "held_out_sha256": null
+    },
+    "vllm-silu-and-mul-v20": {
+      "path": "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/packages/vllm-silu-and-mul-v20",
+      "role": "measured",
+      "operator_family": "vllm-silu-and-mul",
+      "manifest_sha256": "d268e3afef7085cfe008e8d8f873fc6fd1753ac59d892a2f554228aae4715bca",
+      "task_yaml_sha256": "99585edb83217584c106b055d3542715ce381002b6dc8ec3a13659b68d82613b",
+      "evaluator_hashes": {
+        "eval/benchmark.sh": "fda484f14ea3f1aeb45c48af5ed2f507f03a33bee1ea58141ad4470755b3dd8e",
+        "eval/duel.sh": "e65fb89a7d1f17f131a1b49a43cc43e476446903988b84d8893494d95fdaa551",
+        "eval/make_benchmark.py": "5327d817fba0ad8252353b4090330d81780be8ec5504b4e86dc74003ba147fbb",
+        "eval/make_duel.py": "6444c7498b7de0a735633582485de18f5bd45c6edc1b6b9a0e5ca5f6b2a3d7b1",
+        "eval/validate.py": "bff2c2772f978c65cdc150480b75812a29346011e00cc9670456074043a49590",
+        "eval/validate.sh": "13bee8d0d2108b34a86f8f868c39e284174f94b5db1601d3fcc8dc3b281135b3",
+        "reference.py": "75bc623315c22d4410a52b8d2caff763e5c85a4265f54264d3068f257dd75ad3"
+      },
+      "held_out_sha256": null
+    },
+    "tilekernels-batched-transpose-v21": {
+      "path": "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/packages/tilekernels-batched-transpose-v21",
+      "role": "measured",
+      "operator_family": "tilekernels-batched-transpose",
+      "manifest_sha256": "18c1a273b3108648e6311e81a17104761a5e7d314075ff770c1dd96d492a36ba",
+      "task_yaml_sha256": "d552d5eecaeb7fa45e600598f97b71b1beed6213131c5d5902815e25bac5c2c2",
+      "evaluator_hashes": {
+        "eval/benchmark.sh": "59eb00ef0a6494c55bb00e3828775386ef323fe739e8c72d246bb4211b726e7b",
+        "eval/duel.sh": "01d9d1ee61e8b63e8a59bcee3a5719577a3b29cbee8d032966cdb18e330dc88f",
+        "eval/make_benchmark.py": "5327d817fba0ad8252353b4090330d81780be8ec5504b4e86dc74003ba147fbb",
+        "eval/make_duel.py": "6444c7498b7de0a735633582485de18f5bd45c6edc1b6b9a0e5ca5f6b2a3d7b1",
+        "eval/validate.py": "274dce4fcb4e9843cf073aba62a618623a2c63d4ed11c8257bc6c37a1762cc3c",
+        "eval/validate.sh": "13bee8d0d2108b34a86f8f868c39e284174f94b5db1601d3fcc8dc3b281135b3",
+        "reference.py": "055eb0751e2378aeb916b83a2930926a5ccd81f64b56de499482d2ca7eca48fb"
+      },
+      "held_out_sha256": null
+    },
+    "tilelang-topk-v21": {
+      "path": "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/packages/tilelang-topk-v21",
+      "role": "test",
+      "operator_family": "tilelang-topk",
+      "manifest_sha256": "d6cee9ae0414f741980f6f7997155d699e85a1a35696ac1617ce35d33b287f51",
+      "task_yaml_sha256": "cbcecf68927a32f753d0b15cc376bf031bb2842ef74bf092f693165d8b512c39",
+      "evaluator_hashes": {
+        "eval/benchmark.sh": "d78c912c1b0c82e1e53f44de39abfc987a80440943e593ee92519e489663ceb2",
+        "eval/make_benchmark.py": "8d28224ff539c80c0eb3ebd3702ee4a74a87099245728044ca1a21ad642c7fb3",
+        "eval/validate.py": "d8301de5526efc6b71bf17069d1c28c2f14e3dc1df2005c3504095515396bfb1",
+        "eval/validate.sh": "f277fd81c19ef1c7c21745838dae716f79bce8c37ee02139082870efa832e3d8",
+        "reference.py": "ab5b6400c44466f2944d60c4b0e2eb88ce15bcfb4b1837773942335d8f08749a"
+      },
+      "held_out_sha256": null
+    }
+  },
+  "frozen_at": "2026-12-06T02:50:52.312710+00:00"
+}

@@ -1,0 +1,485 @@
+{
+  "campaign_id": "rsi-v20-continuous",
+  "manifest_sha256": "be39882de71129bce6c49286b61be1a3562610e3e5b46163747a803fe7eb970c",
+  "split_sha256": "de58e7827981228c85f06eb2007afe000d5c82973d6d0f4204bd35a3b149b9bb",
+  "freeze_sha256": "6d7b748da742598741c39a0bda93e797d684aee961fb11cc8932950ac36ea608",
+  "preflight_sha256": "6c8de6e3fa2b3712f4817d50be999b13983ca724d615653d4ab5e0a4b82de293",
+  "lineage_sha256": "750d80d149dd4ee4969b0c6e035cc3636ff9b4171ad9dd7cba788164ab3cec12",
+  "selection_sha256": "aefce140cbd49438df2bf78281db8f81ff6aa794c3c4c5622fb8080b7edc8af0",
+  "test_decision_sha256": "383514c1be3f000ec737fcd5337174b92b357ea37e866ad5af63e37d1c57248c",
+  "checks": {
+    "freeze": true,
+    "preflight_sha256": true,
+    "preflight_manifest": true,
+    "preflight_split": true,
+    "lineage_evidence": true,
+    "selection_lineage": true,
+    "test_decision": true,
+    "paired_items": true,
+    "six_measured_families": true,
+    "seven_packages": true,
+    "test_one_family": true,
+    "build_guards": true,
+    "duels": true,
+    "test_after_selection": true,
+    "exact_test_workloads": true,
+    "workspace_boundaries": true,
+    "formal_campaign_checks": true,
+    "experience_ledger": true,
+    "campaign_evidence": true
+  },
+  "check_details": {
+    "freeze": {
+      "passed": true,
+      "detail": []
+    },
+    "preflight_sha256": {
+      "passed": true,
+      "detail": null
+    },
+    "preflight_manifest": {
+      "passed": true,
+      "detail": null
+    },
+    "preflight_split": {
+      "passed": true,
+      "detail": null
+    },
+    "lineage_evidence": {
+      "passed": true,
+      "detail": []
+    },
+    "selection_lineage": {
+      "passed": true,
+      "detail": []
+    },
+    "test_decision": {
+      "passed": true,
+      "detail": []
+    },
+    "paired_items": {
+      "passed": true,
+      "detail": 64
+    },
+    "six_measured_families": {
+      "passed": true,
+      "detail": [
+        "flashattn-layer-norm",
+        "mcflashinfer-block-sparse-offsets",
+        "mcoplib",
+        "mctlass",
+        "tileops-min-p-mask",
+        "vllm-silu-and-mul"
+      ]
+    },
+    "seven_packages": {
+      "passed": true,
+      "detail": null
+    },
+    "test_one_family": {
+      "passed": true,
+      "detail": [
+        "tilekernels-batched-transpose"
+      ]
+    },
+    "build_guards": {
+      "passed": true,
+      "detail": [
+        {
+          "package_id": "mctlass-dense-gemm-v14",
+          "run_id": "run_001",
+          "replay": {
+            "mode": "not_required",
+            "reason": "mctlass cucc is non-deterministic across identical idle builds; the pre/post identity check is kept"
+          },
+          "phases": [
+            "post",
+            "pre"
+          ],
+          "passed": true
+        },
+        {
+          "package_id": "mctlass-dense-gemm-v14",
+          "run_id": "run_002",
+          "replay": {
+            "mode": "not_required",
+            "reason": "mctlass cucc is non-deterministic across identical idle builds; the pre/post identity check is kept"
+          },
+          "phases": [
+            "post",
+            "pre"
+          ],
+          "passed": true
+        },
+        {
+          "package_id": "mcoplib-moe-gate-v14",
+          "run_id": "run_001",
+          "replay": {
+            "mode": "not_required",
+            "reason": "mcoplib toolchain cost: about four minutes per build"
+          },
+          "phases": [
+            "post",
+            "pre"
+          ],
+          "passed": true
+        },
+        {
+          "package_id": "mcoplib-moe-gate-v14",
+          "run_id": "run_003",
+          "replay": {
+            "mode": "not_required",
+            "reason": "mcoplib toolchain cost: about four minutes per build"
+          },
+          "phases": [
+            "post",
+            "pre"
+          ],
+          "passed": true
+        },
+        {
+          "package_id": "mcflashinfer-block-sparse-offsets-v17",
+          "run_id": "run_001",
+          "replay": {
+            "mode": "required",
+            "reason": null
+          },
+          "phases": [
+            "post",
+            "pre",
+            "rebuild"
+          ],
+          "passed": true
+        },
+        {
+          "package_id": "mcflashinfer-block-sparse-offsets-v17",
+          "run_id": "run_002",
+          "replay": {
+            "mode": "required",
+            "reason": null
+          },
+          "phases": [
+            "post",
+            "pre",
+            "rebuild"
+          ],
+          "passed": true
+        },
+        {
+          "package_id": "tileops-min-p-mask-v19",
+          "run_id": "run_001",
+          "replay": {
+            "mode": "required",
+            "reason": null
+          },
+          "phases": [
+            "post",
+            "pre",
+            "rebuild"
+          ],
+          "passed": true
+        },
+        {
+          "package_id": "tileops-min-p-mask-v19",
+          "run_id": "run_002",
+          "replay": {
+            "mode": "required",
+            "reason": null
+          },
+          "phases": [
+            "post",
+            "pre",
+            "rebuild"
+          ],
+          "passed": true
+        },
+        {
+          "package_id": "flashattn-layer-norm-v19",
+          "run_id": "run_001",
+          "replay": {
+            "mode": "required",
+            "reason": null
+          },
+          "phases": [
+            "post",
+            "pre",
+            "rebuild"
+          ],
+          "passed": true
+        },
+        {
+          "package_id": "flashattn-layer-norm-v19",
+          "run_id": "run_002",
+          "replay": {
+            "mode": "required",
+            "reason": null
+          },
+          "phases": [
+            "post",
+            "pre",
+            "rebuild"
+          ],
+          "passed": true
+        },
+        {
+          "package_id": "vllm-silu-and-mul-v20",
+          "run_id": "run_001",
+          "replay": {
+            "mode": "required",
+            "reason": null
+          },
+          "phases": [
+            "post",
+            "pre",
+            "rebuild"
+          ],
+          "passed": true
+        },
+        {
+          "package_id": "vllm-silu-and-mul-v20",
+          "run_id": "run_002",
+          "replay": {
+            "mode": "required",
+            "reason": null
+          },
+          "phases": [
+            "post",
+            "pre",
+            "rebuild"
+          ],
+          "passed": true
+        }
+      ]
+    },
+    "duels": {
+      "passed": true,
+      "detail": [
+        {
+          "package_id": "mctlass-dense-gemm-v14",
+          "duel": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v20/mctlass-dense-gemm/runs/run_004/duel.json",
+          "decision": "candidate",
+          "selected": "candidate_001",
+          "problems": [],
+          "passed": true
+        },
+        {
+          "package_id": "mcoplib-moe-gate-v14",
+          "duel": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v20/mcoplib-moe-gate/runs/run_005/duel.json",
+          "decision": "candidate",
+          "selected": "candidate_002",
+          "problems": [],
+          "passed": true
+        },
+        {
+          "package_id": "mcflashinfer-block-sparse-offsets-v17",
+          "duel": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v20/mcflashinfer-block-sparse-offsets/runs/run_003/duel.json",
+          "decision": "candidate",
+          "selected": "candidate_002",
+          "problems": [],
+          "passed": true
+        },
+        {
+          "package_id": "tileops-min-p-mask-v19",
+          "duel": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v20/tileops-min-p-mask/runs/run_006/duel.json",
+          "decision": "candidate",
+          "selected": "candidate_002",
+          "problems": [],
+          "passed": true
+        },
+        {
+          "package_id": "flashattn-layer-norm-v19",
+          "duel": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v20/flashattn-layer-norm/runs/run_007/duel.json",
+          "decision": "incumbent",
+          "selected": "candidate_001",
+          "problems": [],
+          "passed": true
+        },
+        {
+          "package_id": "vllm-silu-and-mul-v20",
+          "duel": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v20/vllm-silu-and-mul/runs/run_008/duel.json",
+          "decision": "incumbent",
+          "selected": "candidate_001",
+          "problems": [],
+          "passed": true
+        }
+      ]
+    },
+    "test_after_selection": {
+      "passed": true,
+      "detail": null
+    },
+    "exact_test_workloads": {
+      "passed": true,
+      "detail": null
+    },
+    "workspace_boundaries": {
+      "passed": true,
+      "detail": [
+        {
+          "workspace": "mctlass-dense-gemm",
+          "violations": []
+        },
+        {
+          "workspace": "mcoplib-moe-gate",
+          "violations": []
+        },
+        {
+          "workspace": "mcflashinfer-block-sparse-offsets",
+          "violations": []
+        },
+        {
+          "workspace": "tileops-min-p-mask",
+          "violations": []
+        },
+        {
+          "workspace": "flashattn-layer-norm",
+          "violations": []
+        },
+        {
+          "workspace": "vllm-silu-and-mul",
+          "violations": []
+        },
+        {
+          "workspace": "tilekernels-batched-transpose",
+          "violations": []
+        }
+      ]
+    },
+    "formal_campaign_checks": {
+      "passed": true,
+      "detail": []
+    },
+    "experience_ledger": {
+      "passed": true,
+      "detail": 7
+    }
+  },
+  "negative_controls": [
+    {
+      "name": "freeze without preflight",
+      "rejected": true,
+      "detail": "check_freeze reports the missing preflight"
+    },
+    {
+      "name": "freeze with a post-freeze tool edit",
+      "rejected": true,
+      "detail": "check_freeze reports the changed tool content"
+    },
+    {
+      "name": "freeze with a failed preflight",
+      "rejected": true,
+      "detail": "check_freeze reports the non-passing preflight"
+    },
+    {
+      "name": "selection lineage-id swap",
+      "rejected": true,
+      "detail": "check_selection_lineage rejects the swapped lineage id"
+    },
+    {
+      "name": "selection run-id swap",
+      "rejected": true,
+      "detail": "check_selection_lineage rejects the swapped run id"
+    },
+    {
+      "name": "test workload in a validation stage",
+      "rejected": true,
+      "detail": "check_stage rejects a test workload under validation"
+    },
+    {
+      "name": "test stage without selection",
+      "rejected": true,
+      "detail": "check_stage requires a selection for a test stage"
+    },
+    {
+      "name": "duel pair mismatch",
+      "rejected": true,
+      "detail": "check_duel_pair rejects a different candidate run"
+    },
+    {
+      "name": "test-package duel",
+      "rejected": true,
+      "detail": "check_duel_pair rejects a duel for the test package"
+    },
+    {
+      "name": "lineage evidence without a build guard",
+      "rejected": true,
+      "detail": "check_lineage_evidence reports the missing guard"
+    },
+    {
+      "name": "stage-log/ledger mismatch",
+      "rejected": true,
+      "detail": "the stage-log check rejects a reordered log"
+    },
+    {
+      "name": "formal stage with a different tool hash",
+      "rejected": true,
+      "detail": "the stage-log check rejects a formal stage from another tool"
+    },
+    {
+      "name": "campaign evidence with a missing live record",
+      "rejected": true,
+      "detail": "check reports the missing test-decision.json"
+    },
+    {
+      "name": "docs-only campaign copy",
+      "rejected": true,
+      "detail": "check reports a manifest path outside the checked directory"
+    }
+  ],
+  "passed": true,
+  "problems": [],
+  "campaign_evidence": {
+    "passed": true,
+    "problems": [],
+    "records": {
+      "campaign-preflight.json": "6c8de6e3fa2b3712f4817d50be999b13983ca724d615653d4ab5e0a4b82de293",
+      "campaign-freeze.json": "6d7b748da742598741c39a0bda93e797d684aee961fb11cc8932950ac36ea608",
+      "campaign-lineage.json": "750d80d149dd4ee4969b0c6e035cc3636ff9b4171ad9dd7cba788164ab3cec12",
+      "selection.json": "aefce140cbd49438df2bf78281db8f81ff6aa794c3c4c5622fb8080b7edc8af0",
+      "test-decision.json": "383514c1be3f000ec737fcd5337174b92b357ea37e866ad5af63e37d1c57248c",
+      "verification.json": "7a0974e7b9b8fdaf1a5fa7e048185de99b730735c45e6f01659964d27f758432",
+      "experiments.jsonl": "639c2049428ae1d50a1ef41804013196e75ae9f5e9a35a5166c17e6adb717441",
+      "experiments_check.json": "324c5ac883b598932d8ede4c167c2d3bbefbf669fe35da81ac1c1f2e9fb578f6",
+      "issues.jsonl": "3662c8a08fbf4543f2a4e7b53667454abde7bc0e95caa47223e429d799090bd5",
+      "decisions.jsonl": "a19355d91f44eaca18775491940b48a972bb9cbfa0cd195b970b58abd3952782",
+      "experience.jsonl": "997b9dca0cb1015fd8173c2a4d0992ec22516e5ba614916128f1e9276abdcb07",
+      "stage-log.jsonl": "8cf5c4a96b151c1b6417fe141dd9c905e55333dd67a5efd00d127e269dc13305"
+    },
+    "stage_log": {
+      "path": "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/campaign-v20/stage-log.jsonl",
+      "sha256": "8cf5c4a96b151c1b6417fe141dd9c905e55333dd67a5efd00d127e269dc13305",
+      "records": 53,
+      "ledgers": [
+        {
+          "name": "bsparse.jsonl",
+          "sha256": "509fda02ab1039d232bd5a08b0a114d9c6ecb6e334faeab42ac4d7b545467f20"
+        },
+        {
+          "name": "flashattn.jsonl",
+          "sha256": "cd883c279395a5c72e2dd868aeff6d9aa1088979a99267cf1d406762b2068d03"
+        },
+        {
+          "name": "mcoplib.jsonl",
+          "sha256": "8d857b334a7e67a3528058a052095f1e848a4add85b9895128faf814582093ff"
+        },
+        {
+          "name": "mctlass.jsonl",
+          "sha256": "6ea6728e4df88813de222b4189bd873f4844878cbcf4f04f41da5c578c6cd740"
+        },
+        {
+          "name": "minp.jsonl",
+          "sha256": "cf6492836ea20e56f9308cefb56d6d7481e4ae47965d89fadbce2c0962e86465"
+        },
+        {
+          "name": "transpose.jsonl",
+          "sha256": "f8b3a98a2ec4ba9f89ff75c06deedaf90c5e19edf379abcaa6dbd7b090382777"
+        },
+        {
+          "name": "vllm.jsonl",
+          "sha256": "babe8a801b0c446e587f9e67c037bb7e44bc67f7c7872ea8d699311e2f6e854f"
+        }
+      ],
+      "passed": true
+    }
+  }
+}

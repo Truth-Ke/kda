@@ -1,0 +1,22 @@
+{
+  "schema": "kda-build-determinism/2",
+  "state": "deterministic",
+  "passed": true,
+  "compiler": "cucc",
+  "compiler_found": true,
+  "sampling": {
+    "pairs_requested": 4,
+    "pairs_completed": 4,
+    "min_pairs": 4,
+    "confidence": "sampled",
+    "escalation": "conflict_marks_nondeterministic"
+  },
+  "first_binary_sha256": "bfa22e456f9ceda466a7e8fa6fa628da13c257d3669b90d7ecf90828050caf2e",
+  "second_binary_sha256": "bfa22e456f9ceda466a7e8fa6fa628da13c257d3669b90d7ecf90828050caf2e",
+  "retry_policy": {
+    "max_attempts": 16,
+    "identity_check": "pre_post"
+  },
+  "problems": [],
+  "output": "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/campaign-v24/determinism/tilekernels-batched-transpose.json"
+}

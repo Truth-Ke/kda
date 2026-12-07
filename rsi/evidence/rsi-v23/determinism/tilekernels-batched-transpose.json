@@ -1,0 +1,881 @@
+{
+  "artifacts": [
+    "runs/run_devdet/build/source.sha256",
+    "runs/run_devdet/build/binary.sha256",
+    "runs/run_devdet/build/runner"
+  ],
+  "build_dir": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v23/tilekernels-batched-transpose/runs/run_devdet/build",
+  "builds": [
+    {
+      "artifacts": [
+        {
+          "exists": true,
+          "expected_sha256": "2291d11acc2dd26a4d9ceffba26f5505065d92fc512df864ea63b3e1a2ce975a",
+          "matches": false,
+          "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v23/tilekernels-batched-transpose/runs/run_devdet/build/source.sha256",
+          "sha256": "b85487b3e5b8ce98b610fd07e758576dd58b86d695c613ff87ea1bc90c813f2f",
+          "size": 65
+        },
+        {
+          "exists": true,
+          "expected_sha256": "bfa22e456f9ceda466a7e8fa6fa628da13c257d3669b90d7ecf90828050caf2e",
+          "matches": false,
+          "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v23/tilekernels-batched-transpose/runs/run_devdet/build/binary.sha256",
+          "sha256": "24bfda0eb8adba8d5597965d172c435d71f1e96ddede406fff014c83653fc60f",
+          "size": 65
+        },
+        {
+          "exists": true,
+          "expected_sha256": "bfa22e456f9ceda466a7e8fa6fa628da13c257d3669b90d7ecf90828050caf2e",
+          "matches": true,
+          "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v23/tilekernels-batched-transpose/runs/run_devdet/build/runner",
+          "sha256": "bfa22e456f9ceda466a7e8fa6fa628da13c257d3669b90d7ecf90828050caf2e",
+          "size": 157904
+        }
+      ],
+      "binary_sha256": "bfa22e456f9ceda466a7e8fa6fa628da13c257d3669b90d7ecf90828050caf2e",
+      "binary_size": 157904,
+      "command": [
+        "bash",
+        "scripts/build.sh",
+        "run_devdet"
+      ],
+      "duration_s": 4.37,
+      "exit_code": 0,
+      "label": "pair_01_first",
+      "log": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v23/tilekernels-batched-transpose/runs/run_devdet/build_determinism/pair_01_first.log",
+      "manifest_sha256": "6a3560c5ac2bf2034087763492d64100565fa5440828c9c695d4980aafc5234f",
+      "problems": [
+        "artifact does not match: runs/run_devdet/build/source.sha256",
+        "artifact does not match: runs/run_devdet/build/binary.sha256"
+      ],
+      "source_sha256": "2291d11acc2dd26a4d9ceffba26f5505065d92fc512df864ea63b3e1a2ce975a",
+      "timed_out": false,
+      "verify": {
+        "artifacts": [
+          {
+            "declared_sha256": "2291d11acc2dd26a4d9ceffba26f5505065d92fc512df864ea63b3e1a2ce975a",
+            "expected_sha256": "2291d11acc2dd26a4d9ceffba26f5505065d92fc512df864ea63b3e1a2ce975a",
+            "label": "source.sha256",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v23/tilekernels-batched-transpose/runs/run_devdet/build/source.sha256"
+          },
+          {
+            "declared_sha256": "bfa22e456f9ceda466a7e8fa6fa628da13c257d3669b90d7ecf90828050caf2e",
+            "expected_sha256": "bfa22e456f9ceda466a7e8fa6fa628da13c257d3669b90d7ecf90828050caf2e",
+            "label": "binary.sha256",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v23/tilekernels-batched-transpose/runs/run_devdet/build/binary.sha256"
+          },
+          {
+            "actual_sha256": "bfa22e456f9ceda466a7e8fa6fa628da13c257d3669b90d7ecf90828050caf2e",
+            "exists": true,
+            "expected_sha256": "bfa22e456f9ceda466a7e8fa6fa628da13c257d3669b90d7ecf90828050caf2e",
+            "label": "runner",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v23/tilekernels-batched-transpose/runs/run_devdet/build/runner"
+          }
+        ],
+        "binary_sha256": "bfa22e456f9ceda466a7e8fa6fa628da13c257d3669b90d7ecf90828050caf2e",
+        "manifest": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v23/tilekernels-batched-transpose/runs/run_devdet/build/manifest.json",
+        "manifest_sha256": "6a3560c5ac2bf2034087763492d64100565fa5440828c9c695d4980aafc5234f",
+        "observed_binary_sha256": "bfa22e456f9ceda466a7e8fa6fa628da13c257d3669b90d7ecf90828050caf2e",
+        "observed_source_sha256": "2291d11acc2dd26a4d9ceffba26f5505065d92fc512df864ea63b3e1a2ce975a",
+        "passed": true,
+        "problems": [],
+        "source_files": [
+          {
+            "actual_sha256": "d00c0b6e9e819340010aceccc08b5a632dc4de04ad752afa07b38ab7172e31a6",
+            "exists": true,
+            "expected_sha256": "d00c0b6e9e819340010aceccc08b5a632dc4de04ad752afa07b38ab7172e31a6",
+            "label": "src/runner.cu",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v23/tilekernels-batched-transpose/src/runner.cu"
+          }
+        ],
+        "source_sha256": "2291d11acc2dd26a4d9ceffba26f5505065d92fc512df864ea63b3e1a2ce975a"
+      },
+      "verify_passed": true
+    },
+    {
+      "artifacts": [
+        {
+          "exists": true,
+          "expected_sha256": "2291d11acc2dd26a4d9ceffba26f5505065d92fc512df864ea63b3e1a2ce975a",
+          "matches": false,
+          "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v23/tilekernels-batched-transpose/runs/run_devdet/build/source.sha256",
+          "sha256": "b85487b3e5b8ce98b610fd07e758576dd58b86d695c613ff87ea1bc90c813f2f",
+          "size": 65
+        },
+        {
+          "exists": true,
+          "expected_sha256": "bfa22e456f9ceda466a7e8fa6fa628da13c257d3669b90d7ecf90828050caf2e",
+          "matches": false,
+          "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v23/tilekernels-batched-transpose/runs/run_devdet/build/binary.sha256",
+          "sha256": "24bfda0eb8adba8d5597965d172c435d71f1e96ddede406fff014c83653fc60f",
+          "size": 65
+        },
+        {
+          "exists": true,
+          "expected_sha256": "bfa22e456f9ceda466a7e8fa6fa628da13c257d3669b90d7ecf90828050caf2e",
+          "matches": true,
+          "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v23/tilekernels-batched-transpose/runs/run_devdet/build/runner",
+          "sha256": "bfa22e456f9ceda466a7e8fa6fa628da13c257d3669b90d7ecf90828050caf2e",
+          "size": 157904
+        }
+      ],
+      "binary_sha256": "bfa22e456f9ceda466a7e8fa6fa628da13c257d3669b90d7ecf90828050caf2e",
+      "binary_size": 157904,
+      "command": [
+        "bash",
+        "scripts/build.sh",
+        "run_devdet"
+      ],
+      "duration_s": 4.471,
+      "exit_code": 0,
+      "label": "pair_01_second",
+      "log": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v23/tilekernels-batched-transpose/runs/run_devdet/build_determinism/pair_01_second.log",
+      "manifest_sha256": "6a3560c5ac2bf2034087763492d64100565fa5440828c9c695d4980aafc5234f",
+      "problems": [
+        "artifact does not match: runs/run_devdet/build/source.sha256",
+        "artifact does not match: runs/run_devdet/build/binary.sha256"
+      ],
+      "source_sha256": "2291d11acc2dd26a4d9ceffba26f5505065d92fc512df864ea63b3e1a2ce975a",
+      "timed_out": false,
+      "verify": {
+        "artifacts": [
+          {
+            "declared_sha256": "2291d11acc2dd26a4d9ceffba26f5505065d92fc512df864ea63b3e1a2ce975a",
+            "expected_sha256": "2291d11acc2dd26a4d9ceffba26f5505065d92fc512df864ea63b3e1a2ce975a",
+            "label": "source.sha256",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v23/tilekernels-batched-transpose/runs/run_devdet/build/source.sha256"
+          },
+          {
+            "declared_sha256": "bfa22e456f9ceda466a7e8fa6fa628da13c257d3669b90d7ecf90828050caf2e",
+            "expected_sha256": "bfa22e456f9ceda466a7e8fa6fa628da13c257d3669b90d7ecf90828050caf2e",
+            "label": "binary.sha256",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v23/tilekernels-batched-transpose/runs/run_devdet/build/binary.sha256"
+          },
+          {
+            "actual_sha256": "bfa22e456f9ceda466a7e8fa6fa628da13c257d3669b90d7ecf90828050caf2e",
+            "exists": true,
+            "expected_sha256": "bfa22e456f9ceda466a7e8fa6fa628da13c257d3669b90d7ecf90828050caf2e",
+            "label": "runner",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v23/tilekernels-batched-transpose/runs/run_devdet/build/runner"
+          }
+        ],
+        "binary_sha256": "bfa22e456f9ceda466a7e8fa6fa628da13c257d3669b90d7ecf90828050caf2e",
+        "manifest": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v23/tilekernels-batched-transpose/runs/run_devdet/build/manifest.json",
+        "manifest_sha256": "6a3560c5ac2bf2034087763492d64100565fa5440828c9c695d4980aafc5234f",
+        "observed_binary_sha256": "bfa22e456f9ceda466a7e8fa6fa628da13c257d3669b90d7ecf90828050caf2e",
+        "observed_source_sha256": "2291d11acc2dd26a4d9ceffba26f5505065d92fc512df864ea63b3e1a2ce975a",
+        "passed": true,
+        "problems": [],
+        "source_files": [
+          {
+            "actual_sha256": "d00c0b6e9e819340010aceccc08b5a632dc4de04ad752afa07b38ab7172e31a6",
+            "exists": true,
+            "expected_sha256": "d00c0b6e9e819340010aceccc08b5a632dc4de04ad752afa07b38ab7172e31a6",
+            "label": "src/runner.cu",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v23/tilekernels-batched-transpose/src/runner.cu"
+          }
+        ],
+        "source_sha256": "2291d11acc2dd26a4d9ceffba26f5505065d92fc512df864ea63b3e1a2ce975a"
+      },
+      "verify_passed": true
+    },
+    {
+      "artifacts": [
+        {
+          "exists": true,
+          "expected_sha256": "2291d11acc2dd26a4d9ceffba26f5505065d92fc512df864ea63b3e1a2ce975a",
+          "matches": false,
+          "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v23/tilekernels-batched-transpose/runs/run_devdet/build/source.sha256",
+          "sha256": "b85487b3e5b8ce98b610fd07e758576dd58b86d695c613ff87ea1bc90c813f2f",
+          "size": 65
+        },
+        {
+          "exists": true,
+          "expected_sha256": "bfa22e456f9ceda466a7e8fa6fa628da13c257d3669b90d7ecf90828050caf2e",
+          "matches": false,
+          "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v23/tilekernels-batched-transpose/runs/run_devdet/build/binary.sha256",
+          "sha256": "24bfda0eb8adba8d5597965d172c435d71f1e96ddede406fff014c83653fc60f",
+          "size": 65
+        },
+        {
+          "exists": true,
+          "expected_sha256": "bfa22e456f9ceda466a7e8fa6fa628da13c257d3669b90d7ecf90828050caf2e",
+          "matches": true,
+          "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v23/tilekernels-batched-transpose/runs/run_devdet/build/runner",
+          "sha256": "bfa22e456f9ceda466a7e8fa6fa628da13c257d3669b90d7ecf90828050caf2e",
+          "size": 157904
+        }
+      ],
+      "binary_sha256": "bfa22e456f9ceda466a7e8fa6fa628da13c257d3669b90d7ecf90828050caf2e",
+      "binary_size": 157904,
+      "command": [
+        "bash",
+        "scripts/build.sh",
+        "run_devdet"
+      ],
+      "duration_s": 4.221,
+      "exit_code": 0,
+      "label": "pair_02_first",
+      "log": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v23/tilekernels-batched-transpose/runs/run_devdet/build_determinism/pair_02_first.log",
+      "manifest_sha256": "6a3560c5ac2bf2034087763492d64100565fa5440828c9c695d4980aafc5234f",
+      "problems": [
+        "artifact does not match: runs/run_devdet/build/source.sha256",
+        "artifact does not match: runs/run_devdet/build/binary.sha256"
+      ],
+      "source_sha256": "2291d11acc2dd26a4d9ceffba26f5505065d92fc512df864ea63b3e1a2ce975a",
+      "timed_out": false,
+      "verify": {
+        "artifacts": [
+          {
+            "declared_sha256": "2291d11acc2dd26a4d9ceffba26f5505065d92fc512df864ea63b3e1a2ce975a",
+            "expected_sha256": "2291d11acc2dd26a4d9ceffba26f5505065d92fc512df864ea63b3e1a2ce975a",
+            "label": "source.sha256",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v23/tilekernels-batched-transpose/runs/run_devdet/build/source.sha256"
+          },
+          {
+            "declared_sha256": "bfa22e456f9ceda466a7e8fa6fa628da13c257d3669b90d7ecf90828050caf2e",
+            "expected_sha256": "bfa22e456f9ceda466a7e8fa6fa628da13c257d3669b90d7ecf90828050caf2e",
+            "label": "binary.sha256",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v23/tilekernels-batched-transpose/runs/run_devdet/build/binary.sha256"
+          },
+          {
+            "actual_sha256": "bfa22e456f9ceda466a7e8fa6fa628da13c257d3669b90d7ecf90828050caf2e",
+            "exists": true,
+            "expected_sha256": "bfa22e456f9ceda466a7e8fa6fa628da13c257d3669b90d7ecf90828050caf2e",
+            "label": "runner",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v23/tilekernels-batched-transpose/runs/run_devdet/build/runner"
+          }
+        ],
+        "binary_sha256": "bfa22e456f9ceda466a7e8fa6fa628da13c257d3669b90d7ecf90828050caf2e",
+        "manifest": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v23/tilekernels-batched-transpose/runs/run_devdet/build/manifest.json",
+        "manifest_sha256": "6a3560c5ac2bf2034087763492d64100565fa5440828c9c695d4980aafc5234f",
+        "observed_binary_sha256": "bfa22e456f9ceda466a7e8fa6fa628da13c257d3669b90d7ecf90828050caf2e",
+        "observed_source_sha256": "2291d11acc2dd26a4d9ceffba26f5505065d92fc512df864ea63b3e1a2ce975a",
+        "passed": true,
+        "problems": [],
+        "source_files": [
+          {
+            "actual_sha256": "d00c0b6e9e819340010aceccc08b5a632dc4de04ad752afa07b38ab7172e31a6",
+            "exists": true,
+            "expected_sha256": "d00c0b6e9e819340010aceccc08b5a632dc4de04ad752afa07b38ab7172e31a6",
+            "label": "src/runner.cu",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v23/tilekernels-batched-transpose/src/runner.cu"
+          }
+        ],
+        "source_sha256": "2291d11acc2dd26a4d9ceffba26f5505065d92fc512df864ea63b3e1a2ce975a"
+      },
+      "verify_passed": true
+    },
+    {
+      "artifacts": [
+        {
+          "exists": true,
+          "expected_sha256": "2291d11acc2dd26a4d9ceffba26f5505065d92fc512df864ea63b3e1a2ce975a",
+          "matches": false,
+          "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v23/tilekernels-batched-transpose/runs/run_devdet/build/source.sha256",
+          "sha256": "b85487b3e5b8ce98b610fd07e758576dd58b86d695c613ff87ea1bc90c813f2f",
+          "size": 65
+        },
+        {
+          "exists": true,
+          "expected_sha256": "bfa22e456f9ceda466a7e8fa6fa628da13c257d3669b90d7ecf90828050caf2e",
+          "matches": false,
+          "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v23/tilekernels-batched-transpose/runs/run_devdet/build/binary.sha256",
+          "sha256": "24bfda0eb8adba8d5597965d172c435d71f1e96ddede406fff014c83653fc60f",
+          "size": 65
+        },
+        {
+          "exists": true,
+          "expected_sha256": "bfa22e456f9ceda466a7e8fa6fa628da13c257d3669b90d7ecf90828050caf2e",
+          "matches": true,
+          "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v23/tilekernels-batched-transpose/runs/run_devdet/build/runner",
+          "sha256": "bfa22e456f9ceda466a7e8fa6fa628da13c257d3669b90d7ecf90828050caf2e",
+          "size": 157904
+        }
+      ],
+      "binary_sha256": "bfa22e456f9ceda466a7e8fa6fa628da13c257d3669b90d7ecf90828050caf2e",
+      "binary_size": 157904,
+      "command": [
+        "bash",
+        "scripts/build.sh",
+        "run_devdet"
+      ],
+      "duration_s": 4.521,
+      "exit_code": 0,
+      "label": "pair_02_second",
+      "log": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v23/tilekernels-batched-transpose/runs/run_devdet/build_determinism/pair_02_second.log",
+      "manifest_sha256": "6a3560c5ac2bf2034087763492d64100565fa5440828c9c695d4980aafc5234f",
+      "problems": [
+        "artifact does not match: runs/run_devdet/build/source.sha256",
+        "artifact does not match: runs/run_devdet/build/binary.sha256"
+      ],
+      "source_sha256": "2291d11acc2dd26a4d9ceffba26f5505065d92fc512df864ea63b3e1a2ce975a",
+      "timed_out": false,
+      "verify": {
+        "artifacts": [
+          {
+            "declared_sha256": "2291d11acc2dd26a4d9ceffba26f5505065d92fc512df864ea63b3e1a2ce975a",
+            "expected_sha256": "2291d11acc2dd26a4d9ceffba26f5505065d92fc512df864ea63b3e1a2ce975a",
+            "label": "source.sha256",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v23/tilekernels-batched-transpose/runs/run_devdet/build/source.sha256"
+          },
+          {
+            "declared_sha256": "bfa22e456f9ceda466a7e8fa6fa628da13c257d3669b90d7ecf90828050caf2e",
+            "expected_sha256": "bfa22e456f9ceda466a7e8fa6fa628da13c257d3669b90d7ecf90828050caf2e",
+            "label": "binary.sha256",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v23/tilekernels-batched-transpose/runs/run_devdet/build/binary.sha256"
+          },
+          {
+            "actual_sha256": "bfa22e456f9ceda466a7e8fa6fa628da13c257d3669b90d7ecf90828050caf2e",
+            "exists": true,
+            "expected_sha256": "bfa22e456f9ceda466a7e8fa6fa628da13c257d3669b90d7ecf90828050caf2e",
+            "label": "runner",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v23/tilekernels-batched-transpose/runs/run_devdet/build/runner"
+          }
+        ],
+        "binary_sha256": "bfa22e456f9ceda466a7e8fa6fa628da13c257d3669b90d7ecf90828050caf2e",
+        "manifest": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v23/tilekernels-batched-transpose/runs/run_devdet/build/manifest.json",
+        "manifest_sha256": "6a3560c5ac2bf2034087763492d64100565fa5440828c9c695d4980aafc5234f",
+        "observed_binary_sha256": "bfa22e456f9ceda466a7e8fa6fa628da13c257d3669b90d7ecf90828050caf2e",
+        "observed_source_sha256": "2291d11acc2dd26a4d9ceffba26f5505065d92fc512df864ea63b3e1a2ce975a",
+        "passed": true,
+        "problems": [],
+        "source_files": [
+          {
+            "actual_sha256": "d00c0b6e9e819340010aceccc08b5a632dc4de04ad752afa07b38ab7172e31a6",
+            "exists": true,
+            "expected_sha256": "d00c0b6e9e819340010aceccc08b5a632dc4de04ad752afa07b38ab7172e31a6",
+            "label": "src/runner.cu",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v23/tilekernels-batched-transpose/src/runner.cu"
+          }
+        ],
+        "source_sha256": "2291d11acc2dd26a4d9ceffba26f5505065d92fc512df864ea63b3e1a2ce975a"
+      },
+      "verify_passed": true
+    },
+    {
+      "artifacts": [
+        {
+          "exists": true,
+          "expected_sha256": "2291d11acc2dd26a4d9ceffba26f5505065d92fc512df864ea63b3e1a2ce975a",
+          "matches": false,
+          "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v23/tilekernels-batched-transpose/runs/run_devdet/build/source.sha256",
+          "sha256": "b85487b3e5b8ce98b610fd07e758576dd58b86d695c613ff87ea1bc90c813f2f",
+          "size": 65
+        },
+        {
+          "exists": true,
+          "expected_sha256": "bfa22e456f9ceda466a7e8fa6fa628da13c257d3669b90d7ecf90828050caf2e",
+          "matches": false,
+          "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v23/tilekernels-batched-transpose/runs/run_devdet/build/binary.sha256",
+          "sha256": "24bfda0eb8adba8d5597965d172c435d71f1e96ddede406fff014c83653fc60f",
+          "size": 65
+        },
+        {
+          "exists": true,
+          "expected_sha256": "bfa22e456f9ceda466a7e8fa6fa628da13c257d3669b90d7ecf90828050caf2e",
+          "matches": true,
+          "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v23/tilekernels-batched-transpose/runs/run_devdet/build/runner",
+          "sha256": "bfa22e456f9ceda466a7e8fa6fa628da13c257d3669b90d7ecf90828050caf2e",
+          "size": 157904
+        }
+      ],
+      "binary_sha256": "bfa22e456f9ceda466a7e8fa6fa628da13c257d3669b90d7ecf90828050caf2e",
+      "binary_size": 157904,
+      "command": [
+        "bash",
+        "scripts/build.sh",
+        "run_devdet"
+      ],
+      "duration_s": 4.722,
+      "exit_code": 0,
+      "label": "pair_03_first",
+      "log": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v23/tilekernels-batched-transpose/runs/run_devdet/build_determinism/pair_03_first.log",
+      "manifest_sha256": "6a3560c5ac2bf2034087763492d64100565fa5440828c9c695d4980aafc5234f",
+      "problems": [
+        "artifact does not match: runs/run_devdet/build/source.sha256",
+        "artifact does not match: runs/run_devdet/build/binary.sha256"
+      ],
+      "source_sha256": "2291d11acc2dd26a4d9ceffba26f5505065d92fc512df864ea63b3e1a2ce975a",
+      "timed_out": false,
+      "verify": {
+        "artifacts": [
+          {
+            "declared_sha256": "2291d11acc2dd26a4d9ceffba26f5505065d92fc512df864ea63b3e1a2ce975a",
+            "expected_sha256": "2291d11acc2dd26a4d9ceffba26f5505065d92fc512df864ea63b3e1a2ce975a",
+            "label": "source.sha256",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v23/tilekernels-batched-transpose/runs/run_devdet/build/source.sha256"
+          },
+          {
+            "declared_sha256": "bfa22e456f9ceda466a7e8fa6fa628da13c257d3669b90d7ecf90828050caf2e",
+            "expected_sha256": "bfa22e456f9ceda466a7e8fa6fa628da13c257d3669b90d7ecf90828050caf2e",
+            "label": "binary.sha256",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v23/tilekernels-batched-transpose/runs/run_devdet/build/binary.sha256"
+          },
+          {
+            "actual_sha256": "bfa22e456f9ceda466a7e8fa6fa628da13c257d3669b90d7ecf90828050caf2e",
+            "exists": true,
+            "expected_sha256": "bfa22e456f9ceda466a7e8fa6fa628da13c257d3669b90d7ecf90828050caf2e",
+            "label": "runner",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v23/tilekernels-batched-transpose/runs/run_devdet/build/runner"
+          }
+        ],
+        "binary_sha256": "bfa22e456f9ceda466a7e8fa6fa628da13c257d3669b90d7ecf90828050caf2e",
+        "manifest": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v23/tilekernels-batched-transpose/runs/run_devdet/build/manifest.json",
+        "manifest_sha256": "6a3560c5ac2bf2034087763492d64100565fa5440828c9c695d4980aafc5234f",
+        "observed_binary_sha256": "bfa22e456f9ceda466a7e8fa6fa628da13c257d3669b90d7ecf90828050caf2e",
+        "observed_source_sha256": "2291d11acc2dd26a4d9ceffba26f5505065d92fc512df864ea63b3e1a2ce975a",
+        "passed": true,
+        "problems": [],
+        "source_files": [
+          {
+            "actual_sha256": "d00c0b6e9e819340010aceccc08b5a632dc4de04ad752afa07b38ab7172e31a6",
+            "exists": true,
+            "expected_sha256": "d00c0b6e9e819340010aceccc08b5a632dc4de04ad752afa07b38ab7172e31a6",
+            "label": "src/runner.cu",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v23/tilekernels-batched-transpose/src/runner.cu"
+          }
+        ],
+        "source_sha256": "2291d11acc2dd26a4d9ceffba26f5505065d92fc512df864ea63b3e1a2ce975a"
+      },
+      "verify_passed": true
+    },
+    {
+      "artifacts": [
+        {
+          "exists": true,
+          "expected_sha256": "2291d11acc2dd26a4d9ceffba26f5505065d92fc512df864ea63b3e1a2ce975a",
+          "matches": false,
+          "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v23/tilekernels-batched-transpose/runs/run_devdet/build/source.sha256",
+          "sha256": "b85487b3e5b8ce98b610fd07e758576dd58b86d695c613ff87ea1bc90c813f2f",
+          "size": 65
+        },
+        {
+          "exists": true,
+          "expected_sha256": "bfa22e456f9ceda466a7e8fa6fa628da13c257d3669b90d7ecf90828050caf2e",
+          "matches": false,
+          "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v23/tilekernels-batched-transpose/runs/run_devdet/build/binary.sha256",
+          "sha256": "24bfda0eb8adba8d5597965d172c435d71f1e96ddede406fff014c83653fc60f",
+          "size": 65
+        },
+        {
+          "exists": true,
+          "expected_sha256": "bfa22e456f9ceda466a7e8fa6fa628da13c257d3669b90d7ecf90828050caf2e",
+          "matches": true,
+          "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v23/tilekernels-batched-transpose/runs/run_devdet/build/runner",
+          "sha256": "bfa22e456f9ceda466a7e8fa6fa628da13c257d3669b90d7ecf90828050caf2e",
+          "size": 157904
+        }
+      ],
+      "binary_sha256": "bfa22e456f9ceda466a7e8fa6fa628da13c257d3669b90d7ecf90828050caf2e",
+      "binary_size": 157904,
+      "command": [
+        "bash",
+        "scripts/build.sh",
+        "run_devdet"
+      ],
+      "duration_s": 4.172,
+      "exit_code": 0,
+      "label": "pair_03_second",
+      "log": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v23/tilekernels-batched-transpose/runs/run_devdet/build_determinism/pair_03_second.log",
+      "manifest_sha256": "6a3560c5ac2bf2034087763492d64100565fa5440828c9c695d4980aafc5234f",
+      "problems": [
+        "artifact does not match: runs/run_devdet/build/source.sha256",
+        "artifact does not match: runs/run_devdet/build/binary.sha256"
+      ],
+      "source_sha256": "2291d11acc2dd26a4d9ceffba26f5505065d92fc512df864ea63b3e1a2ce975a",
+      "timed_out": false,
+      "verify": {
+        "artifacts": [
+          {
+            "declared_sha256": "2291d11acc2dd26a4d9ceffba26f5505065d92fc512df864ea63b3e1a2ce975a",
+            "expected_sha256": "2291d11acc2dd26a4d9ceffba26f5505065d92fc512df864ea63b3e1a2ce975a",
+            "label": "source.sha256",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v23/tilekernels-batched-transpose/runs/run_devdet/build/source.sha256"
+          },
+          {
+            "declared_sha256": "bfa22e456f9ceda466a7e8fa6fa628da13c257d3669b90d7ecf90828050caf2e",
+            "expected_sha256": "bfa22e456f9ceda466a7e8fa6fa628da13c257d3669b90d7ecf90828050caf2e",
+            "label": "binary.sha256",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v23/tilekernels-batched-transpose/runs/run_devdet/build/binary.sha256"
+          },
+          {
+            "actual_sha256": "bfa22e456f9ceda466a7e8fa6fa628da13c257d3669b90d7ecf90828050caf2e",
+            "exists": true,
+            "expected_sha256": "bfa22e456f9ceda466a7e8fa6fa628da13c257d3669b90d7ecf90828050caf2e",
+            "label": "runner",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v23/tilekernels-batched-transpose/runs/run_devdet/build/runner"
+          }
+        ],
+        "binary_sha256": "bfa22e456f9ceda466a7e8fa6fa628da13c257d3669b90d7ecf90828050caf2e",
+        "manifest": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v23/tilekernels-batched-transpose/runs/run_devdet/build/manifest.json",
+        "manifest_sha256": "6a3560c5ac2bf2034087763492d64100565fa5440828c9c695d4980aafc5234f",
+        "observed_binary_sha256": "bfa22e456f9ceda466a7e8fa6fa628da13c257d3669b90d7ecf90828050caf2e",
+        "observed_source_sha256": "2291d11acc2dd26a4d9ceffba26f5505065d92fc512df864ea63b3e1a2ce975a",
+        "passed": true,
+        "problems": [],
+        "source_files": [
+          {
+            "actual_sha256": "d00c0b6e9e819340010aceccc08b5a632dc4de04ad752afa07b38ab7172e31a6",
+            "exists": true,
+            "expected_sha256": "d00c0b6e9e819340010aceccc08b5a632dc4de04ad752afa07b38ab7172e31a6",
+            "label": "src/runner.cu",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v23/tilekernels-batched-transpose/src/runner.cu"
+          }
+        ],
+        "source_sha256": "2291d11acc2dd26a4d9ceffba26f5505065d92fc512df864ea63b3e1a2ce975a"
+      },
+      "verify_passed": true
+    },
+    {
+      "artifacts": [
+        {
+          "exists": true,
+          "expected_sha256": "2291d11acc2dd26a4d9ceffba26f5505065d92fc512df864ea63b3e1a2ce975a",
+          "matches": false,
+          "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v23/tilekernels-batched-transpose/runs/run_devdet/build/source.sha256",
+          "sha256": "b85487b3e5b8ce98b610fd07e758576dd58b86d695c613ff87ea1bc90c813f2f",
+          "size": 65
+        },
+        {
+          "exists": true,
+          "expected_sha256": "bfa22e456f9ceda466a7e8fa6fa628da13c257d3669b90d7ecf90828050caf2e",
+          "matches": false,
+          "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v23/tilekernels-batched-transpose/runs/run_devdet/build/binary.sha256",
+          "sha256": "24bfda0eb8adba8d5597965d172c435d71f1e96ddede406fff014c83653fc60f",
+          "size": 65
+        },
+        {
+          "exists": true,
+          "expected_sha256": "bfa22e456f9ceda466a7e8fa6fa628da13c257d3669b90d7ecf90828050caf2e",
+          "matches": true,
+          "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v23/tilekernels-batched-transpose/runs/run_devdet/build/runner",
+          "sha256": "bfa22e456f9ceda466a7e8fa6fa628da13c257d3669b90d7ecf90828050caf2e",
+          "size": 157904
+        }
+      ],
+      "binary_sha256": "bfa22e456f9ceda466a7e8fa6fa628da13c257d3669b90d7ecf90828050caf2e",
+      "binary_size": 157904,
+      "command": [
+        "bash",
+        "scripts/build.sh",
+        "run_devdet"
+      ],
+      "duration_s": 4.621,
+      "exit_code": 0,
+      "label": "pair_04_first",
+      "log": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v23/tilekernels-batched-transpose/runs/run_devdet/build_determinism/pair_04_first.log",
+      "manifest_sha256": "6a3560c5ac2bf2034087763492d64100565fa5440828c9c695d4980aafc5234f",
+      "problems": [
+        "artifact does not match: runs/run_devdet/build/source.sha256",
+        "artifact does not match: runs/run_devdet/build/binary.sha256"
+      ],
+      "source_sha256": "2291d11acc2dd26a4d9ceffba26f5505065d92fc512df864ea63b3e1a2ce975a",
+      "timed_out": false,
+      "verify": {
+        "artifacts": [
+          {
+            "declared_sha256": "2291d11acc2dd26a4d9ceffba26f5505065d92fc512df864ea63b3e1a2ce975a",
+            "expected_sha256": "2291d11acc2dd26a4d9ceffba26f5505065d92fc512df864ea63b3e1a2ce975a",
+            "label": "source.sha256",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v23/tilekernels-batched-transpose/runs/run_devdet/build/source.sha256"
+          },
+          {
+            "declared_sha256": "bfa22e456f9ceda466a7e8fa6fa628da13c257d3669b90d7ecf90828050caf2e",
+            "expected_sha256": "bfa22e456f9ceda466a7e8fa6fa628da13c257d3669b90d7ecf90828050caf2e",
+            "label": "binary.sha256",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v23/tilekernels-batched-transpose/runs/run_devdet/build/binary.sha256"
+          },
+          {
+            "actual_sha256": "bfa22e456f9ceda466a7e8fa6fa628da13c257d3669b90d7ecf90828050caf2e",
+            "exists": true,
+            "expected_sha256": "bfa22e456f9ceda466a7e8fa6fa628da13c257d3669b90d7ecf90828050caf2e",
+            "label": "runner",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v23/tilekernels-batched-transpose/runs/run_devdet/build/runner"
+          }
+        ],
+        "binary_sha256": "bfa22e456f9ceda466a7e8fa6fa628da13c257d3669b90d7ecf90828050caf2e",
+        "manifest": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v23/tilekernels-batched-transpose/runs/run_devdet/build/manifest.json",
+        "manifest_sha256": "6a3560c5ac2bf2034087763492d64100565fa5440828c9c695d4980aafc5234f",
+        "observed_binary_sha256": "bfa22e456f9ceda466a7e8fa6fa628da13c257d3669b90d7ecf90828050caf2e",
+        "observed_source_sha256": "2291d11acc2dd26a4d9ceffba26f5505065d92fc512df864ea63b3e1a2ce975a",
+        "passed": true,
+        "problems": [],
+        "source_files": [
+          {
+            "actual_sha256": "d00c0b6e9e819340010aceccc08b5a632dc4de04ad752afa07b38ab7172e31a6",
+            "exists": true,
+            "expected_sha256": "d00c0b6e9e819340010aceccc08b5a632dc4de04ad752afa07b38ab7172e31a6",
+            "label": "src/runner.cu",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v23/tilekernels-batched-transpose/src/runner.cu"
+          }
+        ],
+        "source_sha256": "2291d11acc2dd26a4d9ceffba26f5505065d92fc512df864ea63b3e1a2ce975a"
+      },
+      "verify_passed": true
+    },
+    {
+      "artifacts": [
+        {
+          "exists": true,
+          "expected_sha256": "2291d11acc2dd26a4d9ceffba26f5505065d92fc512df864ea63b3e1a2ce975a",
+          "matches": false,
+          "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v23/tilekernels-batched-transpose/runs/run_devdet/build/source.sha256",
+          "sha256": "b85487b3e5b8ce98b610fd07e758576dd58b86d695c613ff87ea1bc90c813f2f",
+          "size": 65
+        },
+        {
+          "exists": true,
+          "expected_sha256": "bfa22e456f9ceda466a7e8fa6fa628da13c257d3669b90d7ecf90828050caf2e",
+          "matches": false,
+          "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v23/tilekernels-batched-transpose/runs/run_devdet/build/binary.sha256",
+          "sha256": "24bfda0eb8adba8d5597965d172c435d71f1e96ddede406fff014c83653fc60f",
+          "size": 65
+        },
+        {
+          "exists": true,
+          "expected_sha256": "bfa22e456f9ceda466a7e8fa6fa628da13c257d3669b90d7ecf90828050caf2e",
+          "matches": true,
+          "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v23/tilekernels-batched-transpose/runs/run_devdet/build/runner",
+          "sha256": "bfa22e456f9ceda466a7e8fa6fa628da13c257d3669b90d7ecf90828050caf2e",
+          "size": 157904
+        }
+      ],
+      "binary_sha256": "bfa22e456f9ceda466a7e8fa6fa628da13c257d3669b90d7ecf90828050caf2e",
+      "binary_size": 157904,
+      "command": [
+        "bash",
+        "scripts/build.sh",
+        "run_devdet"
+      ],
+      "duration_s": 4.221,
+      "exit_code": 0,
+      "label": "pair_04_second",
+      "log": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v23/tilekernels-batched-transpose/runs/run_devdet/build_determinism/pair_04_second.log",
+      "manifest_sha256": "6a3560c5ac2bf2034087763492d64100565fa5440828c9c695d4980aafc5234f",
+      "problems": [
+        "artifact does not match: runs/run_devdet/build/source.sha256",
+        "artifact does not match: runs/run_devdet/build/binary.sha256"
+      ],
+      "source_sha256": "2291d11acc2dd26a4d9ceffba26f5505065d92fc512df864ea63b3e1a2ce975a",
+      "timed_out": false,
+      "verify": {
+        "artifacts": [
+          {
+            "declared_sha256": "2291d11acc2dd26a4d9ceffba26f5505065d92fc512df864ea63b3e1a2ce975a",
+            "expected_sha256": "2291d11acc2dd26a4d9ceffba26f5505065d92fc512df864ea63b3e1a2ce975a",
+            "label": "source.sha256",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v23/tilekernels-batched-transpose/runs/run_devdet/build/source.sha256"
+          },
+          {
+            "declared_sha256": "bfa22e456f9ceda466a7e8fa6fa628da13c257d3669b90d7ecf90828050caf2e",
+            "expected_sha256": "bfa22e456f9ceda466a7e8fa6fa628da13c257d3669b90d7ecf90828050caf2e",
+            "label": "binary.sha256",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v23/tilekernels-batched-transpose/runs/run_devdet/build/binary.sha256"
+          },
+          {
+            "actual_sha256": "bfa22e456f9ceda466a7e8fa6fa628da13c257d3669b90d7ecf90828050caf2e",
+            "exists": true,
+            "expected_sha256": "bfa22e456f9ceda466a7e8fa6fa628da13c257d3669b90d7ecf90828050caf2e",
+            "label": "runner",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v23/tilekernels-batched-transpose/runs/run_devdet/build/runner"
+          }
+        ],
+        "binary_sha256": "bfa22e456f9ceda466a7e8fa6fa628da13c257d3669b90d7ecf90828050caf2e",
+        "manifest": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v23/tilekernels-batched-transpose/runs/run_devdet/build/manifest.json",
+        "manifest_sha256": "6a3560c5ac2bf2034087763492d64100565fa5440828c9c695d4980aafc5234f",
+        "observed_binary_sha256": "bfa22e456f9ceda466a7e8fa6fa628da13c257d3669b90d7ecf90828050caf2e",
+        "observed_source_sha256": "2291d11acc2dd26a4d9ceffba26f5505065d92fc512df864ea63b3e1a2ce975a",
+        "passed": true,
+        "problems": [],
+        "source_files": [
+          {
+            "actual_sha256": "d00c0b6e9e819340010aceccc08b5a632dc4de04ad752afa07b38ab7172e31a6",
+            "exists": true,
+            "expected_sha256": "d00c0b6e9e819340010aceccc08b5a632dc4de04ad752afa07b38ab7172e31a6",
+            "label": "src/runner.cu",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v23/tilekernels-batched-transpose/src/runner.cu"
+          }
+        ],
+        "source_sha256": "2291d11acc2dd26a4d9ceffba26f5505065d92fc512df864ea63b3e1a2ce975a"
+      },
+      "verify_passed": true
+    }
+  ],
+  "command": [
+    "bash",
+    "scripts/build.sh",
+    "run_devdet"
+  ],
+  "comparison": {
+    "binary_equal": true,
+    "size_equal": true,
+    "source_equal": true
+  },
+  "compiler": {
+    "found": true,
+    "name": "cucc",
+    "path": "/opt/maca-3.8.2/tools/cu-bridge/bin/cucc",
+    "problems": [],
+    "sha256": "b589e8c42532401aa363ef288ca056a9aad555b29f7370997a416372c4cac7fe",
+    "version": "mxcc version 1.0.0 (890c70f3aa)",
+    "version_output": "mxcc version 1.0.0 (890c70f3aa)\nTarget: x86_64-unknown-linux-gnu\nThread model: posix\nInstalledDir: /opt/maca-3.8.2/mxgpu_llvm/bin"
+  },
+  "created_at": "2026-12-06T06:41:41.965471+00:00",
+  "log_dir": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v23/tilekernels-batched-transpose/runs/run_devdet/build_determinism",
+  "manifest": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v23/tilekernels-batched-transpose/runs/run_devdet/build/manifest.json",
+  "mode": "clean",
+  "pair_results": [
+    {
+      "binary_sha256": [
+        "bfa22e456f9ceda466a7e8fa6fa628da13c257d3669b90d7ecf90828050caf2e",
+        "bfa22e456f9ceda466a7e8fa6fa628da13c257d3669b90d7ecf90828050caf2e"
+      ],
+      "binary_size": [
+        157904,
+        157904
+      ],
+      "builds": [
+        "pair_01_first",
+        "pair_01_second"
+      ],
+      "comparison": {
+        "binary_equal": true,
+        "size_equal": true,
+        "source_equal": true
+      },
+      "equal": true,
+      "pair": 1,
+      "source_sha256": [
+        "2291d11acc2dd26a4d9ceffba26f5505065d92fc512df864ea63b3e1a2ce975a",
+        "2291d11acc2dd26a4d9ceffba26f5505065d92fc512df864ea63b3e1a2ce975a"
+      ]
+    },
+    {
+      "binary_sha256": [
+        "bfa22e456f9ceda466a7e8fa6fa628da13c257d3669b90d7ecf90828050caf2e",
+        "bfa22e456f9ceda466a7e8fa6fa628da13c257d3669b90d7ecf90828050caf2e"
+      ],
+      "binary_size": [
+        157904,
+        157904
+      ],
+      "builds": [
+        "pair_02_first",
+        "pair_02_second"
+      ],
+      "comparison": {
+        "binary_equal": true,
+        "size_equal": true,
+        "source_equal": true
+      },
+      "equal": true,
+      "pair": 2,
+      "source_sha256": [
+        "2291d11acc2dd26a4d9ceffba26f5505065d92fc512df864ea63b3e1a2ce975a",
+        "2291d11acc2dd26a4d9ceffba26f5505065d92fc512df864ea63b3e1a2ce975a"
+      ]
+    },
+    {
+      "binary_sha256": [
+        "bfa22e456f9ceda466a7e8fa6fa628da13c257d3669b90d7ecf90828050caf2e",
+        "bfa22e456f9ceda466a7e8fa6fa628da13c257d3669b90d7ecf90828050caf2e"
+      ],
+      "binary_size": [
+        157904,
+        157904
+      ],
+      "builds": [
+        "pair_03_first",
+        "pair_03_second"
+      ],
+      "comparison": {
+        "binary_equal": true,
+        "size_equal": true,
+        "source_equal": true
+      },
+      "equal": true,
+      "pair": 3,
+      "source_sha256": [
+        "2291d11acc2dd26a4d9ceffba26f5505065d92fc512df864ea63b3e1a2ce975a",
+        "2291d11acc2dd26a4d9ceffba26f5505065d92fc512df864ea63b3e1a2ce975a"
+      ]
+    },
+    {
+      "binary_sha256": [
+        "bfa22e456f9ceda466a7e8fa6fa628da13c257d3669b90d7ecf90828050caf2e",
+        "bfa22e456f9ceda466a7e8fa6fa628da13c257d3669b90d7ecf90828050caf2e"
+      ],
+      "binary_size": [
+        157904,
+        157904
+      ],
+      "builds": [
+        "pair_04_first",
+        "pair_04_second"
+      ],
+      "comparison": {
+        "binary_equal": true,
+        "size_equal": true,
+        "source_equal": true
+      },
+      "equal": true,
+      "pair": 4,
+      "source_sha256": [
+        "2291d11acc2dd26a4d9ceffba26f5505065d92fc512df864ea63b3e1a2ce975a",
+        "2291d11acc2dd26a4d9ceffba26f5505065d92fc512df864ea63b3e1a2ce975a"
+      ]
+    }
+  ],
+  "passed": true,
+  "problems": [],
+  "restore_problems": [],
+  "retry_policy": {
+    "identity_check": "pre_post",
+    "max_attempts": 16
+  },
+  "sampling": {
+    "confidence": "sampled",
+    "escalation": "conflict_marks_nondeterministic",
+    "min_pairs": 4,
+    "pairs_completed": 4,
+    "pairs_requested": 4
+  },
+  "schema": "kda-build-determinism/2",
+  "snapshot_restored": true,
+  "state": "deterministic",
+  "workspace": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v23/tilekernels-batched-transpose"
+}

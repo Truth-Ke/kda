@@ -1,0 +1,14 @@
+{
+  "campaign": "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/campaign-v22/campaign.yaml",
+  "campaign_id": "rsi-v22-continuous",
+  "manifest_sha256": "a2bb889b846aa82d3f54e1051fe9b05b1d09ec39799b15c6c2540eded162e828",
+  "freeze": "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/campaign-v22/campaign-freeze.json",
+  "freeze_sha256": "88e7371235dccf15fbb73c5742f08dd983b45dd8af76d9685d486eae80697c9f",
+  "checked_at": "2026-12-06T05:41:37.429938+00:00",
+  "passed": true,
+  "problems": [],
+  "label": "flashattn-layer-norm-run_002-benchmark",
+  "seq": 50,
+  "check_id": "flashattn-layer-norm-run_002-benchmark.0050",
+  "output": "freeze-checks/flashattn-layer-norm-run_002-benchmark.0050.json"
+}

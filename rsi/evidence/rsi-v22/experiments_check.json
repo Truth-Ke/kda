@@ -1,0 +1,14 @@
+{
+  "experiments": "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/campaign-v22/experiments.jsonl",
+  "path": "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/campaign-v22/experiments.jsonl",
+  "sha256": "e207ec2280b404f8317e67d0e855540dd9f4de4ff16db9a1d7479e1b24fbba2a",
+  "count": 3,
+  "outcomes": {
+    "total": 3,
+    "supported": 2,
+    "refuted": 0,
+    "inconclusive": 1
+  },
+  "problems": [],
+  "passed": true
+}

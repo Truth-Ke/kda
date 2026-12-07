@@ -1,0 +1,1009 @@
+{
+  "artifacts": [
+    "runs/run_devdet/build/source.sha256",
+    "runs/run_devdet/build/binary.sha256",
+    "runs/run_devdet/build/runner"
+  ],
+  "build_dir": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcflashinfer-block-sparse-offsets/runs/run_devdet/build",
+  "builds": [
+    {
+      "artifacts": [
+        {
+          "exists": true,
+          "expected_sha256": "6ecb98313d7191b2cff8df2796cb78c4a0374ca93092945c69b4baae9150880f",
+          "matches": false,
+          "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcflashinfer-block-sparse-offsets/runs/run_devdet/build/source.sha256",
+          "sha256": "083adc5a8e45455fcd129bec3cb6ccab6515ce11e031a7d31921e47896ac872f",
+          "size": 65
+        },
+        {
+          "exists": true,
+          "expected_sha256": "d52448b60d7cc5fe13054f649939088a5630152cb3a1a829225f68e4cfd90f9b",
+          "matches": false,
+          "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcflashinfer-block-sparse-offsets/runs/run_devdet/build/binary.sha256",
+          "sha256": "dc4683fec17d568603f90ad3dc1bcc27fc254861e6af565118daa3451e2b7b6c",
+          "size": 65
+        },
+        {
+          "exists": true,
+          "expected_sha256": "d52448b60d7cc5fe13054f649939088a5630152cb3a1a829225f68e4cfd90f9b",
+          "matches": true,
+          "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcflashinfer-block-sparse-offsets/runs/run_devdet/build/runner",
+          "sha256": "d52448b60d7cc5fe13054f649939088a5630152cb3a1a829225f68e4cfd90f9b",
+          "size": 145304
+        }
+      ],
+      "binary_sha256": "d52448b60d7cc5fe13054f649939088a5630152cb3a1a829225f68e4cfd90f9b",
+      "binary_size": 145304,
+      "command": [
+        "bash",
+        "scripts/build.sh",
+        "run_devdet"
+      ],
+      "duration_s": 3.92,
+      "exit_code": 0,
+      "label": "pair_01_first",
+      "log": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcflashinfer-block-sparse-offsets/runs/run_devdet/build_determinism/pair_01_first.log",
+      "manifest_sha256": "395b0834bcfc986dbc395738e02ffc6e5477517a65ca54493452701842b1884c",
+      "problems": [
+        "artifact does not match: runs/run_devdet/build/source.sha256",
+        "artifact does not match: runs/run_devdet/build/binary.sha256"
+      ],
+      "source_sha256": "6ecb98313d7191b2cff8df2796cb78c4a0374ca93092945c69b4baae9150880f",
+      "timed_out": false,
+      "verify": {
+        "artifacts": [
+          {
+            "declared_sha256": "6ecb98313d7191b2cff8df2796cb78c4a0374ca93092945c69b4baae9150880f",
+            "expected_sha256": "6ecb98313d7191b2cff8df2796cb78c4a0374ca93092945c69b4baae9150880f",
+            "label": "source.sha256",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcflashinfer-block-sparse-offsets/runs/run_devdet/build/source.sha256"
+          },
+          {
+            "declared_sha256": "d52448b60d7cc5fe13054f649939088a5630152cb3a1a829225f68e4cfd90f9b",
+            "expected_sha256": "d52448b60d7cc5fe13054f649939088a5630152cb3a1a829225f68e4cfd90f9b",
+            "label": "binary.sha256",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcflashinfer-block-sparse-offsets/runs/run_devdet/build/binary.sha256"
+          },
+          {
+            "actual_sha256": "d52448b60d7cc5fe13054f649939088a5630152cb3a1a829225f68e4cfd90f9b",
+            "exists": true,
+            "expected_sha256": "d52448b60d7cc5fe13054f649939088a5630152cb3a1a829225f68e4cfd90f9b",
+            "label": "runner",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcflashinfer-block-sparse-offsets/runs/run_devdet/build/runner"
+          }
+        ],
+        "binary_sha256": "d52448b60d7cc5fe13054f649939088a5630152cb3a1a829225f68e4cfd90f9b",
+        "manifest": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcflashinfer-block-sparse-offsets/runs/run_devdet/build/manifest.json",
+        "manifest_sha256": "395b0834bcfc986dbc395738e02ffc6e5477517a65ca54493452701842b1884c",
+        "observed_binary_sha256": "d52448b60d7cc5fe13054f649939088a5630152cb3a1a829225f68e4cfd90f9b",
+        "observed_source_sha256": "6ecb98313d7191b2cff8df2796cb78c4a0374ca93092945c69b4baae9150880f",
+        "passed": true,
+        "problems": [],
+        "source_files": [
+          {
+            "actual_sha256": "df419af29c10eadbc7f1fabe35efbdf566c1eeca151d299500bdd8d48ab086f8",
+            "exists": true,
+            "expected_sha256": "df419af29c10eadbc7f1fabe35efbdf566c1eeca151d299500bdd8d48ab086f8",
+            "label": "src/arms.cuh",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcflashinfer-block-sparse-offsets/src/arms.cuh"
+          },
+          {
+            "actual_sha256": "3a34562d3a4000dfa3cfd7cf7897ad2620d012958021799f9738f56bb0505eee",
+            "exists": true,
+            "expected_sha256": "3a34562d3a4000dfa3cfd7cf7897ad2620d012958021799f9738f56bb0505eee",
+            "label": "src/common.cuh",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcflashinfer-block-sparse-offsets/src/common.cuh"
+          },
+          {
+            "actual_sha256": "7b33228f5e8a2074ed9a25a95612e2a18a0c451b2afaa92cad7a7b53bcf7e139",
+            "exists": true,
+            "expected_sha256": "7b33228f5e8a2074ed9a25a95612e2a18a0c451b2afaa92cad7a7b53bcf7e139",
+            "label": "src/runner.cu",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcflashinfer-block-sparse-offsets/src/runner.cu"
+          }
+        ],
+        "source_sha256": "6ecb98313d7191b2cff8df2796cb78c4a0374ca93092945c69b4baae9150880f"
+      },
+      "verify_passed": true
+    },
+    {
+      "artifacts": [
+        {
+          "exists": true,
+          "expected_sha256": "6ecb98313d7191b2cff8df2796cb78c4a0374ca93092945c69b4baae9150880f",
+          "matches": false,
+          "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcflashinfer-block-sparse-offsets/runs/run_devdet/build/source.sha256",
+          "sha256": "083adc5a8e45455fcd129bec3cb6ccab6515ce11e031a7d31921e47896ac872f",
+          "size": 65
+        },
+        {
+          "exists": true,
+          "expected_sha256": "d52448b60d7cc5fe13054f649939088a5630152cb3a1a829225f68e4cfd90f9b",
+          "matches": false,
+          "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcflashinfer-block-sparse-offsets/runs/run_devdet/build/binary.sha256",
+          "sha256": "dc4683fec17d568603f90ad3dc1bcc27fc254861e6af565118daa3451e2b7b6c",
+          "size": 65
+        },
+        {
+          "exists": true,
+          "expected_sha256": "d52448b60d7cc5fe13054f649939088a5630152cb3a1a829225f68e4cfd90f9b",
+          "matches": true,
+          "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcflashinfer-block-sparse-offsets/runs/run_devdet/build/runner",
+          "sha256": "d52448b60d7cc5fe13054f649939088a5630152cb3a1a829225f68e4cfd90f9b",
+          "size": 145304
+        }
+      ],
+      "binary_sha256": "d52448b60d7cc5fe13054f649939088a5630152cb3a1a829225f68e4cfd90f9b",
+      "binary_size": 145304,
+      "command": [
+        "bash",
+        "scripts/build.sh",
+        "run_devdet"
+      ],
+      "duration_s": 4.572,
+      "exit_code": 0,
+      "label": "pair_01_second",
+      "log": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcflashinfer-block-sparse-offsets/runs/run_devdet/build_determinism/pair_01_second.log",
+      "manifest_sha256": "395b0834bcfc986dbc395738e02ffc6e5477517a65ca54493452701842b1884c",
+      "problems": [
+        "artifact does not match: runs/run_devdet/build/source.sha256",
+        "artifact does not match: runs/run_devdet/build/binary.sha256"
+      ],
+      "source_sha256": "6ecb98313d7191b2cff8df2796cb78c4a0374ca93092945c69b4baae9150880f",
+      "timed_out": false,
+      "verify": {
+        "artifacts": [
+          {
+            "declared_sha256": "6ecb98313d7191b2cff8df2796cb78c4a0374ca93092945c69b4baae9150880f",
+            "expected_sha256": "6ecb98313d7191b2cff8df2796cb78c4a0374ca93092945c69b4baae9150880f",
+            "label": "source.sha256",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcflashinfer-block-sparse-offsets/runs/run_devdet/build/source.sha256"
+          },
+          {
+            "declared_sha256": "d52448b60d7cc5fe13054f649939088a5630152cb3a1a829225f68e4cfd90f9b",
+            "expected_sha256": "d52448b60d7cc5fe13054f649939088a5630152cb3a1a829225f68e4cfd90f9b",
+            "label": "binary.sha256",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcflashinfer-block-sparse-offsets/runs/run_devdet/build/binary.sha256"
+          },
+          {
+            "actual_sha256": "d52448b60d7cc5fe13054f649939088a5630152cb3a1a829225f68e4cfd90f9b",
+            "exists": true,
+            "expected_sha256": "d52448b60d7cc5fe13054f649939088a5630152cb3a1a829225f68e4cfd90f9b",
+            "label": "runner",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcflashinfer-block-sparse-offsets/runs/run_devdet/build/runner"
+          }
+        ],
+        "binary_sha256": "d52448b60d7cc5fe13054f649939088a5630152cb3a1a829225f68e4cfd90f9b",
+        "manifest": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcflashinfer-block-sparse-offsets/runs/run_devdet/build/manifest.json",
+        "manifest_sha256": "395b0834bcfc986dbc395738e02ffc6e5477517a65ca54493452701842b1884c",
+        "observed_binary_sha256": "d52448b60d7cc5fe13054f649939088a5630152cb3a1a829225f68e4cfd90f9b",
+        "observed_source_sha256": "6ecb98313d7191b2cff8df2796cb78c4a0374ca93092945c69b4baae9150880f",
+        "passed": true,
+        "problems": [],
+        "source_files": [
+          {
+            "actual_sha256": "df419af29c10eadbc7f1fabe35efbdf566c1eeca151d299500bdd8d48ab086f8",
+            "exists": true,
+            "expected_sha256": "df419af29c10eadbc7f1fabe35efbdf566c1eeca151d299500bdd8d48ab086f8",
+            "label": "src/arms.cuh",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcflashinfer-block-sparse-offsets/src/arms.cuh"
+          },
+          {
+            "actual_sha256": "3a34562d3a4000dfa3cfd7cf7897ad2620d012958021799f9738f56bb0505eee",
+            "exists": true,
+            "expected_sha256": "3a34562d3a4000dfa3cfd7cf7897ad2620d012958021799f9738f56bb0505eee",
+            "label": "src/common.cuh",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcflashinfer-block-sparse-offsets/src/common.cuh"
+          },
+          {
+            "actual_sha256": "7b33228f5e8a2074ed9a25a95612e2a18a0c451b2afaa92cad7a7b53bcf7e139",
+            "exists": true,
+            "expected_sha256": "7b33228f5e8a2074ed9a25a95612e2a18a0c451b2afaa92cad7a7b53bcf7e139",
+            "label": "src/runner.cu",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcflashinfer-block-sparse-offsets/src/runner.cu"
+          }
+        ],
+        "source_sha256": "6ecb98313d7191b2cff8df2796cb78c4a0374ca93092945c69b4baae9150880f"
+      },
+      "verify_passed": true
+    },
+    {
+      "artifacts": [
+        {
+          "exists": true,
+          "expected_sha256": "6ecb98313d7191b2cff8df2796cb78c4a0374ca93092945c69b4baae9150880f",
+          "matches": false,
+          "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcflashinfer-block-sparse-offsets/runs/run_devdet/build/source.sha256",
+          "sha256": "083adc5a8e45455fcd129bec3cb6ccab6515ce11e031a7d31921e47896ac872f",
+          "size": 65
+        },
+        {
+          "exists": true,
+          "expected_sha256": "d52448b60d7cc5fe13054f649939088a5630152cb3a1a829225f68e4cfd90f9b",
+          "matches": false,
+          "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcflashinfer-block-sparse-offsets/runs/run_devdet/build/binary.sha256",
+          "sha256": "dc4683fec17d568603f90ad3dc1bcc27fc254861e6af565118daa3451e2b7b6c",
+          "size": 65
+        },
+        {
+          "exists": true,
+          "expected_sha256": "d52448b60d7cc5fe13054f649939088a5630152cb3a1a829225f68e4cfd90f9b",
+          "matches": true,
+          "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcflashinfer-block-sparse-offsets/runs/run_devdet/build/runner",
+          "sha256": "d52448b60d7cc5fe13054f649939088a5630152cb3a1a829225f68e4cfd90f9b",
+          "size": 145304
+        }
+      ],
+      "binary_sha256": "d52448b60d7cc5fe13054f649939088a5630152cb3a1a829225f68e4cfd90f9b",
+      "binary_size": 145304,
+      "command": [
+        "bash",
+        "scripts/build.sh",
+        "run_devdet"
+      ],
+      "duration_s": 3.819,
+      "exit_code": 0,
+      "label": "pair_02_first",
+      "log": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcflashinfer-block-sparse-offsets/runs/run_devdet/build_determinism/pair_02_first.log",
+      "manifest_sha256": "395b0834bcfc986dbc395738e02ffc6e5477517a65ca54493452701842b1884c",
+      "problems": [
+        "artifact does not match: runs/run_devdet/build/source.sha256",
+        "artifact does not match: runs/run_devdet/build/binary.sha256"
+      ],
+      "source_sha256": "6ecb98313d7191b2cff8df2796cb78c4a0374ca93092945c69b4baae9150880f",
+      "timed_out": false,
+      "verify": {
+        "artifacts": [
+          {
+            "declared_sha256": "6ecb98313d7191b2cff8df2796cb78c4a0374ca93092945c69b4baae9150880f",
+            "expected_sha256": "6ecb98313d7191b2cff8df2796cb78c4a0374ca93092945c69b4baae9150880f",
+            "label": "source.sha256",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcflashinfer-block-sparse-offsets/runs/run_devdet/build/source.sha256"
+          },
+          {
+            "declared_sha256": "d52448b60d7cc5fe13054f649939088a5630152cb3a1a829225f68e4cfd90f9b",
+            "expected_sha256": "d52448b60d7cc5fe13054f649939088a5630152cb3a1a829225f68e4cfd90f9b",
+            "label": "binary.sha256",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcflashinfer-block-sparse-offsets/runs/run_devdet/build/binary.sha256"
+          },
+          {
+            "actual_sha256": "d52448b60d7cc5fe13054f649939088a5630152cb3a1a829225f68e4cfd90f9b",
+            "exists": true,
+            "expected_sha256": "d52448b60d7cc5fe13054f649939088a5630152cb3a1a829225f68e4cfd90f9b",
+            "label": "runner",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcflashinfer-block-sparse-offsets/runs/run_devdet/build/runner"
+          }
+        ],
+        "binary_sha256": "d52448b60d7cc5fe13054f649939088a5630152cb3a1a829225f68e4cfd90f9b",
+        "manifest": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcflashinfer-block-sparse-offsets/runs/run_devdet/build/manifest.json",
+        "manifest_sha256": "395b0834bcfc986dbc395738e02ffc6e5477517a65ca54493452701842b1884c",
+        "observed_binary_sha256": "d52448b60d7cc5fe13054f649939088a5630152cb3a1a829225f68e4cfd90f9b",
+        "observed_source_sha256": "6ecb98313d7191b2cff8df2796cb78c4a0374ca93092945c69b4baae9150880f",
+        "passed": true,
+        "problems": [],
+        "source_files": [
+          {
+            "actual_sha256": "df419af29c10eadbc7f1fabe35efbdf566c1eeca151d299500bdd8d48ab086f8",
+            "exists": true,
+            "expected_sha256": "df419af29c10eadbc7f1fabe35efbdf566c1eeca151d299500bdd8d48ab086f8",
+            "label": "src/arms.cuh",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcflashinfer-block-sparse-offsets/src/arms.cuh"
+          },
+          {
+            "actual_sha256": "3a34562d3a4000dfa3cfd7cf7897ad2620d012958021799f9738f56bb0505eee",
+            "exists": true,
+            "expected_sha256": "3a34562d3a4000dfa3cfd7cf7897ad2620d012958021799f9738f56bb0505eee",
+            "label": "src/common.cuh",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcflashinfer-block-sparse-offsets/src/common.cuh"
+          },
+          {
+            "actual_sha256": "7b33228f5e8a2074ed9a25a95612e2a18a0c451b2afaa92cad7a7b53bcf7e139",
+            "exists": true,
+            "expected_sha256": "7b33228f5e8a2074ed9a25a95612e2a18a0c451b2afaa92cad7a7b53bcf7e139",
+            "label": "src/runner.cu",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcflashinfer-block-sparse-offsets/src/runner.cu"
+          }
+        ],
+        "source_sha256": "6ecb98313d7191b2cff8df2796cb78c4a0374ca93092945c69b4baae9150880f"
+      },
+      "verify_passed": true
+    },
+    {
+      "artifacts": [
+        {
+          "exists": true,
+          "expected_sha256": "6ecb98313d7191b2cff8df2796cb78c4a0374ca93092945c69b4baae9150880f",
+          "matches": false,
+          "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcflashinfer-block-sparse-offsets/runs/run_devdet/build/source.sha256",
+          "sha256": "083adc5a8e45455fcd129bec3cb6ccab6515ce11e031a7d31921e47896ac872f",
+          "size": 65
+        },
+        {
+          "exists": true,
+          "expected_sha256": "d52448b60d7cc5fe13054f649939088a5630152cb3a1a829225f68e4cfd90f9b",
+          "matches": false,
+          "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcflashinfer-block-sparse-offsets/runs/run_devdet/build/binary.sha256",
+          "sha256": "dc4683fec17d568603f90ad3dc1bcc27fc254861e6af565118daa3451e2b7b6c",
+          "size": 65
+        },
+        {
+          "exists": true,
+          "expected_sha256": "d52448b60d7cc5fe13054f649939088a5630152cb3a1a829225f68e4cfd90f9b",
+          "matches": true,
+          "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcflashinfer-block-sparse-offsets/runs/run_devdet/build/runner",
+          "sha256": "d52448b60d7cc5fe13054f649939088a5630152cb3a1a829225f68e4cfd90f9b",
+          "size": 145304
+        }
+      ],
+      "binary_sha256": "d52448b60d7cc5fe13054f649939088a5630152cb3a1a829225f68e4cfd90f9b",
+      "binary_size": 145304,
+      "command": [
+        "bash",
+        "scripts/build.sh",
+        "run_devdet"
+      ],
+      "duration_s": 3.871,
+      "exit_code": 0,
+      "label": "pair_02_second",
+      "log": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcflashinfer-block-sparse-offsets/runs/run_devdet/build_determinism/pair_02_second.log",
+      "manifest_sha256": "395b0834bcfc986dbc395738e02ffc6e5477517a65ca54493452701842b1884c",
+      "problems": [
+        "artifact does not match: runs/run_devdet/build/source.sha256",
+        "artifact does not match: runs/run_devdet/build/binary.sha256"
+      ],
+      "source_sha256": "6ecb98313d7191b2cff8df2796cb78c4a0374ca93092945c69b4baae9150880f",
+      "timed_out": false,
+      "verify": {
+        "artifacts": [
+          {
+            "declared_sha256": "6ecb98313d7191b2cff8df2796cb78c4a0374ca93092945c69b4baae9150880f",
+            "expected_sha256": "6ecb98313d7191b2cff8df2796cb78c4a0374ca93092945c69b4baae9150880f",
+            "label": "source.sha256",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcflashinfer-block-sparse-offsets/runs/run_devdet/build/source.sha256"
+          },
+          {
+            "declared_sha256": "d52448b60d7cc5fe13054f649939088a5630152cb3a1a829225f68e4cfd90f9b",
+            "expected_sha256": "d52448b60d7cc5fe13054f649939088a5630152cb3a1a829225f68e4cfd90f9b",
+            "label": "binary.sha256",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcflashinfer-block-sparse-offsets/runs/run_devdet/build/binary.sha256"
+          },
+          {
+            "actual_sha256": "d52448b60d7cc5fe13054f649939088a5630152cb3a1a829225f68e4cfd90f9b",
+            "exists": true,
+            "expected_sha256": "d52448b60d7cc5fe13054f649939088a5630152cb3a1a829225f68e4cfd90f9b",
+            "label": "runner",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcflashinfer-block-sparse-offsets/runs/run_devdet/build/runner"
+          }
+        ],
+        "binary_sha256": "d52448b60d7cc5fe13054f649939088a5630152cb3a1a829225f68e4cfd90f9b",
+        "manifest": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcflashinfer-block-sparse-offsets/runs/run_devdet/build/manifest.json",
+        "manifest_sha256": "395b0834bcfc986dbc395738e02ffc6e5477517a65ca54493452701842b1884c",
+        "observed_binary_sha256": "d52448b60d7cc5fe13054f649939088a5630152cb3a1a829225f68e4cfd90f9b",
+        "observed_source_sha256": "6ecb98313d7191b2cff8df2796cb78c4a0374ca93092945c69b4baae9150880f",
+        "passed": true,
+        "problems": [],
+        "source_files": [
+          {
+            "actual_sha256": "df419af29c10eadbc7f1fabe35efbdf566c1eeca151d299500bdd8d48ab086f8",
+            "exists": true,
+            "expected_sha256": "df419af29c10eadbc7f1fabe35efbdf566c1eeca151d299500bdd8d48ab086f8",
+            "label": "src/arms.cuh",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcflashinfer-block-sparse-offsets/src/arms.cuh"
+          },
+          {
+            "actual_sha256": "3a34562d3a4000dfa3cfd7cf7897ad2620d012958021799f9738f56bb0505eee",
+            "exists": true,
+            "expected_sha256": "3a34562d3a4000dfa3cfd7cf7897ad2620d012958021799f9738f56bb0505eee",
+            "label": "src/common.cuh",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcflashinfer-block-sparse-offsets/src/common.cuh"
+          },
+          {
+            "actual_sha256": "7b33228f5e8a2074ed9a25a95612e2a18a0c451b2afaa92cad7a7b53bcf7e139",
+            "exists": true,
+            "expected_sha256": "7b33228f5e8a2074ed9a25a95612e2a18a0c451b2afaa92cad7a7b53bcf7e139",
+            "label": "src/runner.cu",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcflashinfer-block-sparse-offsets/src/runner.cu"
+          }
+        ],
+        "source_sha256": "6ecb98313d7191b2cff8df2796cb78c4a0374ca93092945c69b4baae9150880f"
+      },
+      "verify_passed": true
+    },
+    {
+      "artifacts": [
+        {
+          "exists": true,
+          "expected_sha256": "6ecb98313d7191b2cff8df2796cb78c4a0374ca93092945c69b4baae9150880f",
+          "matches": false,
+          "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcflashinfer-block-sparse-offsets/runs/run_devdet/build/source.sha256",
+          "sha256": "083adc5a8e45455fcd129bec3cb6ccab6515ce11e031a7d31921e47896ac872f",
+          "size": 65
+        },
+        {
+          "exists": true,
+          "expected_sha256": "d52448b60d7cc5fe13054f649939088a5630152cb3a1a829225f68e4cfd90f9b",
+          "matches": false,
+          "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcflashinfer-block-sparse-offsets/runs/run_devdet/build/binary.sha256",
+          "sha256": "dc4683fec17d568603f90ad3dc1bcc27fc254861e6af565118daa3451e2b7b6c",
+          "size": 65
+        },
+        {
+          "exists": true,
+          "expected_sha256": "d52448b60d7cc5fe13054f649939088a5630152cb3a1a829225f68e4cfd90f9b",
+          "matches": true,
+          "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcflashinfer-block-sparse-offsets/runs/run_devdet/build/runner",
+          "sha256": "d52448b60d7cc5fe13054f649939088a5630152cb3a1a829225f68e4cfd90f9b",
+          "size": 145304
+        }
+      ],
+      "binary_sha256": "d52448b60d7cc5fe13054f649939088a5630152cb3a1a829225f68e4cfd90f9b",
+      "binary_size": 145304,
+      "command": [
+        "bash",
+        "scripts/build.sh",
+        "run_devdet"
+      ],
+      "duration_s": 3.82,
+      "exit_code": 0,
+      "label": "pair_03_first",
+      "log": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcflashinfer-block-sparse-offsets/runs/run_devdet/build_determinism/pair_03_first.log",
+      "manifest_sha256": "395b0834bcfc986dbc395738e02ffc6e5477517a65ca54493452701842b1884c",
+      "problems": [
+        "artifact does not match: runs/run_devdet/build/source.sha256",
+        "artifact does not match: runs/run_devdet/build/binary.sha256"
+      ],
+      "source_sha256": "6ecb98313d7191b2cff8df2796cb78c4a0374ca93092945c69b4baae9150880f",
+      "timed_out": false,
+      "verify": {
+        "artifacts": [
+          {
+            "declared_sha256": "6ecb98313d7191b2cff8df2796cb78c4a0374ca93092945c69b4baae9150880f",
+            "expected_sha256": "6ecb98313d7191b2cff8df2796cb78c4a0374ca93092945c69b4baae9150880f",
+            "label": "source.sha256",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcflashinfer-block-sparse-offsets/runs/run_devdet/build/source.sha256"
+          },
+          {
+            "declared_sha256": "d52448b60d7cc5fe13054f649939088a5630152cb3a1a829225f68e4cfd90f9b",
+            "expected_sha256": "d52448b60d7cc5fe13054f649939088a5630152cb3a1a829225f68e4cfd90f9b",
+            "label": "binary.sha256",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcflashinfer-block-sparse-offsets/runs/run_devdet/build/binary.sha256"
+          },
+          {
+            "actual_sha256": "d52448b60d7cc5fe13054f649939088a5630152cb3a1a829225f68e4cfd90f9b",
+            "exists": true,
+            "expected_sha256": "d52448b60d7cc5fe13054f649939088a5630152cb3a1a829225f68e4cfd90f9b",
+            "label": "runner",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcflashinfer-block-sparse-offsets/runs/run_devdet/build/runner"
+          }
+        ],
+        "binary_sha256": "d52448b60d7cc5fe13054f649939088a5630152cb3a1a829225f68e4cfd90f9b",
+        "manifest": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcflashinfer-block-sparse-offsets/runs/run_devdet/build/manifest.json",
+        "manifest_sha256": "395b0834bcfc986dbc395738e02ffc6e5477517a65ca54493452701842b1884c",
+        "observed_binary_sha256": "d52448b60d7cc5fe13054f649939088a5630152cb3a1a829225f68e4cfd90f9b",
+        "observed_source_sha256": "6ecb98313d7191b2cff8df2796cb78c4a0374ca93092945c69b4baae9150880f",
+        "passed": true,
+        "problems": [],
+        "source_files": [
+          {
+            "actual_sha256": "df419af29c10eadbc7f1fabe35efbdf566c1eeca151d299500bdd8d48ab086f8",
+            "exists": true,
+            "expected_sha256": "df419af29c10eadbc7f1fabe35efbdf566c1eeca151d299500bdd8d48ab086f8",
+            "label": "src/arms.cuh",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcflashinfer-block-sparse-offsets/src/arms.cuh"
+          },
+          {
+            "actual_sha256": "3a34562d3a4000dfa3cfd7cf7897ad2620d012958021799f9738f56bb0505eee",
+            "exists": true,
+            "expected_sha256": "3a34562d3a4000dfa3cfd7cf7897ad2620d012958021799f9738f56bb0505eee",
+            "label": "src/common.cuh",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcflashinfer-block-sparse-offsets/src/common.cuh"
+          },
+          {
+            "actual_sha256": "7b33228f5e8a2074ed9a25a95612e2a18a0c451b2afaa92cad7a7b53bcf7e139",
+            "exists": true,
+            "expected_sha256": "7b33228f5e8a2074ed9a25a95612e2a18a0c451b2afaa92cad7a7b53bcf7e139",
+            "label": "src/runner.cu",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcflashinfer-block-sparse-offsets/src/runner.cu"
+          }
+        ],
+        "source_sha256": "6ecb98313d7191b2cff8df2796cb78c4a0374ca93092945c69b4baae9150880f"
+      },
+      "verify_passed": true
+    },
+    {
+      "artifacts": [
+        {
+          "exists": true,
+          "expected_sha256": "6ecb98313d7191b2cff8df2796cb78c4a0374ca93092945c69b4baae9150880f",
+          "matches": false,
+          "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcflashinfer-block-sparse-offsets/runs/run_devdet/build/source.sha256",
+          "sha256": "083adc5a8e45455fcd129bec3cb6ccab6515ce11e031a7d31921e47896ac872f",
+          "size": 65
+        },
+        {
+          "exists": true,
+          "expected_sha256": "d52448b60d7cc5fe13054f649939088a5630152cb3a1a829225f68e4cfd90f9b",
+          "matches": false,
+          "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcflashinfer-block-sparse-offsets/runs/run_devdet/build/binary.sha256",
+          "sha256": "dc4683fec17d568603f90ad3dc1bcc27fc254861e6af565118daa3451e2b7b6c",
+          "size": 65
+        },
+        {
+          "exists": true,
+          "expected_sha256": "d52448b60d7cc5fe13054f649939088a5630152cb3a1a829225f68e4cfd90f9b",
+          "matches": true,
+          "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcflashinfer-block-sparse-offsets/runs/run_devdet/build/runner",
+          "sha256": "d52448b60d7cc5fe13054f649939088a5630152cb3a1a829225f68e4cfd90f9b",
+          "size": 145304
+        }
+      ],
+      "binary_sha256": "d52448b60d7cc5fe13054f649939088a5630152cb3a1a829225f68e4cfd90f9b",
+      "binary_size": 145304,
+      "command": [
+        "bash",
+        "scripts/build.sh",
+        "run_devdet"
+      ],
+      "duration_s": 3.77,
+      "exit_code": 0,
+      "label": "pair_03_second",
+      "log": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcflashinfer-block-sparse-offsets/runs/run_devdet/build_determinism/pair_03_second.log",
+      "manifest_sha256": "395b0834bcfc986dbc395738e02ffc6e5477517a65ca54493452701842b1884c",
+      "problems": [
+        "artifact does not match: runs/run_devdet/build/source.sha256",
+        "artifact does not match: runs/run_devdet/build/binary.sha256"
+      ],
+      "source_sha256": "6ecb98313d7191b2cff8df2796cb78c4a0374ca93092945c69b4baae9150880f",
+      "timed_out": false,
+      "verify": {
+        "artifacts": [
+          {
+            "declared_sha256": "6ecb98313d7191b2cff8df2796cb78c4a0374ca93092945c69b4baae9150880f",
+            "expected_sha256": "6ecb98313d7191b2cff8df2796cb78c4a0374ca93092945c69b4baae9150880f",
+            "label": "source.sha256",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcflashinfer-block-sparse-offsets/runs/run_devdet/build/source.sha256"
+          },
+          {
+            "declared_sha256": "d52448b60d7cc5fe13054f649939088a5630152cb3a1a829225f68e4cfd90f9b",
+            "expected_sha256": "d52448b60d7cc5fe13054f649939088a5630152cb3a1a829225f68e4cfd90f9b",
+            "label": "binary.sha256",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcflashinfer-block-sparse-offsets/runs/run_devdet/build/binary.sha256"
+          },
+          {
+            "actual_sha256": "d52448b60d7cc5fe13054f649939088a5630152cb3a1a829225f68e4cfd90f9b",
+            "exists": true,
+            "expected_sha256": "d52448b60d7cc5fe13054f649939088a5630152cb3a1a829225f68e4cfd90f9b",
+            "label": "runner",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcflashinfer-block-sparse-offsets/runs/run_devdet/build/runner"
+          }
+        ],
+        "binary_sha256": "d52448b60d7cc5fe13054f649939088a5630152cb3a1a829225f68e4cfd90f9b",
+        "manifest": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcflashinfer-block-sparse-offsets/runs/run_devdet/build/manifest.json",
+        "manifest_sha256": "395b0834bcfc986dbc395738e02ffc6e5477517a65ca54493452701842b1884c",
+        "observed_binary_sha256": "d52448b60d7cc5fe13054f649939088a5630152cb3a1a829225f68e4cfd90f9b",
+        "observed_source_sha256": "6ecb98313d7191b2cff8df2796cb78c4a0374ca93092945c69b4baae9150880f",
+        "passed": true,
+        "problems": [],
+        "source_files": [
+          {
+            "actual_sha256": "df419af29c10eadbc7f1fabe35efbdf566c1eeca151d299500bdd8d48ab086f8",
+            "exists": true,
+            "expected_sha256": "df419af29c10eadbc7f1fabe35efbdf566c1eeca151d299500bdd8d48ab086f8",
+            "label": "src/arms.cuh",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcflashinfer-block-sparse-offsets/src/arms.cuh"
+          },
+          {
+            "actual_sha256": "3a34562d3a4000dfa3cfd7cf7897ad2620d012958021799f9738f56bb0505eee",
+            "exists": true,
+            "expected_sha256": "3a34562d3a4000dfa3cfd7cf7897ad2620d012958021799f9738f56bb0505eee",
+            "label": "src/common.cuh",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcflashinfer-block-sparse-offsets/src/common.cuh"
+          },
+          {
+            "actual_sha256": "7b33228f5e8a2074ed9a25a95612e2a18a0c451b2afaa92cad7a7b53bcf7e139",
+            "exists": true,
+            "expected_sha256": "7b33228f5e8a2074ed9a25a95612e2a18a0c451b2afaa92cad7a7b53bcf7e139",
+            "label": "src/runner.cu",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcflashinfer-block-sparse-offsets/src/runner.cu"
+          }
+        ],
+        "source_sha256": "6ecb98313d7191b2cff8df2796cb78c4a0374ca93092945c69b4baae9150880f"
+      },
+      "verify_passed": true
+    },
+    {
+      "artifacts": [
+        {
+          "exists": true,
+          "expected_sha256": "6ecb98313d7191b2cff8df2796cb78c4a0374ca93092945c69b4baae9150880f",
+          "matches": false,
+          "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcflashinfer-block-sparse-offsets/runs/run_devdet/build/source.sha256",
+          "sha256": "083adc5a8e45455fcd129bec3cb6ccab6515ce11e031a7d31921e47896ac872f",
+          "size": 65
+        },
+        {
+          "exists": true,
+          "expected_sha256": "d52448b60d7cc5fe13054f649939088a5630152cb3a1a829225f68e4cfd90f9b",
+          "matches": false,
+          "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcflashinfer-block-sparse-offsets/runs/run_devdet/build/binary.sha256",
+          "sha256": "dc4683fec17d568603f90ad3dc1bcc27fc254861e6af565118daa3451e2b7b6c",
+          "size": 65
+        },
+        {
+          "exists": true,
+          "expected_sha256": "d52448b60d7cc5fe13054f649939088a5630152cb3a1a829225f68e4cfd90f9b",
+          "matches": true,
+          "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcflashinfer-block-sparse-offsets/runs/run_devdet/build/runner",
+          "sha256": "d52448b60d7cc5fe13054f649939088a5630152cb3a1a829225f68e4cfd90f9b",
+          "size": 145304
+        }
+      ],
+      "binary_sha256": "d52448b60d7cc5fe13054f649939088a5630152cb3a1a829225f68e4cfd90f9b",
+      "binary_size": 145304,
+      "command": [
+        "bash",
+        "scripts/build.sh",
+        "run_devdet"
+      ],
+      "duration_s": 4.022,
+      "exit_code": 0,
+      "label": "pair_04_first",
+      "log": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcflashinfer-block-sparse-offsets/runs/run_devdet/build_determinism/pair_04_first.log",
+      "manifest_sha256": "395b0834bcfc986dbc395738e02ffc6e5477517a65ca54493452701842b1884c",
+      "problems": [
+        "artifact does not match: runs/run_devdet/build/source.sha256",
+        "artifact does not match: runs/run_devdet/build/binary.sha256"
+      ],
+      "source_sha256": "6ecb98313d7191b2cff8df2796cb78c4a0374ca93092945c69b4baae9150880f",
+      "timed_out": false,
+      "verify": {
+        "artifacts": [
+          {
+            "declared_sha256": "6ecb98313d7191b2cff8df2796cb78c4a0374ca93092945c69b4baae9150880f",
+            "expected_sha256": "6ecb98313d7191b2cff8df2796cb78c4a0374ca93092945c69b4baae9150880f",
+            "label": "source.sha256",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcflashinfer-block-sparse-offsets/runs/run_devdet/build/source.sha256"
+          },
+          {
+            "declared_sha256": "d52448b60d7cc5fe13054f649939088a5630152cb3a1a829225f68e4cfd90f9b",
+            "expected_sha256": "d52448b60d7cc5fe13054f649939088a5630152cb3a1a829225f68e4cfd90f9b",
+            "label": "binary.sha256",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcflashinfer-block-sparse-offsets/runs/run_devdet/build/binary.sha256"
+          },
+          {
+            "actual_sha256": "d52448b60d7cc5fe13054f649939088a5630152cb3a1a829225f68e4cfd90f9b",
+            "exists": true,
+            "expected_sha256": "d52448b60d7cc5fe13054f649939088a5630152cb3a1a829225f68e4cfd90f9b",
+            "label": "runner",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcflashinfer-block-sparse-offsets/runs/run_devdet/build/runner"
+          }
+        ],
+        "binary_sha256": "d52448b60d7cc5fe13054f649939088a5630152cb3a1a829225f68e4cfd90f9b",
+        "manifest": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcflashinfer-block-sparse-offsets/runs/run_devdet/build/manifest.json",
+        "manifest_sha256": "395b0834bcfc986dbc395738e02ffc6e5477517a65ca54493452701842b1884c",
+        "observed_binary_sha256": "d52448b60d7cc5fe13054f649939088a5630152cb3a1a829225f68e4cfd90f9b",
+        "observed_source_sha256": "6ecb98313d7191b2cff8df2796cb78c4a0374ca93092945c69b4baae9150880f",
+        "passed": true,
+        "problems": [],
+        "source_files": [
+          {
+            "actual_sha256": "df419af29c10eadbc7f1fabe35efbdf566c1eeca151d299500bdd8d48ab086f8",
+            "exists": true,
+            "expected_sha256": "df419af29c10eadbc7f1fabe35efbdf566c1eeca151d299500bdd8d48ab086f8",
+            "label": "src/arms.cuh",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcflashinfer-block-sparse-offsets/src/arms.cuh"
+          },
+          {
+            "actual_sha256": "3a34562d3a4000dfa3cfd7cf7897ad2620d012958021799f9738f56bb0505eee",
+            "exists": true,
+            "expected_sha256": "3a34562d3a4000dfa3cfd7cf7897ad2620d012958021799f9738f56bb0505eee",
+            "label": "src/common.cuh",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcflashinfer-block-sparse-offsets/src/common.cuh"
+          },
+          {
+            "actual_sha256": "7b33228f5e8a2074ed9a25a95612e2a18a0c451b2afaa92cad7a7b53bcf7e139",
+            "exists": true,
+            "expected_sha256": "7b33228f5e8a2074ed9a25a95612e2a18a0c451b2afaa92cad7a7b53bcf7e139",
+            "label": "src/runner.cu",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcflashinfer-block-sparse-offsets/src/runner.cu"
+          }
+        ],
+        "source_sha256": "6ecb98313d7191b2cff8df2796cb78c4a0374ca93092945c69b4baae9150880f"
+      },
+      "verify_passed": true
+    },
+    {
+      "artifacts": [
+        {
+          "exists": true,
+          "expected_sha256": "6ecb98313d7191b2cff8df2796cb78c4a0374ca93092945c69b4baae9150880f",
+          "matches": false,
+          "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcflashinfer-block-sparse-offsets/runs/run_devdet/build/source.sha256",
+          "sha256": "083adc5a8e45455fcd129bec3cb6ccab6515ce11e031a7d31921e47896ac872f",
+          "size": 65
+        },
+        {
+          "exists": true,
+          "expected_sha256": "d52448b60d7cc5fe13054f649939088a5630152cb3a1a829225f68e4cfd90f9b",
+          "matches": false,
+          "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcflashinfer-block-sparse-offsets/runs/run_devdet/build/binary.sha256",
+          "sha256": "dc4683fec17d568603f90ad3dc1bcc27fc254861e6af565118daa3451e2b7b6c",
+          "size": 65
+        },
+        {
+          "exists": true,
+          "expected_sha256": "d52448b60d7cc5fe13054f649939088a5630152cb3a1a829225f68e4cfd90f9b",
+          "matches": true,
+          "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcflashinfer-block-sparse-offsets/runs/run_devdet/build/runner",
+          "sha256": "d52448b60d7cc5fe13054f649939088a5630152cb3a1a829225f68e4cfd90f9b",
+          "size": 145304
+        }
+      ],
+      "binary_sha256": "d52448b60d7cc5fe13054f649939088a5630152cb3a1a829225f68e4cfd90f9b",
+      "binary_size": 145304,
+      "command": [
+        "bash",
+        "scripts/build.sh",
+        "run_devdet"
+      ],
+      "duration_s": 4.571,
+      "exit_code": 0,
+      "label": "pair_04_second",
+      "log": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcflashinfer-block-sparse-offsets/runs/run_devdet/build_determinism/pair_04_second.log",
+      "manifest_sha256": "395b0834bcfc986dbc395738e02ffc6e5477517a65ca54493452701842b1884c",
+      "problems": [
+        "artifact does not match: runs/run_devdet/build/source.sha256",
+        "artifact does not match: runs/run_devdet/build/binary.sha256"
+      ],
+      "source_sha256": "6ecb98313d7191b2cff8df2796cb78c4a0374ca93092945c69b4baae9150880f",
+      "timed_out": false,
+      "verify": {
+        "artifacts": [
+          {
+            "declared_sha256": "6ecb98313d7191b2cff8df2796cb78c4a0374ca93092945c69b4baae9150880f",
+            "expected_sha256": "6ecb98313d7191b2cff8df2796cb78c4a0374ca93092945c69b4baae9150880f",
+            "label": "source.sha256",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcflashinfer-block-sparse-offsets/runs/run_devdet/build/source.sha256"
+          },
+          {
+            "declared_sha256": "d52448b60d7cc5fe13054f649939088a5630152cb3a1a829225f68e4cfd90f9b",
+            "expected_sha256": "d52448b60d7cc5fe13054f649939088a5630152cb3a1a829225f68e4cfd90f9b",
+            "label": "binary.sha256",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcflashinfer-block-sparse-offsets/runs/run_devdet/build/binary.sha256"
+          },
+          {
+            "actual_sha256": "d52448b60d7cc5fe13054f649939088a5630152cb3a1a829225f68e4cfd90f9b",
+            "exists": true,
+            "expected_sha256": "d52448b60d7cc5fe13054f649939088a5630152cb3a1a829225f68e4cfd90f9b",
+            "label": "runner",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcflashinfer-block-sparse-offsets/runs/run_devdet/build/runner"
+          }
+        ],
+        "binary_sha256": "d52448b60d7cc5fe13054f649939088a5630152cb3a1a829225f68e4cfd90f9b",
+        "manifest": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcflashinfer-block-sparse-offsets/runs/run_devdet/build/manifest.json",
+        "manifest_sha256": "395b0834bcfc986dbc395738e02ffc6e5477517a65ca54493452701842b1884c",
+        "observed_binary_sha256": "d52448b60d7cc5fe13054f649939088a5630152cb3a1a829225f68e4cfd90f9b",
+        "observed_source_sha256": "6ecb98313d7191b2cff8df2796cb78c4a0374ca93092945c69b4baae9150880f",
+        "passed": true,
+        "problems": [],
+        "source_files": [
+          {
+            "actual_sha256": "df419af29c10eadbc7f1fabe35efbdf566c1eeca151d299500bdd8d48ab086f8",
+            "exists": true,
+            "expected_sha256": "df419af29c10eadbc7f1fabe35efbdf566c1eeca151d299500bdd8d48ab086f8",
+            "label": "src/arms.cuh",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcflashinfer-block-sparse-offsets/src/arms.cuh"
+          },
+          {
+            "actual_sha256": "3a34562d3a4000dfa3cfd7cf7897ad2620d012958021799f9738f56bb0505eee",
+            "exists": true,
+            "expected_sha256": "3a34562d3a4000dfa3cfd7cf7897ad2620d012958021799f9738f56bb0505eee",
+            "label": "src/common.cuh",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcflashinfer-block-sparse-offsets/src/common.cuh"
+          },
+          {
+            "actual_sha256": "7b33228f5e8a2074ed9a25a95612e2a18a0c451b2afaa92cad7a7b53bcf7e139",
+            "exists": true,
+            "expected_sha256": "7b33228f5e8a2074ed9a25a95612e2a18a0c451b2afaa92cad7a7b53bcf7e139",
+            "label": "src/runner.cu",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcflashinfer-block-sparse-offsets/src/runner.cu"
+          }
+        ],
+        "source_sha256": "6ecb98313d7191b2cff8df2796cb78c4a0374ca93092945c69b4baae9150880f"
+      },
+      "verify_passed": true
+    }
+  ],
+  "command": [
+    "bash",
+    "scripts/build.sh",
+    "run_devdet"
+  ],
+  "comparison": {
+    "binary_equal": true,
+    "size_equal": true,
+    "source_equal": true
+  },
+  "compiler": {
+    "found": true,
+    "name": "cucc",
+    "path": "/opt/maca-3.8.2/tools/cu-bridge/bin/cucc",
+    "problems": [],
+    "sha256": "b589e8c42532401aa363ef288ca056a9aad555b29f7370997a416372c4cac7fe",
+    "version": "mxcc version 1.0.0 (890c70f3aa)",
+    "version_output": "mxcc version 1.0.0 (890c70f3aa)\nTarget: x86_64-unknown-linux-gnu\nThread model: posix\nInstalledDir: /opt/maca-3.8.2/mxgpu_llvm/bin"
+  },
+  "created_at": "2026-12-06T04:37:34.104563+00:00",
+  "log_dir": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcflashinfer-block-sparse-offsets/runs/run_devdet/build_determinism",
+  "manifest": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcflashinfer-block-sparse-offsets/runs/run_devdet/build/manifest.json",
+  "mode": "clean",
+  "pair_results": [
+    {
+      "binary_sha256": [
+        "d52448b60d7cc5fe13054f649939088a5630152cb3a1a829225f68e4cfd90f9b",
+        "d52448b60d7cc5fe13054f649939088a5630152cb3a1a829225f68e4cfd90f9b"
+      ],
+      "binary_size": [
+        145304,
+        145304
+      ],
+      "builds": [
+        "pair_01_first",
+        "pair_01_second"
+      ],
+      "comparison": {
+        "binary_equal": true,
+        "size_equal": true,
+        "source_equal": true
+      },
+      "equal": true,
+      "pair": 1,
+      "source_sha256": [
+        "6ecb98313d7191b2cff8df2796cb78c4a0374ca93092945c69b4baae9150880f",
+        "6ecb98313d7191b2cff8df2796cb78c4a0374ca93092945c69b4baae9150880f"
+      ]
+    },
+    {
+      "binary_sha256": [
+        "d52448b60d7cc5fe13054f649939088a5630152cb3a1a829225f68e4cfd90f9b",
+        "d52448b60d7cc5fe13054f649939088a5630152cb3a1a829225f68e4cfd90f9b"
+      ],
+      "binary_size": [
+        145304,
+        145304
+      ],
+      "builds": [
+        "pair_02_first",
+        "pair_02_second"
+      ],
+      "comparison": {
+        "binary_equal": true,
+        "size_equal": true,
+        "source_equal": true
+      },
+      "equal": true,
+      "pair": 2,
+      "source_sha256": [
+        "6ecb98313d7191b2cff8df2796cb78c4a0374ca93092945c69b4baae9150880f",
+        "6ecb98313d7191b2cff8df2796cb78c4a0374ca93092945c69b4baae9150880f"
+      ]
+    },
+    {
+      "binary_sha256": [
+        "d52448b60d7cc5fe13054f649939088a5630152cb3a1a829225f68e4cfd90f9b",
+        "d52448b60d7cc5fe13054f649939088a5630152cb3a1a829225f68e4cfd90f9b"
+      ],
+      "binary_size": [
+        145304,
+        145304
+      ],
+      "builds": [
+        "pair_03_first",
+        "pair_03_second"
+      ],
+      "comparison": {
+        "binary_equal": true,
+        "size_equal": true,
+        "source_equal": true
+      },
+      "equal": true,
+      "pair": 3,
+      "source_sha256": [
+        "6ecb98313d7191b2cff8df2796cb78c4a0374ca93092945c69b4baae9150880f",
+        "6ecb98313d7191b2cff8df2796cb78c4a0374ca93092945c69b4baae9150880f"
+      ]
+    },
+    {
+      "binary_sha256": [
+        "d52448b60d7cc5fe13054f649939088a5630152cb3a1a829225f68e4cfd90f9b",
+        "d52448b60d7cc5fe13054f649939088a5630152cb3a1a829225f68e4cfd90f9b"
+      ],
+      "binary_size": [
+        145304,
+        145304
+      ],
+      "builds": [
+        "pair_04_first",
+        "pair_04_second"
+      ],
+      "comparison": {
+        "binary_equal": true,
+        "size_equal": true,
+        "source_equal": true
+      },
+      "equal": true,
+      "pair": 4,
+      "source_sha256": [
+        "6ecb98313d7191b2cff8df2796cb78c4a0374ca93092945c69b4baae9150880f",
+        "6ecb98313d7191b2cff8df2796cb78c4a0374ca93092945c69b4baae9150880f"
+      ]
+    }
+  ],
+  "passed": true,
+  "problems": [],
+  "restore_problems": [],
+  "retry_policy": {
+    "identity_check": "pre_post",
+    "max_attempts": 16
+  },
+  "sampling": {
+    "confidence": "sampled",
+    "escalation": "conflict_marks_nondeterministic",
+    "min_pairs": 4,
+    "pairs_completed": 4,
+    "pairs_requested": 4
+  },
+  "schema": "kda-build-determinism/2",
+  "snapshot_restored": true,
+  "state": "deterministic",
+  "workspace": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcflashinfer-block-sparse-offsets"
+}

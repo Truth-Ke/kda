@@ -1,0 +1,508 @@
+{
+  "campaign_id": "rsi-v23-continuous",
+  "manifest_path": "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/campaign-v23/campaign.yaml",
+  "manifest_sha256": "752b9b36cb28cdd5aa7560e2ebcc5864d2eb18ed0ca6cd55a2848077f35716cf",
+  "lineage_sha256": "1a389c2fef61f8c673670bd63a999a3de3d76701da7b06a0830385566aa59c0b",
+  "spec_path": "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/campaign-v23/lineage-inputs.json",
+  "spec_sha256": "d1443e056f7d8d91a6d4380ed033765c2a7c7fd933a17e0dcbc8896ae15244e3",
+  "runs": [
+    {
+      "package_id": "mctlass-dense-gemm-v14",
+      "run_id": "run_001",
+      "manifest": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v23/mctlass-dense-gemm/runs/run_001/build/manifest.json",
+      "build_guard": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v23/mctlass-dense-gemm/runs/run_001/build/build_guard.json",
+      "sha256": "88061eac673db4b62bc77f001867ebab80378ec04724bfc9bdd5bf48bf8e1f6c",
+      "build_guard_check": {
+        "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v23/mctlass-dense-gemm/runs/run_001/build/build_guard.json",
+        "sha256": "aee3919fd79e36c3388b354c463a9479f9fa65529948edc8ac5c4d52ff1254c3",
+        "passed": true,
+        "determinism": {
+          "path": "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/campaign-v23/determinism/mctlass-dense-gemm.json",
+          "sha256": "91e9fcfe32bbcf6369ba4184aa8dbaf29875fd4fe8565437e5fc907346623c9f",
+          "state": "nondeterministic",
+          "retry_policy": {
+            "identity_check": "pre_post",
+            "max_attempts": 16
+          },
+          "passed": true,
+          "sampling": {
+            "confidence": "conflict",
+            "escalation": "conflict_marks_nondeterministic",
+            "min_pairs": 4,
+            "pairs_completed": 2,
+            "pairs_requested": 8
+          },
+          "problems": []
+        },
+        "problems": []
+      }
+    },
+    {
+      "package_id": "mctlass-dense-gemm-v14",
+      "run_id": "run_002",
+      "manifest": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v23/mctlass-dense-gemm/runs/run_002/build/manifest.json",
+      "build_guard": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v23/mctlass-dense-gemm/runs/run_002/build/build_guard.json",
+      "sha256": "f2081141bf95f529a260dd097636629db8d0fdc3a71489c6895ac4cece1861cb",
+      "build_guard_check": {
+        "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v23/mctlass-dense-gemm/runs/run_002/build/build_guard.json",
+        "sha256": "4180060745dbd05f7e8b03eeedf0d86d6145414f2bcb7b6d9d4c661a95ad801f",
+        "passed": true,
+        "determinism": {
+          "path": "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/campaign-v23/determinism/mctlass-dense-gemm.json",
+          "sha256": "91e9fcfe32bbcf6369ba4184aa8dbaf29875fd4fe8565437e5fc907346623c9f",
+          "state": "nondeterministic",
+          "retry_policy": {
+            "identity_check": "pre_post",
+            "max_attempts": 16
+          },
+          "passed": true,
+          "sampling": {
+            "confidence": "conflict",
+            "escalation": "conflict_marks_nondeterministic",
+            "min_pairs": 4,
+            "pairs_completed": 2,
+            "pairs_requested": 8
+          },
+          "problems": []
+        },
+        "problems": []
+      }
+    },
+    {
+      "package_id": "mcoplib-moe-gate-v14",
+      "run_id": "run_001",
+      "manifest": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v23/mcoplib-moe-gate/runs/run_001/build/manifest.json",
+      "build_guard": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v23/mcoplib-moe-gate/runs/run_001/build/build_guard.json",
+      "sha256": "b0be47ada5e51d7bacc16e89b441b103dbd041ba9e81e7975f6834e2a49acfea",
+      "build_guard_check": {
+        "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v23/mcoplib-moe-gate/runs/run_001/build/build_guard.json",
+        "sha256": "a8420e6b7abf3dbe00c29982ff97872f990deaf6154554517946dc9c9a2e7e0c",
+        "passed": true,
+        "determinism": {
+          "path": "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/campaign-v23/determinism/mcoplib-moe-gate.json",
+          "sha256": "c7a427327e33fdd6148425630a3a2adf0a9062df7481c4b7374318d23a931f0b",
+          "state": "deterministic",
+          "retry_policy": {
+            "identity_check": "pre_post",
+            "max_attempts": 16
+          },
+          "passed": true,
+          "sampling": {
+            "confidence": "sampled",
+            "escalation": "conflict_marks_nondeterministic",
+            "min_pairs": 4,
+            "pairs_completed": 4,
+            "pairs_requested": 4
+          },
+          "problems": []
+        },
+        "problems": []
+      }
+    },
+    {
+      "package_id": "mcoplib-moe-gate-v14",
+      "run_id": "run_003",
+      "manifest": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v23/mcoplib-moe-gate/runs/run_003/build/manifest.json",
+      "build_guard": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v23/mcoplib-moe-gate/runs/run_003/build/build_guard.json",
+      "sha256": "5c41589b514abb4f53cbceec3547a5391d20235a8b1a1b6839e0c05721693ec4",
+      "build_guard_check": {
+        "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v23/mcoplib-moe-gate/runs/run_003/build/build_guard.json",
+        "sha256": "906bbc0a416ad171b5f292ea6389ec119872a941c8eee4aa7b77770b168a147f",
+        "passed": true,
+        "determinism": {
+          "path": "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/campaign-v23/determinism/mcoplib-moe-gate.json",
+          "sha256": "c7a427327e33fdd6148425630a3a2adf0a9062df7481c4b7374318d23a931f0b",
+          "state": "deterministic",
+          "retry_policy": {
+            "identity_check": "pre_post",
+            "max_attempts": 16
+          },
+          "passed": true,
+          "sampling": {
+            "confidence": "sampled",
+            "escalation": "conflict_marks_nondeterministic",
+            "min_pairs": 4,
+            "pairs_completed": 4,
+            "pairs_requested": 4
+          },
+          "problems": []
+        },
+        "problems": []
+      }
+    },
+    {
+      "package_id": "mcflashinfer-block-sparse-offsets-v17",
+      "run_id": "run_001",
+      "manifest": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v23/mcflashinfer-block-sparse-offsets/runs/run_001/build/manifest.json",
+      "build_guard": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v23/mcflashinfer-block-sparse-offsets/runs/run_001/build/build_guard.json",
+      "sha256": "26425cbc24beddaaef468e36102d03326477e2f9b6cd6f6e8890719de810d169",
+      "build_guard_check": {
+        "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v23/mcflashinfer-block-sparse-offsets/runs/run_001/build/build_guard.json",
+        "sha256": "a47fc6c0d4edcb22f503db0fc8e9c325600b1bdf6c2f1148f7a45514329dae4d",
+        "passed": true,
+        "determinism": {
+          "path": "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/campaign-v23/determinism/mcflashinfer-block-sparse-offsets.json",
+          "sha256": "d1b9ed7134a0ca17228dc58921f6259fa5a6f425eb6fc79bd4df80572dbd6f3d",
+          "state": "deterministic",
+          "retry_policy": {
+            "identity_check": "pre_post",
+            "max_attempts": 16
+          },
+          "passed": true,
+          "sampling": {
+            "confidence": "sampled",
+            "escalation": "conflict_marks_nondeterministic",
+            "min_pairs": 4,
+            "pairs_completed": 4,
+            "pairs_requested": 4
+          },
+          "problems": []
+        },
+        "problems": []
+      }
+    },
+    {
+      "package_id": "mcflashinfer-block-sparse-offsets-v17",
+      "run_id": "run_002",
+      "manifest": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v23/mcflashinfer-block-sparse-offsets/runs/run_002/build/manifest.json",
+      "build_guard": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v23/mcflashinfer-block-sparse-offsets/runs/run_002/build/build_guard.json",
+      "sha256": "9519fe02a70153c009742457104a45bcd4065230be0009bcdea3ef310121ebe9",
+      "build_guard_check": {
+        "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v23/mcflashinfer-block-sparse-offsets/runs/run_002/build/build_guard.json",
+        "sha256": "8ab030c52f7f5ac01ad25d9e5cf9ccc28ca6904e2ad3b72e167fd1073f79c8c4",
+        "passed": true,
+        "determinism": {
+          "path": "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/campaign-v23/determinism/mcflashinfer-block-sparse-offsets.json",
+          "sha256": "d1b9ed7134a0ca17228dc58921f6259fa5a6f425eb6fc79bd4df80572dbd6f3d",
+          "state": "deterministic",
+          "retry_policy": {
+            "identity_check": "pre_post",
+            "max_attempts": 16
+          },
+          "passed": true,
+          "sampling": {
+            "confidence": "sampled",
+            "escalation": "conflict_marks_nondeterministic",
+            "min_pairs": 4,
+            "pairs_completed": 4,
+            "pairs_requested": 4
+          },
+          "problems": []
+        },
+        "problems": []
+      }
+    },
+    {
+      "package_id": "tileops-min-p-mask-v19",
+      "run_id": "run_001",
+      "manifest": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v23/tileops-min-p-mask/runs/run_001/build/manifest.json",
+      "build_guard": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v23/tileops-min-p-mask/runs/run_001/build/build_guard.json",
+      "sha256": "445cca9161b2c905e6c90abd8e6e9e4052e69383e0ba5fe85b7eaa5e5e1216de",
+      "build_guard_check": {
+        "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v23/tileops-min-p-mask/runs/run_001/build/build_guard.json",
+        "sha256": "44771c1285cbca039fb9169c0c67eca49b9307c11f19fcc93b465c6037bcf6e3",
+        "passed": true,
+        "determinism": {
+          "path": "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/campaign-v23/determinism/tileops-min-p-mask.json",
+          "sha256": "ccadc02384e886b610f172cf9f465f137321634c5f11e168e45abc78e4d2e1b2",
+          "state": "deterministic",
+          "retry_policy": {
+            "identity_check": "pre_post",
+            "max_attempts": 16
+          },
+          "passed": true,
+          "sampling": {
+            "confidence": "sampled",
+            "escalation": "conflict_marks_nondeterministic",
+            "min_pairs": 4,
+            "pairs_completed": 4,
+            "pairs_requested": 4
+          },
+          "problems": []
+        },
+        "problems": []
+      }
+    },
+    {
+      "package_id": "tileops-min-p-mask-v19",
+      "run_id": "run_002",
+      "manifest": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v23/tileops-min-p-mask/runs/run_002/build/manifest.json",
+      "build_guard": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v23/tileops-min-p-mask/runs/run_002/build/build_guard.json",
+      "sha256": "392855a463dd5fd0c059a9e247b564e0f4d158cb4c3f5a87a2a7220158e3e057",
+      "build_guard_check": {
+        "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v23/tileops-min-p-mask/runs/run_002/build/build_guard.json",
+        "sha256": "a18f9c26db0536ae63b66a2c105f2b96156673b48d3e4694597f5c91d8345bf5",
+        "passed": true,
+        "determinism": {
+          "path": "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/campaign-v23/determinism/tileops-min-p-mask.json",
+          "sha256": "ccadc02384e886b610f172cf9f465f137321634c5f11e168e45abc78e4d2e1b2",
+          "state": "deterministic",
+          "retry_policy": {
+            "identity_check": "pre_post",
+            "max_attempts": 16
+          },
+          "passed": true,
+          "sampling": {
+            "confidence": "sampled",
+            "escalation": "conflict_marks_nondeterministic",
+            "min_pairs": 4,
+            "pairs_completed": 4,
+            "pairs_requested": 4
+          },
+          "problems": []
+        },
+        "problems": []
+      }
+    },
+    {
+      "package_id": "flashattn-layer-norm-v19",
+      "run_id": "run_001",
+      "manifest": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v23/flashattn-layer-norm/runs/run_001/build/manifest.json",
+      "build_guard": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v23/flashattn-layer-norm/runs/run_001/build/build_guard.json",
+      "sha256": "053d664dbb5688b795d34abb09ce0f01169689a7654a682b3e98bde2422c274e",
+      "build_guard_check": {
+        "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v23/flashattn-layer-norm/runs/run_001/build/build_guard.json",
+        "sha256": "f9323e220c1534a15f2a135d2aaaaed7bced5acb17c7507de561d6f2e142d42b",
+        "passed": true,
+        "determinism": {
+          "path": "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/campaign-v23/determinism/flashattn-layer-norm.json",
+          "sha256": "e60acc6f494c947f56ea32d85036b6d527772822c3a27b6fd982ca7ea5930d99",
+          "state": "deterministic",
+          "retry_policy": {
+            "identity_check": "pre_post",
+            "max_attempts": 16
+          },
+          "passed": true,
+          "sampling": {
+            "confidence": "sampled",
+            "escalation": "conflict_marks_nondeterministic",
+            "min_pairs": 4,
+            "pairs_completed": 4,
+            "pairs_requested": 4
+          },
+          "problems": []
+        },
+        "problems": []
+      }
+    },
+    {
+      "package_id": "flashattn-layer-norm-v19",
+      "run_id": "run_002",
+      "manifest": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v23/flashattn-layer-norm/runs/run_002/build/manifest.json",
+      "build_guard": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v23/flashattn-layer-norm/runs/run_002/build/build_guard.json",
+      "sha256": "8731b7977ddf76ad17194e4107ffcec543cc1e6daf7814b88c9da1b2fb99184f",
+      "build_guard_check": {
+        "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v23/flashattn-layer-norm/runs/run_002/build/build_guard.json",
+        "sha256": "4d073cd9327a3e3d7f4fe2357ef98615f7cf739710528327e63fdf99738cbd1b",
+        "passed": true,
+        "determinism": {
+          "path": "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/campaign-v23/determinism/flashattn-layer-norm.json",
+          "sha256": "e60acc6f494c947f56ea32d85036b6d527772822c3a27b6fd982ca7ea5930d99",
+          "state": "deterministic",
+          "retry_policy": {
+            "identity_check": "pre_post",
+            "max_attempts": 16
+          },
+          "passed": true,
+          "sampling": {
+            "confidence": "sampled",
+            "escalation": "conflict_marks_nondeterministic",
+            "min_pairs": 4,
+            "pairs_completed": 4,
+            "pairs_requested": 4
+          },
+          "problems": []
+        },
+        "problems": []
+      }
+    },
+    {
+      "package_id": "vllm-silu-and-mul-v20",
+      "run_id": "run_001",
+      "manifest": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v23/vllm-silu-and-mul/runs/run_001/build/manifest.json",
+      "build_guard": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v23/vllm-silu-and-mul/runs/run_001/build/build_guard.json",
+      "sha256": "76cc6a5165ce5c1d68ff4447ff040d8a6880644e4a27fffd5b7f476f02185bb0",
+      "build_guard_check": {
+        "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v23/vllm-silu-and-mul/runs/run_001/build/build_guard.json",
+        "sha256": "424a1fdb90f1c442e4b941e9cb1b92dd4b564880f53695963f0a69c40c07ddb7",
+        "passed": true,
+        "determinism": {
+          "path": "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/campaign-v23/determinism/vllm-silu-and-mul.json",
+          "sha256": "4ce9e142fe0759aad5c0f290817fedf26c7cf9d3cf16aad0ca3628d3f99c788a",
+          "state": "deterministic",
+          "retry_policy": {
+            "identity_check": "pre_post",
+            "max_attempts": 16
+          },
+          "passed": true,
+          "sampling": {
+            "confidence": "sampled",
+            "escalation": "conflict_marks_nondeterministic",
+            "min_pairs": 4,
+            "pairs_completed": 4,
+            "pairs_requested": 4
+          },
+          "problems": []
+        },
+        "problems": []
+      }
+    },
+    {
+      "package_id": "vllm-silu-and-mul-v20",
+      "run_id": "run_002",
+      "manifest": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v23/vllm-silu-and-mul/runs/run_002/build/manifest.json",
+      "build_guard": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v23/vllm-silu-and-mul/runs/run_002/build/build_guard.json",
+      "sha256": "a85903c0068575c4093f69c569cdc55ff58918f1d85fb23fc998b0e5e649643d",
+      "build_guard_check": {
+        "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v23/vllm-silu-and-mul/runs/run_002/build/build_guard.json",
+        "sha256": "7b9ccf18711ea4f1dc425adf8971800a6dd261f88184cd0cb98b495867d4cd65",
+        "passed": true,
+        "determinism": {
+          "path": "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/campaign-v23/determinism/vllm-silu-and-mul.json",
+          "sha256": "4ce9e142fe0759aad5c0f290817fedf26c7cf9d3cf16aad0ca3628d3f99c788a",
+          "state": "deterministic",
+          "retry_policy": {
+            "identity_check": "pre_post",
+            "max_attempts": 16
+          },
+          "passed": true,
+          "sampling": {
+            "confidence": "sampled",
+            "escalation": "conflict_marks_nondeterministic",
+            "min_pairs": 4,
+            "pairs_completed": 4,
+            "pairs_requested": 4
+          },
+          "problems": []
+        },
+        "problems": []
+      }
+    },
+    {
+      "package_id": "tilekernels-batched-transpose-v21",
+      "run_id": "run_001",
+      "manifest": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v23/tilekernels-batched-transpose/runs/run_001/build/manifest.json",
+      "build_guard": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v23/tilekernels-batched-transpose/runs/run_001/build/build_guard.json",
+      "sha256": "2b0df72e30d9c87281f0c2554f0bbed39eeff783143ff9c99c8ac74576212213",
+      "build_guard_check": {
+        "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v23/tilekernels-batched-transpose/runs/run_001/build/build_guard.json",
+        "sha256": "0bc5c372a0ceb3691fc543e3919ecd7d35b74e5dfeb8b8128a667e6826cde2d2",
+        "passed": true,
+        "determinism": {
+          "path": "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/campaign-v23/determinism/tilekernels-batched-transpose.json",
+          "sha256": "5f070a2f46023ac26fa074ef50d10b6ae5d1201773d27383d2c9d5fd85f44af0",
+          "state": "deterministic",
+          "retry_policy": {
+            "identity_check": "pre_post",
+            "max_attempts": 16
+          },
+          "passed": true,
+          "sampling": {
+            "confidence": "sampled",
+            "escalation": "conflict_marks_nondeterministic",
+            "min_pairs": 4,
+            "pairs_completed": 4,
+            "pairs_requested": 4
+          },
+          "problems": []
+        },
+        "problems": []
+      }
+    },
+    {
+      "package_id": "tilekernels-batched-transpose-v21",
+      "run_id": "run_002",
+      "manifest": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v23/tilekernels-batched-transpose/runs/run_002/build/manifest.json",
+      "build_guard": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v23/tilekernels-batched-transpose/runs/run_002/build/build_guard.json",
+      "sha256": "3f191d868979f2fa66f3362939d3e7c3c12db291acbc2176881a892fcecbb8c3",
+      "build_guard_check": {
+        "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v23/tilekernels-batched-transpose/runs/run_002/build/build_guard.json",
+        "sha256": "435bb70e794ebd0634c7989c721ff0060478bae1009cfa7b13aa23b355544d23",
+        "passed": true,
+        "determinism": {
+          "path": "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/campaign-v23/determinism/tilekernels-batched-transpose.json",
+          "sha256": "5f070a2f46023ac26fa074ef50d10b6ae5d1201773d27383d2c9d5fd85f44af0",
+          "state": "deterministic",
+          "retry_policy": {
+            "identity_check": "pre_post",
+            "max_attempts": 16
+          },
+          "passed": true,
+          "sampling": {
+            "confidence": "sampled",
+            "escalation": "conflict_marks_nondeterministic",
+            "min_pairs": 4,
+            "pairs_completed": 4,
+            "pairs_requested": 4
+          },
+          "problems": []
+        },
+        "problems": []
+      }
+    },
+    {
+      "package_id": "tilelang-topk-v22",
+      "run_id": "run_001",
+      "manifest": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v23/tilelang-topk/runs/run_001/build/manifest.json",
+      "build_guard": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v23/tilelang-topk/runs/run_001/build/build_guard.json",
+      "sha256": "8c34445585657977af9dd0a06fd9c850189d50c7d5a1eb8e0ee81becbe299c10",
+      "build_guard_check": {
+        "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v23/tilelang-topk/runs/run_001/build/build_guard.json",
+        "sha256": "5152df3c56568ee40faf249cdcff44da761b06a3de0a6ecb838721b0a49176a6",
+        "passed": true,
+        "determinism": {
+          "path": "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/campaign-v23/determinism/tilelang-topk.json",
+          "sha256": "0331e06695dec849f1e86c442826c855b2a871aaa8893773b8c05d6db58c0c37",
+          "state": "deterministic",
+          "retry_policy": {
+            "identity_check": "pre_post",
+            "max_attempts": 16
+          },
+          "passed": true,
+          "sampling": {
+            "confidence": "sampled",
+            "escalation": "conflict_marks_nondeterministic",
+            "min_pairs": 4,
+            "pairs_completed": 4,
+            "pairs_requested": 4
+          },
+          "problems": []
+        },
+        "problems": []
+      }
+    },
+    {
+      "package_id": "tilelang-topk-v22",
+      "run_id": "run_002",
+      "manifest": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v23/tilelang-topk/runs/run_002/build/manifest.json",
+      "build_guard": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v23/tilelang-topk/runs/run_002/build/build_guard.json",
+      "sha256": "d6912443ca9b482fc8a0682e09067140cf25f5cc8fe41d58d5542b0dcb9c9682",
+      "build_guard_check": {
+        "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v23/tilelang-topk/runs/run_002/build/build_guard.json",
+        "sha256": "f0923dcc5304e2b572ef32f226a7e9f7757447e6d9448270a10a12f74527ecbb",
+        "passed": true,
+        "determinism": {
+          "path": "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/campaign-v23/determinism/tilelang-topk.json",
+          "sha256": "0331e06695dec849f1e86c442826c855b2a871aaa8893773b8c05d6db58c0c37",
+          "state": "deterministic",
+          "retry_policy": {
+            "identity_check": "pre_post",
+            "max_attempts": 16
+          },
+          "passed": true,
+          "sampling": {
+            "confidence": "sampled",
+            "escalation": "conflict_marks_nondeterministic",
+            "min_pairs": 4,
+            "pairs_completed": 4,
+            "pairs_requested": 4
+          },
+          "problems": []
+        },
+        "problems": []
+      }
+    }
+  ],
+  "passed": true,
+  "problems": []
+}

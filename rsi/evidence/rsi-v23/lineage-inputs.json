@@ -1,0 +1,101 @@
+{
+  "campaign_id": "rsi-v23-continuous",
+  "runs": [
+    {
+      "package_id": "mctlass-dense-gemm-v14",
+      "run_id": "run_001",
+      "manifest": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v23/mctlass-dense-gemm/runs/run_001/build/manifest.json",
+      "build_guard": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v23/mctlass-dense-gemm/runs/run_001/build/build_guard.json"
+    },
+    {
+      "package_id": "mctlass-dense-gemm-v14",
+      "run_id": "run_002",
+      "manifest": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v23/mctlass-dense-gemm/runs/run_002/build/manifest.json",
+      "build_guard": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v23/mctlass-dense-gemm/runs/run_002/build/build_guard.json"
+    },
+    {
+      "package_id": "mcoplib-moe-gate-v14",
+      "run_id": "run_001",
+      "manifest": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v23/mcoplib-moe-gate/runs/run_001/build/manifest.json",
+      "build_guard": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v23/mcoplib-moe-gate/runs/run_001/build/build_guard.json"
+    },
+    {
+      "package_id": "mcoplib-moe-gate-v14",
+      "run_id": "run_003",
+      "manifest": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v23/mcoplib-moe-gate/runs/run_003/build/manifest.json",
+      "build_guard": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v23/mcoplib-moe-gate/runs/run_003/build/build_guard.json"
+    },
+    {
+      "package_id": "mcflashinfer-block-sparse-offsets-v17",
+      "run_id": "run_001",
+      "manifest": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v23/mcflashinfer-block-sparse-offsets/runs/run_001/build/manifest.json",
+      "build_guard": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v23/mcflashinfer-block-sparse-offsets/runs/run_001/build/build_guard.json"
+    },
+    {
+      "package_id": "mcflashinfer-block-sparse-offsets-v17",
+      "run_id": "run_002",
+      "manifest": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v23/mcflashinfer-block-sparse-offsets/runs/run_002/build/manifest.json",
+      "build_guard": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v23/mcflashinfer-block-sparse-offsets/runs/run_002/build/build_guard.json"
+    },
+    {
+      "package_id": "tileops-min-p-mask-v19",
+      "run_id": "run_001",
+      "manifest": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v23/tileops-min-p-mask/runs/run_001/build/manifest.json",
+      "build_guard": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v23/tileops-min-p-mask/runs/run_001/build/build_guard.json"
+    },
+    {
+      "package_id": "tileops-min-p-mask-v19",
+      "run_id": "run_002",
+      "manifest": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v23/tileops-min-p-mask/runs/run_002/build/manifest.json",
+      "build_guard": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v23/tileops-min-p-mask/runs/run_002/build/build_guard.json"
+    },
+    {
+      "package_id": "flashattn-layer-norm-v19",
+      "run_id": "run_001",
+      "manifest": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v23/flashattn-layer-norm/runs/run_001/build/manifest.json",
+      "build_guard": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v23/flashattn-layer-norm/runs/run_001/build/build_guard.json"
+    },
+    {
+      "package_id": "flashattn-layer-norm-v19",
+      "run_id": "run_002",
+      "manifest": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v23/flashattn-layer-norm/runs/run_002/build/manifest.json",
+      "build_guard": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v23/flashattn-layer-norm/runs/run_002/build/build_guard.json"
+    },
+    {
+      "package_id": "vllm-silu-and-mul-v20",
+      "run_id": "run_001",
+      "manifest": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v23/vllm-silu-and-mul/runs/run_001/build/manifest.json",
+      "build_guard": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v23/vllm-silu-and-mul/runs/run_001/build/build_guard.json"
+    },
+    {
+      "package_id": "vllm-silu-and-mul-v20",
+      "run_id": "run_002",
+      "manifest": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v23/vllm-silu-and-mul/runs/run_002/build/manifest.json",
+      "build_guard": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v23/vllm-silu-and-mul/runs/run_002/build/build_guard.json"
+    },
+    {
+      "package_id": "tilekernels-batched-transpose-v21",
+      "run_id": "run_001",
+      "manifest": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v23/tilekernels-batched-transpose/runs/run_001/build/manifest.json",
+      "build_guard": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v23/tilekernels-batched-transpose/runs/run_001/build/build_guard.json"
+    },
+    {
+      "package_id": "tilekernels-batched-transpose-v21",
+      "run_id": "run_002",
+      "manifest": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v23/tilekernels-batched-transpose/runs/run_002/build/manifest.json",
+      "build_guard": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v23/tilekernels-batched-transpose/runs/run_002/build/build_guard.json"
+    },
+    {
+      "package_id": "tilelang-topk-v22",
+      "run_id": "run_001",
+      "manifest": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v23/tilelang-topk/runs/run_001/build/manifest.json",
+      "build_guard": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v23/tilelang-topk/runs/run_001/build/build_guard.json"
+    },
+    {
+      "package_id": "tilelang-topk-v22",
+      "run_id": "run_002",
+      "manifest": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v23/tilelang-topk/runs/run_002/build/manifest.json",
+      "build_guard": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v23/tilelang-topk/runs/run_002/build/build_guard.json"
+    }
+  ]
+}

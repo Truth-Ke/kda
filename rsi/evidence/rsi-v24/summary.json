@@ -1,0 +1,808 @@
+{
+  "campaign_id": "rsi-v24-continuous",
+  "generated_at": "2026-12-07T05:30:48.371308+00:00",
+  "manifest_sha256": "6937ef34725fdb4f4ef6ce3913dd375394e7b8e6e30199539c69631477fb1118",
+  "wiki_state": {
+    "path": "/mnt2/kezengxiang/inference/kerenl/MetaX-KernelWiki",
+    "commit": "639db7fd4daf4272faee66173cb46191e4f65137",
+    "dirty": true,
+    "dirty_files": 81,
+    "note": "the user chose this Wiki working tree; it is read-only for the campaign and never edited"
+  },
+  "measured_families": [
+    {
+      "family": "mctlass",
+      "package_id": "mctlass-dense-gemm-v14",
+      "duel_run": "run_004",
+      "incumbent_run": "run_001",
+      "candidate_run": "run_002",
+      "incumbent_id": "candidate_000",
+      "candidate_id": "candidate_001",
+      "duel_binary_sha256": "8f76b48dbac4911e4f8fd1b2fffe9ede051623457f1a6ae7284d9dbc89f87f89",
+      "summary": {
+        "wins": 6,
+        "regressions": 0,
+        "broken_fraction": 0.0,
+        "weighted_delta_pct": 30.89791537821588,
+        "decision": "candidate"
+      },
+      "workloads": [
+        {
+          "name": "main",
+          "paired_delta_pct": 43.91512643177671,
+          "delta_pct": 43.93694732795078,
+          "winner": "candidate",
+          "aa_measured_pct": 0.14607238270963885
+        },
+        {
+          "name": "guard_128",
+          "paired_delta_pct": 41.98525803121936,
+          "delta_pct": 41.963617307980236,
+          "winner": "candidate",
+          "aa_measured_pct": 0.06640230444053818
+        },
+        {
+          "name": "guard_160",
+          "paired_delta_pct": 30.93031949560591,
+          "delta_pct": 30.93378794544654,
+          "winner": "candidate",
+          "aa_measured_pct": 0.09552428904057164
+        },
+        {
+          "name": "guard_256",
+          "paired_delta_pct": 20.32766813532743,
+          "delta_pct": 20.311769719297295,
+          "winner": "candidate",
+          "aa_measured_pct": 0.03795459250568456
+        },
+        {
+          "name": "guard_512",
+          "paired_delta_pct": 12.409277071099591,
+          "delta_pct": 12.400027658054249,
+          "winner": "candidate",
+          "aa_measured_pct": 0.16190175327752687
+        },
+        {
+          "name": "guard_1024",
+          "paired_delta_pct": 22.802632050705448,
+          "delta_pct": 22.855678494980264,
+          "winner": "candidate",
+          "aa_measured_pct": 0.15421254001717344
+        },
+        {
+          "name": "held_out_768",
+          "paired_delta_pct": 17.307946760322935,
+          "delta_pct": 17.236822786668622,
+          "winner": "candidate",
+          "aa_measured_pct": 0.3576347238882116
+        }
+      ]
+    },
+    {
+      "family": "mcoplib",
+      "package_id": "mcoplib-moe-gate-v14",
+      "duel_run": "run_005",
+      "incumbent_run": "run_001",
+      "candidate_run": "run_003",
+      "incumbent_id": "candidate_000",
+      "candidate_id": "candidate_002",
+      "duel_binary_sha256": "40751ee70ccdb4e9d6c0d8cf2a75205c43daf3fc74cf03eecdddcd7a3936bb9d",
+      "summary": {
+        "wins": 2,
+        "regressions": 0,
+        "broken_fraction": 0.0,
+        "weighted_delta_pct": 5.54658784800246,
+        "decision": "candidate"
+      },
+      "workloads": [
+        {
+          "name": "main",
+          "paired_delta_pct": 9.892126255369224,
+          "delta_pct": 9.895263058393528,
+          "winner": "candidate",
+          "aa_measured_pct": 0.012833816909485485
+        },
+        {
+          "name": "guard_e256_fp16",
+          "paired_delta_pct": 10.090286003249409,
+          "delta_pct": 10.092980855761988,
+          "winner": "candidate",
+          "aa_measured_pct": 0.0074977346868454475
+        },
+        {
+          "name": "guard_e320",
+          "paired_delta_pct": 1.0274717895508352,
+          "delta_pct": 1.046585804710083,
+          "winner": "tie",
+          "aa_measured_pct": 0.00487279043805966
+        },
+        {
+          "name": "guard_e384",
+          "paired_delta_pct": -0.024872241265378757,
+          "delta_pct": -0.023565258285323933,
+          "winner": "tie",
+          "aa_measured_pct": 0.00523449156921707
+        },
+        {
+          "name": "guard_e448",
+          "paired_delta_pct": 2.402389025741448,
+          "delta_pct": 2.393105920474272,
+          "winner": "tie",
+          "aa_measured_pct": 0.02962430863083787
+        }
+      ]
+    },
+    {
+      "family": "bsparse",
+      "package_id": "mcflashinfer-block-sparse-offsets-v17",
+      "duel_run": "run_003",
+      "incumbent_run": "run_001",
+      "candidate_run": "run_002",
+      "incumbent_id": "candidate_001",
+      "candidate_id": "candidate_002",
+      "duel_binary_sha256": "d52448b60d7cc5fe13054f649939088a5630152cb3a1a829225f68e4cfd90f9b",
+      "summary": {
+        "wins": 5,
+        "regressions": 0,
+        "broken_fraction": 0.0,
+        "weighted_delta_pct": 27.966313366015186,
+        "decision": "candidate"
+      },
+      "workloads": [
+        {
+          "name": "main",
+          "paired_delta_pct": 12.709927057222771,
+          "delta_pct": 12.653692388926608,
+          "winner": "candidate",
+          "aa_measured_pct": 0.3813093776255494
+        },
+        {
+          "name": "large",
+          "paired_delta_pct": 25.835854520385027,
+          "delta_pct": 25.79435688866294,
+          "winner": "candidate",
+          "aa_measured_pct": 0.16032509484577018
+        },
+        {
+          "name": "mixed",
+          "paired_delta_pct": 37.12161169165864,
+          "delta_pct": 37.194945500144684,
+          "winner": "candidate",
+          "aa_measured_pct": 0.20122181888426738
+        },
+        {
+          "name": "block24",
+          "paired_delta_pct": 41.05571021904451,
+          "delta_pct": 41.13446794169686,
+          "winner": "candidate",
+          "aa_measured_pct": 0.24775700836048298
+        },
+        {
+          "name": "batch1",
+          "paired_delta_pct": 40.495308496187576,
+          "delta_pct": 40.49101352603298,
+          "winner": "candidate",
+          "aa_measured_pct": 0.3483399424617062
+        }
+      ]
+    },
+    {
+      "family": "minp",
+      "package_id": "tileops-min-p-mask-v19",
+      "duel_run": "run_006",
+      "incumbent_run": "run_001",
+      "candidate_run": "run_002",
+      "incumbent_id": "candidate_001",
+      "candidate_id": "candidate_002",
+      "duel_binary_sha256": "99edd0b5fbd7f9f89f539a77106e3a032d9e29fc08fc46f3222308f7d9dcdfd0",
+      "summary": {
+        "wins": 1,
+        "regressions": 0,
+        "broken_fraction": 0.0,
+        "weighted_delta_pct": 14.698844391906512,
+        "decision": "candidate"
+      },
+      "workloads": [
+        {
+          "name": "main",
+          "paired_delta_pct": 0.12968798831435838,
+          "delta_pct": -0.04644681839293819,
+          "winner": "tie",
+          "aa_measured_pct": 0.19774799925553754
+        },
+        {
+          "name": "bf16",
+          "paired_delta_pct": 0.26193919210423156,
+          "delta_pct": 0.0779389478241922,
+          "winner": "tie",
+          "aa_measured_pct": 0.672761773331032
+        },
+        {
+          "name": "small",
+          "paired_delta_pct": 65.73518958579965,
+          "delta_pct": 65.7479918414625,
+          "winner": "candidate",
+          "aa_measured_pct": 0.08566929133857482
+        },
+        {
+          "name": "large_batch",
+          "paired_delta_pct": 0.00481723779960966,
+          "delta_pct": 0.0812192441832506,
+          "winner": "tie",
+          "aa_measured_pct": 0.2459172953872546
+        },
+        {
+          "name": "fp32",
+          "paired_delta_pct": 0.026331519122881758,
+          "delta_pct": -0.05537682611678478,
+          "winner": "tie",
+          "aa_measured_pct": 0.20415958693905667
+        }
+      ]
+    },
+    {
+      "family": "flashattn",
+      "package_id": "flashattn-layer-norm-v19",
+      "duel_run": "run_007",
+      "incumbent_run": "run_001",
+      "candidate_run": "run_002",
+      "incumbent_id": "candidate_001",
+      "candidate_id": "candidate_002",
+      "duel_binary_sha256": "9d4561d887bd98f44dc2f82ecd664ba3db637e475da0a807e9bead97b4ca8aba",
+      "summary": {
+        "wins": 0,
+        "regressions": 0,
+        "broken_fraction": 0.0,
+        "weighted_delta_pct": -0.478671473884388,
+        "decision": "incumbent"
+      },
+      "workloads": [
+        {
+          "name": "main",
+          "paired_delta_pct": -0.6688813072364921,
+          "delta_pct": -0.67638344356988,
+          "winner": "tie",
+          "aa_measured_pct": 0.010405053883322246
+        },
+        {
+          "name": "hidden2048",
+          "paired_delta_pct": 0.09463493172800877,
+          "delta_pct": -0.008411843876186072,
+          "winner": "tie",
+          "aa_measured_pct": 0.1764557600201666
+        },
+        {
+          "name": "hidden4096",
+          "paired_delta_pct": -0.06644886206324599,
+          "delta_pct": 0.00555170020819431,
+          "winner": "tie",
+          "aa_measured_pct": 0.23979485757850139
+        },
+        {
+          "name": "fp32",
+          "paired_delta_pct": 0.7158346571312957,
+          "delta_pct": 0.6667238961856641,
+          "winner": "tie",
+          "aa_measured_pct": 0.1531042969364571
+        },
+        {
+          "name": "short",
+          "paired_delta_pct": -1.8712437234736645,
+          "delta_pct": -1.8492742095844072,
+          "winner": "tie",
+          "aa_measured_pct": 0.04323691037406707
+        }
+      ]
+    },
+    {
+      "family": "vllm",
+      "package_id": "vllm-silu-and-mul-v20",
+      "duel_run": "run_008",
+      "incumbent_run": "run_001",
+      "candidate_run": "run_002",
+      "incumbent_id": "candidate_001",
+      "candidate_id": "candidate_002",
+      "duel_binary_sha256": "feb31e4a8863bcfbaa9ba3569c54b40b71152a57f695a4bf27abb3686525cbbb",
+      "summary": {
+        "wins": 0,
+        "regressions": 0,
+        "broken_fraction": 0.0,
+        "weighted_delta_pct": -0.3694685822853483,
+        "decision": "incumbent"
+      },
+      "workloads": [
+        {
+          "name": "main",
+          "paired_delta_pct": -0.13425178153143544,
+          "delta_pct": -0.1303237241307445,
+          "winner": "tie",
+          "aa_measured_pct": 0.035130176821907
+        },
+        {
+          "name": "hidden2048",
+          "paired_delta_pct": -0.2543110291129221,
+          "delta_pct": -0.360793746241731,
+          "winner": "tie",
+          "aa_measured_pct": 0.08420208500401483
+        },
+        {
+          "name": "hidden4096",
+          "paired_delta_pct": -0.2282515711769362,
+          "delta_pct": -0.2715050254535778,
+          "winner": "tie",
+          "aa_measured_pct": 0.24628295174680126
+        },
+        {
+          "name": "fp32",
+          "paired_delta_pct": -1.1281031221868143,
+          "delta_pct": -1.0921355532951407,
+          "winner": "tie",
+          "aa_measured_pct": 0.08342934329188534
+        },
+        {
+          "name": "short",
+          "paired_delta_pct": -0.4817426773693665,
+          "delta_pct": -0.4776200873362488,
+          "winner": "tie",
+          "aa_measured_pct": 0.4716981132075415
+        }
+      ]
+    },
+    {
+      "family": "transpose",
+      "package_id": "tilekernels-batched-transpose-v21",
+      "duel_run": "run_009",
+      "incumbent_run": "run_001",
+      "candidate_run": "run_002",
+      "incumbent_id": "candidate_001",
+      "candidate_id": "candidate_002",
+      "duel_binary_sha256": "bfa22e456f9ceda466a7e8fa6fa628da13c257d3669b90d7ecf90828050caf2e",
+      "summary": {
+        "wins": 5,
+        "regressions": 0,
+        "broken_fraction": 0.0,
+        "weighted_delta_pct": 5.310113694418746,
+        "decision": "candidate"
+      },
+      "workloads": [
+        {
+          "name": "main",
+          "paired_delta_pct": 5.29699760380402,
+          "delta_pct": 5.392213829169091,
+          "winner": "candidate",
+          "aa_measured_pct": 0.07363342182262755
+        },
+        {
+          "name": "large",
+          "paired_delta_pct": 4.006910792377238,
+          "delta_pct": 3.81635471003375,
+          "winner": "candidate",
+          "aa_measured_pct": 0.12282183158056625
+        },
+        {
+          "name": "wide",
+          "paired_delta_pct": 5.043838611362809,
+          "delta_pct": 4.767350157728713,
+          "winner": "candidate",
+          "aa_measured_pct": 0.41812946234862647
+        },
+        {
+          "name": "tall",
+          "paired_delta_pct": 4.722878618190197,
+          "delta_pct": 4.550940164285436,
+          "winner": "candidate",
+          "aa_measured_pct": 0.20010490936996916
+        },
+        {
+          "name": "fp32",
+          "paired_delta_pct": 8.7962618390157,
+          "delta_pct": 8.350399938173808,
+          "winner": "candidate",
+          "aa_measured_pct": 0.3380376912025751
+        }
+      ]
+    },
+    {
+      "family": "tilelang",
+      "package_id": "tilelang-topk-v22",
+      "duel_run": "run_010",
+      "incumbent_run": "run_001",
+      "candidate_run": "run_002",
+      "incumbent_id": "candidate_001",
+      "candidate_id": "candidate_002",
+      "duel_binary_sha256": "24df34315460e5bb9d04c510eb2ce61409024657a87d21d6db2012837870dcb8",
+      "summary": {
+        "wins": 3,
+        "regressions": 0,
+        "broken_fraction": 0.0,
+        "weighted_delta_pct": 45.34166082620074,
+        "decision": "candidate"
+      },
+      "workloads": [
+        {
+          "name": "main",
+          "paired_delta_pct": 57.17568528024593,
+          "delta_pct": 57.18330870063677,
+          "winner": "candidate",
+          "aa_measured_pct": 0.1285897985426665
+        },
+        {
+          "name": "large",
+          "paired_delta_pct": 0.09014106080235096,
+          "delta_pct": 0.0494286628092815,
+          "winner": "tie",
+          "aa_measured_pct": 0.07268287010118168
+        },
+        {
+          "name": "wide",
+          "paired_delta_pct": -0.01631089149728286,
+          "delta_pct": -0.04872305006294041,
+          "winner": "tie",
+          "aa_measured_pct": 0.09941164536416691
+        },
+        {
+          "name": "tall",
+          "paired_delta_pct": 82.91433026985237,
+          "delta_pct": 82.91734465581763,
+          "winner": "candidate",
+          "aa_measured_pct": 0.07405178590224049
+        },
+        {
+          "name": "batch_large",
+          "paired_delta_pct": 86.54445841160035,
+          "delta_pct": 86.54548362163172,
+          "winner": "candidate",
+          "aa_measured_pct": 0.02498176331279245
+        }
+      ]
+    }
+  ],
+  "test": {
+    "package_id": "maca-samples-vector-add-v24",
+    "run_id": "run_001",
+    "library": "maca-samples",
+    "source_commit": "e6de14cc4d9248768d066a1475450ed7705fd766",
+    "source_sha256": "3899f53454b48ae9caa2afc557482ceddd8d1efaf0f3645f961a31943110ac34",
+    "binary_sha256": "4676f15860597091f471542c0aae2ff82b5617e2d7cce47f4d14063f96cda97a",
+    "candidate_id": "candidate_001",
+    "arm": "vec4",
+    "correctness_pass": true,
+    "workloads_exact": 10,
+    "baseline_arm_rows": 5,
+    "negatives": 5,
+    "invariants": [
+      {
+        "name": "inputs unchanged",
+        "pass": true
+      },
+      {
+        "name": "repeat calls bit-equal",
+        "pass": true
+      },
+      {
+        "name": "odd numel tail exact",
+        "pass": true
+      },
+      {
+        "name": "numel=0 rejected",
+        "pass": true
+      }
+    ],
+    "benchmark": [
+      {
+        "name": "main",
+        "speedup": 1.2180380061685403,
+        "aa_measured_pct": 0.33698821722267625
+      },
+      {
+        "name": "large",
+        "speedup": 1.5021796225597708,
+        "aa_measured_pct": 0.2161203264738513
+      },
+      {
+        "name": "wide",
+        "speedup": 1.3752909733597725,
+        "aa_measured_pct": 0.3694766075827164
+      },
+      {
+        "name": "tall",
+        "speedup": 1.0662774128523267,
+        "aa_measured_pct": 0.4951428850100914
+      },
+      {
+        "name": "odd",
+        "speedup": 1.224152170546637,
+        "aa_measured_pct": 0.3956958808515786
+      }
+    ]
+  },
+  "determinism": {
+    "flashattn-layer-norm.json": {
+      "state": "deterministic",
+      "sampling": {
+        "confidence": "sampled",
+        "escalation": "conflict_marks_nondeterministic",
+        "min_pairs": 4,
+        "pairs_completed": 4,
+        "pairs_requested": 4
+      },
+      "pairs": [
+        {
+          "pair": 1,
+          "equal": true
+        },
+        {
+          "pair": 2,
+          "equal": true
+        },
+        {
+          "pair": 3,
+          "equal": true
+        },
+        {
+          "pair": 4,
+          "equal": true
+        }
+      ],
+      "retry_policy": {
+        "identity_check": "pre_post",
+        "max_attempts": 16
+      }
+    },
+    "maca-samples-vector-add.json": {
+      "state": "deterministic",
+      "sampling": {
+        "confidence": "sampled",
+        "escalation": "conflict_marks_nondeterministic",
+        "min_pairs": 4,
+        "pairs_completed": 4,
+        "pairs_requested": 4
+      },
+      "pairs": [
+        {
+          "pair": 1,
+          "equal": true
+        },
+        {
+          "pair": 2,
+          "equal": true
+        },
+        {
+          "pair": 3,
+          "equal": true
+        },
+        {
+          "pair": 4,
+          "equal": true
+        }
+      ],
+      "retry_policy": {
+        "identity_check": "pre_post",
+        "max_attempts": 16
+      }
+    },
+    "mcflashinfer-block-sparse-offsets.json": {
+      "state": "deterministic",
+      "sampling": {
+        "confidence": "sampled",
+        "escalation": "conflict_marks_nondeterministic",
+        "min_pairs": 4,
+        "pairs_completed": 4,
+        "pairs_requested": 4
+      },
+      "pairs": [
+        {
+          "pair": 1,
+          "equal": true
+        },
+        {
+          "pair": 2,
+          "equal": true
+        },
+        {
+          "pair": 3,
+          "equal": true
+        },
+        {
+          "pair": 4,
+          "equal": true
+        }
+      ],
+      "retry_policy": {
+        "identity_check": "pre_post",
+        "max_attempts": 16
+      }
+    },
+    "mcoplib-moe-gate.json": {
+      "state": "deterministic",
+      "sampling": {
+        "confidence": "sampled",
+        "escalation": "conflict_marks_nondeterministic",
+        "min_pairs": 4,
+        "pairs_completed": 4,
+        "pairs_requested": 4
+      },
+      "pairs": [
+        {
+          "pair": 1,
+          "equal": true
+        },
+        {
+          "pair": 2,
+          "equal": true
+        },
+        {
+          "pair": 3,
+          "equal": true
+        },
+        {
+          "pair": 4,
+          "equal": true
+        }
+      ],
+      "retry_policy": {
+        "identity_check": "pre_post",
+        "max_attempts": 16
+      }
+    },
+    "mctlass-dense-gemm.json": {
+      "state": "nondeterministic",
+      "sampling": {
+        "confidence": "conflict",
+        "escalation": "conflict_marks_nondeterministic",
+        "min_pairs": 4,
+        "pairs_completed": 2,
+        "pairs_requested": 8
+      },
+      "pairs": [
+        {
+          "pair": 1,
+          "equal": true
+        },
+        {
+          "pair": 2,
+          "equal": false
+        }
+      ],
+      "retry_policy": {
+        "identity_check": "pre_post",
+        "max_attempts": 16
+      }
+    },
+    "tilekernels-batched-transpose.json": {
+      "state": "deterministic",
+      "sampling": {
+        "confidence": "sampled",
+        "escalation": "conflict_marks_nondeterministic",
+        "min_pairs": 4,
+        "pairs_completed": 4,
+        "pairs_requested": 4
+      },
+      "pairs": [
+        {
+          "pair": 1,
+          "equal": true
+        },
+        {
+          "pair": 2,
+          "equal": true
+        },
+        {
+          "pair": 3,
+          "equal": true
+        },
+        {
+          "pair": 4,
+          "equal": true
+        }
+      ],
+      "retry_policy": {
+        "identity_check": "pre_post",
+        "max_attempts": 16
+      }
+    },
+    "tilelang-topk.json": {
+      "state": "deterministic",
+      "sampling": {
+        "confidence": "sampled",
+        "escalation": "conflict_marks_nondeterministic",
+        "min_pairs": 4,
+        "pairs_completed": 4,
+        "pairs_requested": 4
+      },
+      "pairs": [
+        {
+          "pair": 1,
+          "equal": true
+        },
+        {
+          "pair": 2,
+          "equal": true
+        },
+        {
+          "pair": 3,
+          "equal": true
+        },
+        {
+          "pair": 4,
+          "equal": true
+        }
+      ],
+      "retry_policy": {
+        "identity_check": "pre_post",
+        "max_attempts": 16
+      }
+    },
+    "tileops-min-p-mask.json": {
+      "state": "deterministic",
+      "sampling": {
+        "confidence": "sampled",
+        "escalation": "conflict_marks_nondeterministic",
+        "min_pairs": 4,
+        "pairs_completed": 4,
+        "pairs_requested": 4
+      },
+      "pairs": [
+        {
+          "pair": 1,
+          "equal": true
+        },
+        {
+          "pair": 2,
+          "equal": true
+        },
+        {
+          "pair": 3,
+          "equal": true
+        },
+        {
+          "pair": 4,
+          "equal": true
+        }
+      ],
+      "retry_policy": {
+        "identity_check": "pre_post",
+        "max_attempts": 16
+      }
+    },
+    "vllm-silu-and-mul.json": {
+      "state": "deterministic",
+      "sampling": {
+        "confidence": "sampled",
+        "escalation": "conflict_marks_nondeterministic",
+        "min_pairs": 4,
+        "pairs_completed": 4,
+        "pairs_requested": 4
+      },
+      "pairs": [
+        {
+          "pair": 1,
+          "equal": true
+        },
+        {
+          "pair": 2,
+          "equal": true
+        },
+        {
+          "pair": 3,
+          "equal": true
+        },
+        {
+          "pair": 4,
+          "equal": true
+        }
+      ],
+      "retry_policy": {
+        "identity_check": "pre_post",
+        "max_attempts": 16
+      }
+    }
+  },
+  "freeze_checks": 61,
+  "freeze_check_files": 61,
+  "freeze_check_labels": 60,
+  "repeated_freeze_check_labels": {
+    "mctlass-dense-gemm-run_001-build": 2
+  },
+  "stage_records": 61
+}

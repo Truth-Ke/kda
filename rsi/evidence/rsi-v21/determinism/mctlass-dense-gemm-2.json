@@ -1,0 +1,322 @@
+{
+  "artifacts": [
+    "runs/run_devdet/build/source.sha256",
+    "runs/run_devdet/build/binary.sha256",
+    "runs/run_devdet/build/runner"
+  ],
+  "build_dir": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v21/mctlass-dense-gemm/runs/run_devdet/build",
+  "builds": [
+    {
+      "artifacts": [
+        {
+          "exists": true,
+          "expected_sha256": "42fcbe6bb722c5f4fac5b608172248fad927ca7247374df26742b82eb8545239",
+          "matches": false,
+          "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v21/mctlass-dense-gemm/runs/run_devdet/build/source.sha256",
+          "sha256": "adcc2f73204701b1da2ccf3cdf59883ed95d2d39cc6dbf1d47fe5776d9c3da2a",
+          "size": 65
+        },
+        {
+          "exists": true,
+          "expected_sha256": "326904b26cc5cab08cc47dd6224c61ac5ca05814c7d511b7daeab8cb84909c48",
+          "matches": false,
+          "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v21/mctlass-dense-gemm/runs/run_devdet/build/binary.sha256",
+          "sha256": "9d9dc5e983389d57d4d97a048ca732a3bc5c59b754951bef672126cf6d3c17ea",
+          "size": 65
+        },
+        {
+          "exists": true,
+          "expected_sha256": "326904b26cc5cab08cc47dd6224c61ac5ca05814c7d511b7daeab8cb84909c48",
+          "matches": true,
+          "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v21/mctlass-dense-gemm/runs/run_devdet/build/runner",
+          "sha256": "326904b26cc5cab08cc47dd6224c61ac5ca05814c7d511b7daeab8cb84909c48",
+          "size": 239672
+        }
+      ],
+      "binary_sha256": "326904b26cc5cab08cc47dd6224c61ac5ca05814c7d511b7daeab8cb84909c48",
+      "binary_size": 239672,
+      "command": [
+        "bash",
+        "scripts/build.sh",
+        "run_devdet"
+      ],
+      "duration_s": 14.558,
+      "exit_code": 0,
+      "label": "first",
+      "log": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v21/mctlass-dense-gemm/runs/run_devdet/build_determinism/first.log",
+      "manifest_sha256": "05d25933b14ad475ce7d0388053ef47924354a27bb9349f6841c9bfb7fa11ea3",
+      "problems": [
+        "artifact does not match: runs/run_devdet/build/source.sha256",
+        "artifact does not match: runs/run_devdet/build/binary.sha256"
+      ],
+      "source_sha256": "42fcbe6bb722c5f4fac5b608172248fad927ca7247374df26742b82eb8545239",
+      "timed_out": false,
+      "verify": {
+        "artifacts": [
+          {
+            "declared_sha256": "42fcbe6bb722c5f4fac5b608172248fad927ca7247374df26742b82eb8545239",
+            "expected_sha256": "42fcbe6bb722c5f4fac5b608172248fad927ca7247374df26742b82eb8545239",
+            "label": "source.sha256",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v21/mctlass-dense-gemm/runs/run_devdet/build/source.sha256"
+          },
+          {
+            "declared_sha256": "326904b26cc5cab08cc47dd6224c61ac5ca05814c7d511b7daeab8cb84909c48",
+            "expected_sha256": "326904b26cc5cab08cc47dd6224c61ac5ca05814c7d511b7daeab8cb84909c48",
+            "label": "binary.sha256",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v21/mctlass-dense-gemm/runs/run_devdet/build/binary.sha256"
+          },
+          {
+            "actual_sha256": "326904b26cc5cab08cc47dd6224c61ac5ca05814c7d511b7daeab8cb84909c48",
+            "exists": true,
+            "expected_sha256": "326904b26cc5cab08cc47dd6224c61ac5ca05814c7d511b7daeab8cb84909c48",
+            "label": "runner",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v21/mctlass-dense-gemm/runs/run_devdet/build/runner"
+          }
+        ],
+        "binary_sha256": "326904b26cc5cab08cc47dd6224c61ac5ca05814c7d511b7daeab8cb84909c48",
+        "manifest": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v21/mctlass-dense-gemm/runs/run_devdet/build/manifest.json",
+        "manifest_sha256": "05d25933b14ad475ce7d0388053ef47924354a27bb9349f6841c9bfb7fa11ea3",
+        "observed_binary_sha256": "326904b26cc5cab08cc47dd6224c61ac5ca05814c7d511b7daeab8cb84909c48",
+        "observed_source_sha256": "42fcbe6bb722c5f4fac5b608172248fad927ca7247374df26742b82eb8545239",
+        "passed": true,
+        "problems": [],
+        "source_files": [
+          {
+            "actual_sha256": "0bee06758de74a0cf04166a7edb92a226cea5175f5b617ad931de347756985c8",
+            "exists": true,
+            "expected_sha256": "0bee06758de74a0cf04166a7edb92a226cea5175f5b617ad931de347756985c8",
+            "label": "src/baseline/dense_gemm.cu",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v21/mctlass-dense-gemm/src/baseline/dense_gemm.cu"
+          },
+          {
+            "actual_sha256": "fd47a2c07a08f47fb463afa4d69235e04ccb0cd0eb6edd823b7d96ee4b172582",
+            "exists": true,
+            "expected_sha256": "fd47a2c07a08f47fb463afa4d69235e04ccb0cd0eb6edd823b7d96ee4b172582",
+            "label": "src/impl/arms.cuh",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v21/mctlass-dense-gemm/src/impl/arms.cuh"
+          },
+          {
+            "actual_sha256": "5306bdfafba3a8e4d62a80c2cd88b1f57c5a7a909ff95cb524f6009f90a0cf47",
+            "exists": true,
+            "expected_sha256": "5306bdfafba3a8e4d62a80c2cd88b1f57c5a7a909ff95cb524f6009f90a0cf47",
+            "label": "src/impl/candidate_001.cuh",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v21/mctlass-dense-gemm/src/impl/candidate_001.cuh"
+          },
+          {
+            "actual_sha256": "45f31b41bfc4e3a908106dffe2862e0b08c7e92dc05d6f516011dacd1ee839a9",
+            "exists": true,
+            "expected_sha256": "45f31b41bfc4e3a908106dffe2862e0b08c7e92dc05d6f516011dacd1ee839a9",
+            "label": "src/impl/candidate_002.cuh",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v21/mctlass-dense-gemm/src/impl/candidate_002.cuh"
+          },
+          {
+            "actual_sha256": "1cab050451ac7935c00ca8b14c9916d75d42a5a5e338657770d941dbd76f2cec",
+            "exists": true,
+            "expected_sha256": "1cab050451ac7935c00ca8b14c9916d75d42a5a5e338657770d941dbd76f2cec",
+            "label": "src/impl/common.cuh",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v21/mctlass-dense-gemm/src/impl/common.cuh"
+          },
+          {
+            "actual_sha256": "e7601ab50d6ef38227638aad2e299c8367c696a48e434f1099b2414253f55276",
+            "exists": true,
+            "expected_sha256": "e7601ab50d6ef38227638aad2e299c8367c696a48e434f1099b2414253f55276",
+            "label": "src/impl/fast_bf16_epilogue.cuh",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v21/mctlass-dense-gemm/src/impl/fast_bf16_epilogue.cuh"
+          },
+          {
+            "actual_sha256": "ff43a1d9707eb634f7163ae0302895a88eb2cecda6495ef07bc832c7528705f5",
+            "exists": true,
+            "expected_sha256": "ff43a1d9707eb634f7163ae0302895a88eb2cecda6495ef07bc832c7528705f5",
+            "label": "src/runner.cu",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v21/mctlass-dense-gemm/src/runner.cu"
+          }
+        ],
+        "source_sha256": "42fcbe6bb722c5f4fac5b608172248fad927ca7247374df26742b82eb8545239"
+      },
+      "verify_passed": true
+    },
+    {
+      "artifacts": [
+        {
+          "exists": true,
+          "expected_sha256": "42fcbe6bb722c5f4fac5b608172248fad927ca7247374df26742b82eb8545239",
+          "matches": false,
+          "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v21/mctlass-dense-gemm/runs/run_devdet/build/source.sha256",
+          "sha256": "adcc2f73204701b1da2ccf3cdf59883ed95d2d39cc6dbf1d47fe5776d9c3da2a",
+          "size": 65
+        },
+        {
+          "exists": true,
+          "expected_sha256": "326904b26cc5cab08cc47dd6224c61ac5ca05814c7d511b7daeab8cb84909c48",
+          "matches": false,
+          "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v21/mctlass-dense-gemm/runs/run_devdet/build/binary.sha256",
+          "sha256": "9d9dc5e983389d57d4d97a048ca732a3bc5c59b754951bef672126cf6d3c17ea",
+          "size": 65
+        },
+        {
+          "exists": true,
+          "expected_sha256": "326904b26cc5cab08cc47dd6224c61ac5ca05814c7d511b7daeab8cb84909c48",
+          "matches": true,
+          "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v21/mctlass-dense-gemm/runs/run_devdet/build/runner",
+          "sha256": "326904b26cc5cab08cc47dd6224c61ac5ca05814c7d511b7daeab8cb84909c48",
+          "size": 239672
+        }
+      ],
+      "binary_sha256": "326904b26cc5cab08cc47dd6224c61ac5ca05814c7d511b7daeab8cb84909c48",
+      "binary_size": 239672,
+      "command": [
+        "bash",
+        "scripts/build.sh",
+        "run_devdet"
+      ],
+      "duration_s": 15.164,
+      "exit_code": 0,
+      "label": "second",
+      "log": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v21/mctlass-dense-gemm/runs/run_devdet/build_determinism/second.log",
+      "manifest_sha256": "05d25933b14ad475ce7d0388053ef47924354a27bb9349f6841c9bfb7fa11ea3",
+      "problems": [
+        "artifact does not match: runs/run_devdet/build/source.sha256",
+        "artifact does not match: runs/run_devdet/build/binary.sha256"
+      ],
+      "source_sha256": "42fcbe6bb722c5f4fac5b608172248fad927ca7247374df26742b82eb8545239",
+      "timed_out": false,
+      "verify": {
+        "artifacts": [
+          {
+            "declared_sha256": "42fcbe6bb722c5f4fac5b608172248fad927ca7247374df26742b82eb8545239",
+            "expected_sha256": "42fcbe6bb722c5f4fac5b608172248fad927ca7247374df26742b82eb8545239",
+            "label": "source.sha256",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v21/mctlass-dense-gemm/runs/run_devdet/build/source.sha256"
+          },
+          {
+            "declared_sha256": "326904b26cc5cab08cc47dd6224c61ac5ca05814c7d511b7daeab8cb84909c48",
+            "expected_sha256": "326904b26cc5cab08cc47dd6224c61ac5ca05814c7d511b7daeab8cb84909c48",
+            "label": "binary.sha256",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v21/mctlass-dense-gemm/runs/run_devdet/build/binary.sha256"
+          },
+          {
+            "actual_sha256": "326904b26cc5cab08cc47dd6224c61ac5ca05814c7d511b7daeab8cb84909c48",
+            "exists": true,
+            "expected_sha256": "326904b26cc5cab08cc47dd6224c61ac5ca05814c7d511b7daeab8cb84909c48",
+            "label": "runner",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v21/mctlass-dense-gemm/runs/run_devdet/build/runner"
+          }
+        ],
+        "binary_sha256": "326904b26cc5cab08cc47dd6224c61ac5ca05814c7d511b7daeab8cb84909c48",
+        "manifest": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v21/mctlass-dense-gemm/runs/run_devdet/build/manifest.json",
+        "manifest_sha256": "05d25933b14ad475ce7d0388053ef47924354a27bb9349f6841c9bfb7fa11ea3",
+        "observed_binary_sha256": "326904b26cc5cab08cc47dd6224c61ac5ca05814c7d511b7daeab8cb84909c48",
+        "observed_source_sha256": "42fcbe6bb722c5f4fac5b608172248fad927ca7247374df26742b82eb8545239",
+        "passed": true,
+        "problems": [],
+        "source_files": [
+          {
+            "actual_sha256": "0bee06758de74a0cf04166a7edb92a226cea5175f5b617ad931de347756985c8",
+            "exists": true,
+            "expected_sha256": "0bee06758de74a0cf04166a7edb92a226cea5175f5b617ad931de347756985c8",
+            "label": "src/baseline/dense_gemm.cu",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v21/mctlass-dense-gemm/src/baseline/dense_gemm.cu"
+          },
+          {
+            "actual_sha256": "fd47a2c07a08f47fb463afa4d69235e04ccb0cd0eb6edd823b7d96ee4b172582",
+            "exists": true,
+            "expected_sha256": "fd47a2c07a08f47fb463afa4d69235e04ccb0cd0eb6edd823b7d96ee4b172582",
+            "label": "src/impl/arms.cuh",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v21/mctlass-dense-gemm/src/impl/arms.cuh"
+          },
+          {
+            "actual_sha256": "5306bdfafba3a8e4d62a80c2cd88b1f57c5a7a909ff95cb524f6009f90a0cf47",
+            "exists": true,
+            "expected_sha256": "5306bdfafba3a8e4d62a80c2cd88b1f57c5a7a909ff95cb524f6009f90a0cf47",
+            "label": "src/impl/candidate_001.cuh",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v21/mctlass-dense-gemm/src/impl/candidate_001.cuh"
+          },
+          {
+            "actual_sha256": "45f31b41bfc4e3a908106dffe2862e0b08c7e92dc05d6f516011dacd1ee839a9",
+            "exists": true,
+            "expected_sha256": "45f31b41bfc4e3a908106dffe2862e0b08c7e92dc05d6f516011dacd1ee839a9",
+            "label": "src/impl/candidate_002.cuh",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v21/mctlass-dense-gemm/src/impl/candidate_002.cuh"
+          },
+          {
+            "actual_sha256": "1cab050451ac7935c00ca8b14c9916d75d42a5a5e338657770d941dbd76f2cec",
+            "exists": true,
+            "expected_sha256": "1cab050451ac7935c00ca8b14c9916d75d42a5a5e338657770d941dbd76f2cec",
+            "label": "src/impl/common.cuh",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v21/mctlass-dense-gemm/src/impl/common.cuh"
+          },
+          {
+            "actual_sha256": "e7601ab50d6ef38227638aad2e299c8367c696a48e434f1099b2414253f55276",
+            "exists": true,
+            "expected_sha256": "e7601ab50d6ef38227638aad2e299c8367c696a48e434f1099b2414253f55276",
+            "label": "src/impl/fast_bf16_epilogue.cuh",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v21/mctlass-dense-gemm/src/impl/fast_bf16_epilogue.cuh"
+          },
+          {
+            "actual_sha256": "ff43a1d9707eb634f7163ae0302895a88eb2cecda6495ef07bc832c7528705f5",
+            "exists": true,
+            "expected_sha256": "ff43a1d9707eb634f7163ae0302895a88eb2cecda6495ef07bc832c7528705f5",
+            "label": "src/runner.cu",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v21/mctlass-dense-gemm/src/runner.cu"
+          }
+        ],
+        "source_sha256": "42fcbe6bb722c5f4fac5b608172248fad927ca7247374df26742b82eb8545239"
+      },
+      "verify_passed": true
+    }
+  ],
+  "command": [
+    "bash",
+    "scripts/build.sh",
+    "run_devdet"
+  ],
+  "comparison": {
+    "binary_equal": true,
+    "size_equal": true,
+    "source_equal": true
+  },
+  "compiler": {
+    "found": true,
+    "name": "cucc",
+    "path": "/opt/maca-3.8.2/tools/cu-bridge/bin/cucc",
+    "problems": [],
+    "sha256": "b589e8c42532401aa363ef288ca056a9aad555b29f7370997a416372c4cac7fe",
+    "version": "mxcc version 1.0.0 (890c70f3aa)",
+    "version_output": "mxcc version 1.0.0 (890c70f3aa)\nTarget: x86_64-unknown-linux-gnu\nThread model: posix\nInstalledDir: /opt/maca-3.8.2/mxgpu_llvm/bin"
+  },
+  "created_at": "2026-12-06T02:56:49.207302+00:00",
+  "log_dir": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v21/mctlass-dense-gemm/runs/run_devdet/build_determinism",
+  "manifest": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v21/mctlass-dense-gemm/runs/run_devdet/build/manifest.json",
+  "mode": "clean",
+  "passed": true,
+  "problems": [],
+  "restore_problems": [],
+  "retry_policy": {
+    "identity_check": "pre_post",
+    "max_attempts": 16
+  },
+  "schema": "kda-build-determinism/1",
+  "snapshot_restored": true,
+  "state": "deterministic",
+  "workspace": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v21/mctlass-dense-gemm"
+}

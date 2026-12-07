@@ -1,0 +1,97 @@
+{
+  "campaign_id": "rsi-v21-continuous",
+  "campaign_dir": "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/campaign-v21",
+  "manifest_path": "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/campaign-v21/campaign.yaml",
+  "manifest_sha256": "fb95d978ba4833f3623cd037613e2a2c634708f47125432f50891b1455241865",
+  "records": {
+    "campaign-preflight.json": "ad29a504ff45f96df9f9f14d3253c494b1a8283929899a8093d91ede2846c269",
+    "campaign-freeze.json": "0b7e4d3288fcb4743789ca415e13efc5e6e52ea3fab76fe9dcc80b5548c60caf",
+    "campaign-lineage.json": "ccb1bb50685b6892fd618192faf39ac628709eadfd7732fb8a7f53e399e51ba1",
+    "selection.json": "92ad6b5e9e73428a08b11efd6742279a4e4b4b83b7f50f34ef64e015fa2c0226",
+    "test-decision.json": "9ef682f3eb644442c735d61b00b8243eea6afb5a667ef8f2d4d0476d8c6f210a",
+    "verification.json": "8dcd8edc86dc66b6ea4cc8f937d4e437906d193badd0a86ae2e793a89393e64f",
+    "experiments.jsonl": "2c11aa4fa0da098d66ae964d777dc4d6decd43be830c7ef5ab1fc8abb3a5a04a",
+    "experiments_check.json": "4b263fedc7123d1c7a9db340def35b85898883c471fc870f301c89df227d0631",
+    "issues.jsonl": "cdb9db9adc1decef9a3761b4c367ae39adfe92b6d4e3b199ccf85283003d21a8",
+    "decisions.jsonl": "b41410705f5fc6d09a0a97c1094a66e3ba3f9409de6eaa449faa0043331b9438",
+    "experience.jsonl": "7c463a7d58804ad3c2ccb634597625eebbe131dfd2f437efa2f8716e3e081a09",
+    "stage-log.jsonl": "906ab97741e70fec9ef33538a0cc43cce67255fe8e8b6936bc4c266b39fc37a1"
+  },
+  "checks": {
+    "freeze": {
+      "passed": true,
+      "problems": []
+    },
+    "preflight": {
+      "passed": true,
+      "problems": []
+    },
+    "lineage": {
+      "passed": true,
+      "problems": []
+    },
+    "selection": {
+      "passed": true,
+      "problems": []
+    },
+    "test_decision": {
+      "passed": true,
+      "problems": []
+    },
+    "verification": {
+      "passed": true,
+      "problems": []
+    },
+    "experiments": {
+      "passed": true,
+      "problems": []
+    },
+    "stage_log": {
+      "passed": true,
+      "problems": []
+    }
+  },
+  "stage_log": {
+    "path": "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/campaign-v21/stage-log.jsonl",
+    "sha256": "906ab97741e70fec9ef33538a0cc43cce67255fe8e8b6936bc4c266b39fc37a1",
+    "records": 65,
+    "ledgers": [
+      {
+        "name": "bsparse.jsonl",
+        "sha256": "a1014ff0dd5c42ad37bfd775755a1b76c280db243484a39872a663387af2e1ef"
+      },
+      {
+        "name": "flashattn.jsonl",
+        "sha256": "9908df1a3aceed39e666385898c380293a29024b1afbbe0c882d53c5d10f6cab"
+      },
+      {
+        "name": "mcoplib.jsonl",
+        "sha256": "ae95ca7750c0637d13821f721f8b133baa4e9bb1daf921ac9df7fe0ea9e06bba"
+      },
+      {
+        "name": "mctlass.jsonl",
+        "sha256": "0938322e10ec2d1d264dca34b4943cd3aa7a4a4947570c7d35c6241a5e95b23f"
+      },
+      {
+        "name": "minp.jsonl",
+        "sha256": "51deae98d2362f95cd9326365c0f9ba0c387ef25e78454a7dd74a76319ea281b"
+      },
+      {
+        "name": "tilelang.jsonl",
+        "sha256": "51e0fe7274f3b995d5345312d9ca1d4a7485155f8a41db6c784aa613fbb961da"
+      },
+      {
+        "name": "transpose.jsonl",
+        "sha256": "785d53d4f11bdb171d6e2367209f94baa2f632176523f0ee31fa2962a9d79fed"
+      },
+      {
+        "name": "vllm.jsonl",
+        "sha256": "01f19a3b55d0ff44ffd119e24367eb99889c81f4b819d71efafc1bed86b9957a"
+      }
+    ],
+    "passed": true
+  },
+  "passed": true,
+  "problems": [],
+  "checked_at": "2026-12-06T03:29:05.797100+00:00"
+}

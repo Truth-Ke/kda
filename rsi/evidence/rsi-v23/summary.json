@@ -1,0 +1,811 @@
+{
+  "campaign_id": "rsi-v23-continuous",
+  "generated_at": "2026-12-06T08:27:12.552024+00:00",
+  "manifest_sha256": "752b9b36cb28cdd5aa7560e2ebcc5864d2eb18ed0ca6cd55a2848077f35716cf",
+  "wiki_state": {
+    "path": "/mnt2/kezengxiang/inference/kerenl/MetaX-KernelWiki",
+    "commit": "639db7fd4daf4272faee66173cb46191e4f65137",
+    "dirty": true,
+    "dirty_files": 81,
+    "note": "the user chose this Wiki working tree; it is read-only for the campaign and never edited"
+  },
+  "measured_families": [
+    {
+      "family": "mctlass",
+      "package_id": "mctlass-dense-gemm-v14",
+      "duel_run": "run_004",
+      "incumbent_run": "run_001",
+      "candidate_run": "run_002",
+      "incumbent_id": "candidate_000",
+      "candidate_id": "candidate_001",
+      "duel_binary_sha256": "8f76b48dbac4911e4f8fd1b2fffe9ede051623457f1a6ae7284d9dbc89f87f89",
+      "summary": {
+        "wins": 6,
+        "regressions": 0,
+        "broken_fraction": 0.0,
+        "weighted_delta_pct": 30.849508346767397,
+        "decision": "candidate"
+      },
+      "workloads": [
+        {
+          "name": "main",
+          "paired_delta_pct": 43.93803926477746,
+          "delta_pct": 43.99715477632313,
+          "winner": "candidate",
+          "aa_measured_pct": 0.09430080241410455
+        },
+        {
+          "name": "guard_128",
+          "paired_delta_pct": 41.92589762334448,
+          "delta_pct": 41.95839485636319,
+          "winner": "candidate",
+          "aa_measured_pct": 0.11418646166710955
+        },
+        {
+          "name": "guard_160",
+          "paired_delta_pct": 30.683364969416324,
+          "delta_pct": 30.666960887074524,
+          "winner": "candidate",
+          "aa_measured_pct": 0.21500238891543066
+        },
+        {
+          "name": "guard_256",
+          "paired_delta_pct": 20.311908338248685,
+          "delta_pct": 20.242881533292945,
+          "winner": "candidate",
+          "aa_measured_pct": 0.04315404267071221
+        },
+        {
+          "name": "guard_512",
+          "paired_delta_pct": 12.24065230680625,
+          "delta_pct": 12.22217087934939,
+          "winner": "candidate",
+          "aa_measured_pct": 0.0843070356855824
+        },
+        {
+          "name": "guard_1024",
+          "paired_delta_pct": 22.908656660001114,
+          "delta_pct": 22.865055236145807,
+          "winner": "candidate",
+          "aa_measured_pct": 0.3213743134276026
+        },
+        {
+          "name": "held_out_768",
+          "paired_delta_pct": 17.251274408375963,
+          "delta_pct": 17.26542145242377,
+          "winner": "candidate",
+          "aa_measured_pct": 0.042193318779715216
+        }
+      ]
+    },
+    {
+      "family": "mcoplib",
+      "package_id": "mcoplib-moe-gate-v14",
+      "duel_run": "run_005",
+      "incumbent_run": "run_001",
+      "candidate_run": "run_003",
+      "incumbent_id": "candidate_000",
+      "candidate_id": "candidate_002",
+      "duel_binary_sha256": "40751ee70ccdb4e9d6c0d8cf2a75205c43daf3fc74cf03eecdddcd7a3936bb9d",
+      "summary": {
+        "wins": 2,
+        "regressions": 0,
+        "broken_fraction": 0.0,
+        "weighted_delta_pct": 5.452347813543537,
+        "decision": "candidate"
+      },
+      "workloads": [
+        {
+          "name": "main",
+          "paired_delta_pct": 9.907852051909238,
+          "delta_pct": 9.909013557283782,
+          "winner": "candidate",
+          "aa_measured_pct": 0.011580870115746045
+        },
+        {
+          "name": "guard_e256_fp16",
+          "paired_delta_pct": 9.720960618951182,
+          "delta_pct": 9.730639771182192,
+          "winner": "candidate",
+          "aa_measured_pct": 0.011933111503958926
+        },
+        {
+          "name": "guard_e320",
+          "paired_delta_pct": 1.1470008169190977,
+          "delta_pct": 1.1444576952476888,
+          "winner": "tie",
+          "aa_measured_pct": 0.017192415631139824
+        },
+        {
+          "name": "guard_e384",
+          "paired_delta_pct": -0.03992037457072879,
+          "delta_pct": -0.03725686746280831,
+          "winner": "tie",
+          "aa_measured_pct": 0.00931272994441068
+        },
+        {
+          "name": "guard_e448",
+          "paired_delta_pct": 2.070341716143203,
+          "delta_pct": 2.063619819982303,
+          "winner": "tie",
+          "aa_measured_pct": 0.00473609917408524
+        }
+      ]
+    },
+    {
+      "family": "bsparse",
+      "package_id": "mcflashinfer-block-sparse-offsets-v17",
+      "duel_run": "run_003",
+      "incumbent_run": "run_001",
+      "candidate_run": "run_002",
+      "incumbent_id": "candidate_001",
+      "candidate_id": "candidate_002",
+      "duel_binary_sha256": "d52448b60d7cc5fe13054f649939088a5630152cb3a1a829225f68e4cfd90f9b",
+      "summary": {
+        "wins": 5,
+        "regressions": 0,
+        "broken_fraction": 0.0,
+        "weighted_delta_pct": 27.850304155655255,
+        "decision": "candidate"
+      },
+      "workloads": [
+        {
+          "name": "main",
+          "paired_delta_pct": 12.474143064630347,
+          "delta_pct": 12.548767092155613,
+          "winner": "candidate",
+          "aa_measured_pct": 0.1666955316938057
+        },
+        {
+          "name": "large",
+          "paired_delta_pct": 25.74668131862274,
+          "delta_pct": 25.82186728246575,
+          "winner": "candidate",
+          "aa_measured_pct": 0.13847119150134368
+        },
+        {
+          "name": "mixed",
+          "paired_delta_pct": 36.990900171533504,
+          "delta_pct": 37.002258216496344,
+          "winner": "candidate",
+          "aa_measured_pct": 0.19874557984669305
+        },
+        {
+          "name": "block24",
+          "paired_delta_pct": 40.66212955967441,
+          "delta_pct": 40.69861382770644,
+          "winner": "candidate",
+          "aa_measured_pct": 0.1773539219642739
+        },
+        {
+          "name": "batch1",
+          "paired_delta_pct": 40.857450591872706,
+          "delta_pct": 40.798827001243545,
+          "winner": "candidate",
+          "aa_measured_pct": 0.16604270117014375
+        }
+      ]
+    },
+    {
+      "family": "minp",
+      "package_id": "tileops-min-p-mask-v19",
+      "duel_run": "run_006",
+      "incumbent_run": "run_001",
+      "candidate_run": "run_002",
+      "incumbent_id": "candidate_001",
+      "candidate_id": "candidate_002",
+      "duel_binary_sha256": "99edd0b5fbd7f9f89f539a77106e3a032d9e29fc08fc46f3222308f7d9dcdfd0",
+      "summary": {
+        "wins": 1,
+        "regressions": 0,
+        "broken_fraction": 0.0,
+        "weighted_delta_pct": 14.477987959018906,
+        "decision": "candidate"
+      },
+      "workloads": [
+        {
+          "name": "main",
+          "paired_delta_pct": -0.31265120121822965,
+          "delta_pct": -0.4574522709237776,
+          "winner": "tie",
+          "aa_measured_pct": 0.016262051341620065
+        },
+        {
+          "name": "bf16",
+          "paired_delta_pct": -0.026151450610912615,
+          "delta_pct": -0.11323055482972615,
+          "winner": "tie",
+          "aa_measured_pct": 0.2130573733069574
+        },
+        {
+          "name": "small",
+          "paired_delta_pct": 65.48608324194723,
+          "delta_pct": 65.47820016500603,
+          "winner": "candidate",
+          "aa_measured_pct": 0.33535520340435276
+        },
+        {
+          "name": "large_batch",
+          "paired_delta_pct": 0.033478439499653484,
+          "delta_pct": 0.043008697314355644,
+          "winner": "tie",
+          "aa_measured_pct": 0.03823908990965297
+        },
+        {
+          "name": "fp32",
+          "paired_delta_pct": -0.05962642806534328,
+          "delta_pct": -0.04240994513213912,
+          "winner": "tie",
+          "aa_measured_pct": 0.17740825080762024
+        }
+      ]
+    },
+    {
+      "family": "flashattn",
+      "package_id": "flashattn-layer-norm-v19",
+      "duel_run": "run_007",
+      "incumbent_run": "run_001",
+      "candidate_run": "run_002",
+      "incumbent_id": "candidate_001",
+      "candidate_id": "candidate_002",
+      "duel_binary_sha256": "9d4561d887bd98f44dc2f82ecd664ba3db637e475da0a807e9bead97b4ca8aba",
+      "summary": {
+        "wins": 0,
+        "regressions": 0,
+        "broken_fraction": 0.0,
+        "weighted_delta_pct": -0.5253144064555673,
+        "decision": "incumbent"
+      },
+      "workloads": [
+        {
+          "name": "main",
+          "paired_delta_pct": -0.6747261489087122,
+          "delta_pct": -0.6672651107121513,
+          "winner": "tie",
+          "aa_measured_pct": 0.01189025296512991
+        },
+        {
+          "name": "hidden2048",
+          "paired_delta_pct": -0.10302600047231769,
+          "delta_pct": -0.07572570466975455,
+          "winner": "tie",
+          "aa_measured_pct": 0.04840169195479138
+        },
+        {
+          "name": "hidden4096",
+          "paired_delta_pct": -0.02891721049451466,
+          "delta_pct": -0.12678463149772443,
+          "winner": "tie",
+          "aa_measured_pct": 0.22133626615341573
+        },
+        {
+          "name": "fp32",
+          "paired_delta_pct": 0.5704547905475508,
+          "delta_pct": 0.6341557974024727,
+          "winner": "tie",
+          "aa_measured_pct": 0.08587257617729271
+        },
+        {
+          "name": "short",
+          "paired_delta_pct": -1.8424728644482835,
+          "delta_pct": -1.8700088100719183,
+          "winner": "tie",
+          "aa_measured_pct": 0.030688967316239157
+        }
+      ]
+    },
+    {
+      "family": "vllm",
+      "package_id": "vllm-silu-and-mul-v20",
+      "duel_run": "run_008",
+      "incumbent_run": "run_001",
+      "candidate_run": "run_002",
+      "incumbent_id": "candidate_001",
+      "candidate_id": "candidate_002",
+      "duel_binary_sha256": "feb31e4a8863bcfbaa9ba3569c54b40b71152a57f695a4bf27abb3686525cbbb",
+      "summary": {
+        "wins": 0,
+        "regressions": 0,
+        "broken_fraction": 0.0,
+        "weighted_delta_pct": -0.48334046643581846,
+        "decision": "incumbent"
+      },
+      "workloads": [
+        {
+          "name": "main",
+          "paired_delta_pct": -0.15657492094705544,
+          "delta_pct": -0.16189680384376043,
+          "winner": "tie",
+          "aa_measured_pct": 0.40354176461367963
+        },
+        {
+          "name": "hidden2048",
+          "paired_delta_pct": -0.8445580165990815,
+          "delta_pct": -0.6645722571290417,
+          "winner": "tie",
+          "aa_measured_pct": 0.20168609576054486
+        },
+        {
+          "name": "hidden4096",
+          "paired_delta_pct": -0.0718140304361599,
+          "delta_pct": -0.09399477806788854,
+          "winner": "tie",
+          "aa_measured_pct": 0.26132517998771476
+        },
+        {
+          "name": "fp32",
+          "paired_delta_pct": -1.0790366248743437,
+          "delta_pct": -1.1787872248597322,
+          "winner": "tie",
+          "aa_measured_pct": 0.16465792989892591
+        },
+        {
+          "name": "short",
+          "paired_delta_pct": -0.5625668185417145,
+          "delta_pct": -0.6659976279536394,
+          "winner": "tie",
+          "aa_measured_pct": 0.16133796895949626
+        }
+      ]
+    },
+    {
+      "family": "transpose",
+      "package_id": "tilekernels-batched-transpose-v21",
+      "duel_run": "run_009",
+      "incumbent_run": "run_001",
+      "candidate_run": "run_002",
+      "incumbent_id": "candidate_001",
+      "candidate_id": "candidate_002",
+      "duel_binary_sha256": "bfa22e456f9ceda466a7e8fa6fa628da13c257d3669b90d7ecf90828050caf2e",
+      "summary": {
+        "wins": 5,
+        "regressions": 0,
+        "broken_fraction": 0.0,
+        "weighted_delta_pct": 5.183950606530972,
+        "decision": "candidate"
+      },
+      "workloads": [
+        {
+          "name": "main",
+          "paired_delta_pct": 5.326169342651339,
+          "delta_pct": 5.38989491643725,
+          "winner": "candidate",
+          "aa_measured_pct": 0.08729896987216268
+        },
+        {
+          "name": "large",
+          "paired_delta_pct": 3.8752088957880844,
+          "delta_pct": 3.7444849414924146,
+          "winner": "candidate",
+          "aa_measured_pct": 0.21110407430862121
+        },
+        {
+          "name": "wide",
+          "paired_delta_pct": 4.784032880701254,
+          "delta_pct": 4.762092327083669,
+          "winner": "candidate",
+          "aa_measured_pct": 0.29982641628532036
+        },
+        {
+          "name": "tall",
+          "paired_delta_pct": 4.297030301794761,
+          "delta_pct": 4.2956264130349995,
+          "winner": "candidate",
+          "aa_measured_pct": 0.042782927574624985
+        },
+        {
+          "name": "fp32",
+          "paired_delta_pct": 8.803834586341953,
+          "delta_pct": 8.54191651514566,
+          "winner": "candidate",
+          "aa_measured_pct": 0.09444144630328388
+        }
+      ]
+    },
+    {
+      "family": "tilelang",
+      "package_id": "tilelang-topk-v22",
+      "duel_run": "run_010",
+      "incumbent_run": "run_001",
+      "candidate_run": "run_002",
+      "incumbent_id": "candidate_001",
+      "candidate_id": "candidate_002",
+      "duel_binary_sha256": "24df34315460e5bb9d04c510eb2ce61409024657a87d21d6db2012837870dcb8",
+      "summary": {
+        "wins": 3,
+        "regressions": 0,
+        "broken_fraction": 0.0,
+        "weighted_delta_pct": 45.28841824306285,
+        "decision": "candidate"
+      },
+      "workloads": [
+        {
+          "name": "main",
+          "paired_delta_pct": 57.119999510285375,
+          "delta_pct": 57.1095894208644,
+          "winner": "candidate",
+          "aa_measured_pct": 0.11855076884679239
+        },
+        {
+          "name": "large",
+          "paired_delta_pct": -0.07848060702861182,
+          "delta_pct": -0.04939419472933777,
+          "winner": "tie",
+          "aa_measured_pct": 0.07558029679801681
+        },
+        {
+          "name": "wide",
+          "paired_delta_pct": -0.042639101267507196,
+          "delta_pct": 0.05275545816084594,
+          "winner": "tie",
+          "aa_measured_pct": 0.115736040609149
+        },
+        {
+          "name": "tall",
+          "paired_delta_pct": 82.8951360609991,
+          "delta_pct": 82.90610847444636,
+          "winner": "candidate",
+          "aa_measured_pct": 0.037336419810718446
+        },
+        {
+          "name": "batch_large",
+          "paired_delta_pct": 86.54807535232588,
+          "delta_pct": 86.55042425372638,
+          "winner": "candidate",
+          "aa_measured_pct": 0.03462745417774915
+        }
+      ]
+    }
+  ],
+  "test": {
+    "package_id": "gpubenchmark-cross-v23",
+    "run_id": "run_001",
+    "library": "gpubenchmark",
+    "source_commit": "c036397faf50b02173820f4ceba61771c473c181",
+    "source_sha256": "e9b3e6d09feb7536b778d9919b2a09f696d825ab83d0ba4430b1aa7b5ed4bc4f",
+    "binary_sha256": "ae0e7ee1ab7231bb0a2aac1fd7afe388018729dc892af4ae4ea05b84447fca7d",
+    "candidate_id": "candidate_001",
+    "arm": "vec2",
+    "correctness_pass": true,
+    "workloads_exact": 10,
+    "baseline_arm_rows": 5,
+    "negatives": 5,
+    "invariants": [
+      {
+        "name": "inputs unchanged",
+        "pass": true
+      },
+      {
+        "name": "repeat calls bit-equal",
+        "pass": true
+      },
+      {
+        "name": "odd numel tail exact",
+        "pass": true
+      },
+      {
+        "name": "numel=0 rejected",
+        "pass": true
+      }
+    ],
+    "benchmark": [
+      {
+        "name": "main",
+        "speedup": 0.9008168580561144,
+        "aa_measured_pct": 0.39110212257886956
+      },
+      {
+        "name": "large",
+        "speedup": 0.8436625219712259,
+        "aa_measured_pct": 0.5929152437070913
+      },
+      {
+        "name": "wide",
+        "speedup": 0.8644135188866799,
+        "aa_measured_pct": 0.5166689609368083
+      },
+      {
+        "name": "tall",
+        "speedup": 0.8885485573086922,
+        "aa_measured_pct": 0.27236523426053044
+      },
+      {
+        "name": "odd",
+        "speedup": 0.8982158028887002,
+        "aa_measured_pct": 0.33025679464703117
+      }
+    ]
+  },
+  "determinism": {
+    "flashattn-layer-norm.json": {
+      "state": "deterministic",
+      "sampling": {
+        "confidence": "sampled",
+        "escalation": "conflict_marks_nondeterministic",
+        "min_pairs": 4,
+        "pairs_completed": 4,
+        "pairs_requested": 4
+      },
+      "pairs": [
+        {
+          "pair": 1,
+          "equal": true
+        },
+        {
+          "pair": 2,
+          "equal": true
+        },
+        {
+          "pair": 3,
+          "equal": true
+        },
+        {
+          "pair": 4,
+          "equal": true
+        }
+      ],
+      "retry_policy": {
+        "identity_check": "pre_post",
+        "max_attempts": 16
+      }
+    },
+    "gpubenchmark-cross.json": {
+      "state": "deterministic",
+      "sampling": {
+        "confidence": "sampled",
+        "escalation": "conflict_marks_nondeterministic",
+        "min_pairs": 4,
+        "pairs_completed": 4,
+        "pairs_requested": 4
+      },
+      "pairs": [
+        {
+          "pair": 1,
+          "equal": true
+        },
+        {
+          "pair": 2,
+          "equal": true
+        },
+        {
+          "pair": 3,
+          "equal": true
+        },
+        {
+          "pair": 4,
+          "equal": true
+        }
+      ],
+      "retry_policy": {
+        "identity_check": "pre_post",
+        "max_attempts": 16
+      }
+    },
+    "mcflashinfer-block-sparse-offsets.json": {
+      "state": "deterministic",
+      "sampling": {
+        "confidence": "sampled",
+        "escalation": "conflict_marks_nondeterministic",
+        "min_pairs": 4,
+        "pairs_completed": 4,
+        "pairs_requested": 4
+      },
+      "pairs": [
+        {
+          "pair": 1,
+          "equal": true
+        },
+        {
+          "pair": 2,
+          "equal": true
+        },
+        {
+          "pair": 3,
+          "equal": true
+        },
+        {
+          "pair": 4,
+          "equal": true
+        }
+      ],
+      "retry_policy": {
+        "identity_check": "pre_post",
+        "max_attempts": 16
+      }
+    },
+    "mcoplib-moe-gate.json": {
+      "state": "deterministic",
+      "sampling": {
+        "confidence": "sampled",
+        "escalation": "conflict_marks_nondeterministic",
+        "min_pairs": 4,
+        "pairs_completed": 4,
+        "pairs_requested": 4
+      },
+      "pairs": [
+        {
+          "pair": 1,
+          "equal": true
+        },
+        {
+          "pair": 2,
+          "equal": true
+        },
+        {
+          "pair": 3,
+          "equal": true
+        },
+        {
+          "pair": 4,
+          "equal": true
+        }
+      ],
+      "retry_policy": {
+        "identity_check": "pre_post",
+        "max_attempts": 16
+      }
+    },
+    "mctlass-dense-gemm.json": {
+      "state": "nondeterministic",
+      "sampling": {
+        "confidence": "conflict",
+        "escalation": "conflict_marks_nondeterministic",
+        "min_pairs": 4,
+        "pairs_completed": 2,
+        "pairs_requested": 8
+      },
+      "pairs": [
+        {
+          "pair": 1,
+          "equal": true
+        },
+        {
+          "pair": 2,
+          "equal": false
+        }
+      ],
+      "retry_policy": {
+        "identity_check": "pre_post",
+        "max_attempts": 16
+      }
+    },
+    "tilekernels-batched-transpose.json": {
+      "state": "deterministic",
+      "sampling": {
+        "confidence": "sampled",
+        "escalation": "conflict_marks_nondeterministic",
+        "min_pairs": 4,
+        "pairs_completed": 4,
+        "pairs_requested": 4
+      },
+      "pairs": [
+        {
+          "pair": 1,
+          "equal": true
+        },
+        {
+          "pair": 2,
+          "equal": true
+        },
+        {
+          "pair": 3,
+          "equal": true
+        },
+        {
+          "pair": 4,
+          "equal": true
+        }
+      ],
+      "retry_policy": {
+        "identity_check": "pre_post",
+        "max_attempts": 16
+      }
+    },
+    "tilelang-topk.json": {
+      "state": "deterministic",
+      "sampling": {
+        "confidence": "sampled",
+        "escalation": "conflict_marks_nondeterministic",
+        "min_pairs": 4,
+        "pairs_completed": 4,
+        "pairs_requested": 4
+      },
+      "pairs": [
+        {
+          "pair": 1,
+          "equal": true
+        },
+        {
+          "pair": 2,
+          "equal": true
+        },
+        {
+          "pair": 3,
+          "equal": true
+        },
+        {
+          "pair": 4,
+          "equal": true
+        }
+      ],
+      "retry_policy": {
+        "identity_check": "pre_post",
+        "max_attempts": 16
+      }
+    },
+    "tileops-min-p-mask.json": {
+      "state": "deterministic",
+      "sampling": {
+        "confidence": "sampled",
+        "escalation": "conflict_marks_nondeterministic",
+        "min_pairs": 4,
+        "pairs_completed": 4,
+        "pairs_requested": 4
+      },
+      "pairs": [
+        {
+          "pair": 1,
+          "equal": true
+        },
+        {
+          "pair": 2,
+          "equal": true
+        },
+        {
+          "pair": 3,
+          "equal": true
+        },
+        {
+          "pair": 4,
+          "equal": true
+        }
+      ],
+      "retry_policy": {
+        "identity_check": "pre_post",
+        "max_attempts": 16
+      }
+    },
+    "vllm-silu-and-mul.json": {
+      "state": "deterministic",
+      "sampling": {
+        "confidence": "sampled",
+        "escalation": "conflict_marks_nondeterministic",
+        "min_pairs": 4,
+        "pairs_completed": 4,
+        "pairs_requested": 4
+      },
+      "pairs": [
+        {
+          "pair": 1,
+          "equal": true
+        },
+        {
+          "pair": 2,
+          "equal": true
+        },
+        {
+          "pair": 3,
+          "equal": true
+        },
+        {
+          "pair": 4,
+          "equal": true
+        }
+      ],
+      "retry_policy": {
+        "identity_check": "pre_post",
+        "max_attempts": 16
+      }
+    }
+  },
+  "freeze_checks": 89,
+  "freeze_check_files": 89,
+  "freeze_check_labels": 61,
+  "repeated_freeze_check_labels": {
+    "mctlass-dense-gemm-run_001-build": 3,
+    "mctlass-dense-gemm-run_001-validate": 2,
+    "mctlass-dense-gemm-run_001-benchmark": 2,
+    "mctlass-dense-gemm-run_002-build": 25
+  },
+  "stage_records": 88
+}

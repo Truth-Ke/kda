@@ -1,0 +1,113 @@
+{
+  "campaign_id": "rsi-v22-continuous",
+  "campaign_dir": "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/campaign-v22",
+  "manifest_path": "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/campaign-v22/campaign.yaml",
+  "manifest_sha256": "a2bb889b846aa82d3f54e1051fe9b05b1d09ec39799b15c6c2540eded162e828",
+  "records": {
+    "campaign-preflight.json": "68b740bb00380d4d05a7c0e2c29aec929e5181291bbdeb35aae2b4609e69b44f",
+    "campaign-freeze.json": "88e7371235dccf15fbb73c5742f08dd983b45dd8af76d9685d486eae80697c9f",
+    "campaign-lineage.json": "ff5e30fad15236eaf1d725cc6cb7bb464f329cfcf87c794346d7f8c74e680ea8",
+    "selection.json": "96b8716da29a54f15e4376f2b46344f2a3a3544764e2ba25ea3e3c14fa534a90",
+    "test-decision.json": "f146a4219a029a4a1973004af55b3d69b9484c93289d77425c0a06c1af5cc5b6",
+    "verification.json": "929943e635fee7d6da60904395aafda493af34ec363899d66709764fb741050a",
+    "experiments.jsonl": "e207ec2280b404f8317e67d0e855540dd9f4de4ff16db9a1d7479e1b24fbba2a",
+    "experiments_check.json": "d027f13e5aa2e150a42aa77324697686e0f75c63371baa0eb736697dca3cd5b9",
+    "issues.jsonl": "9e61aee505ebaa3776edd4de7615111678b577cc8040b828b55faee8318c2016",
+    "decisions.jsonl": "08fa2ebdfab78a9ad2ea3daecd41602d13741f402ba306dc45157f1eb15f9903",
+    "experience.jsonl": "50cac3936e220f386ecfb986f7abbeb9d6e4136b7ed17a9e059ee87bfbb72044",
+    "stage-log.jsonl": "ee937aa154bbb7cb53821632fc9ede381d838e55d6430c0f69b4ef043b45b1bf"
+  },
+  "checks": {
+    "freeze": {
+      "passed": true,
+      "problems": []
+    },
+    "preflight": {
+      "passed": true,
+      "problems": []
+    },
+    "lineage": {
+      "passed": true,
+      "problems": []
+    },
+    "selection": {
+      "passed": true,
+      "problems": []
+    },
+    "test_decision": {
+      "passed": true,
+      "problems": []
+    },
+    "verification": {
+      "passed": true,
+      "problems": []
+    },
+    "experiments": {
+      "passed": true,
+      "problems": []
+    },
+    "stage_log": {
+      "passed": true,
+      "problems": []
+    },
+    "freeze_checks": {
+      "passed": true,
+      "problems": []
+    }
+  },
+  "stage_log": {
+    "path": "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/campaign-v22/stage-log.jsonl",
+    "sha256": "ee937aa154bbb7cb53821632fc9ede381d838e55d6430c0f69b4ef043b45b1bf",
+    "records": 72,
+    "ledgers": [
+      {
+        "name": "bsparse.jsonl",
+        "sha256": "72ab46707b85b13908ae907f47f190142afcd7f0141b25e67c36cd86764b50eb"
+      },
+      {
+        "name": "flashattn.jsonl",
+        "sha256": "40edccca260232cf125340b240d178aa63cfb7e81620053f82b4d417948e2ad2"
+      },
+      {
+        "name": "mcoplib.jsonl",
+        "sha256": "7982a65fcfc17c00cfff0ba518e69c7393b14186276e6d02dc1149088c9ebeb8"
+      },
+      {
+        "name": "mctlass.jsonl",
+        "sha256": "4a7bb80fa652508d3a26b9ae1f9dd9e5709b14853d317472b41abed4b4108da9"
+      },
+      {
+        "name": "mctriton.jsonl",
+        "sha256": "cdc3b62224ac688be935c85070943d88b350682b4174d59d5e93bf11022276ce"
+      },
+      {
+        "name": "minp.jsonl",
+        "sha256": "c8840746e1d1715e17dcc68ea8859d68a8c7a1adc340d67af1f436b8c009ef81"
+      },
+      {
+        "name": "tilelang.jsonl",
+        "sha256": "7bb99635f81c076c66493bd2c6d48c5a9f40e548f5b19055d256e880a98d42bf"
+      },
+      {
+        "name": "transpose.jsonl",
+        "sha256": "e3043f4a760a6973df0a9cc0eaf033ab77c9230cde81daf9edad0380c51c4c19"
+      },
+      {
+        "name": "vllm.jsonl",
+        "sha256": "15beed2a5f9992b4e14c9ff25c6dd86b749722179d1b3d8942398695df212242"
+      }
+    ],
+    "formal_stages": 72,
+    "passed": true
+  },
+  "freeze_checks": {
+    "path": "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/campaign-v22/freeze-checks.jsonl",
+    "sha256": "ea6395fdc1107d9f8c729e5319cec407167fb3332060dda44883f9fb9b03ddae",
+    "records": 75,
+    "files": 75,
+    "passed": true
+  },
+  "passed": true,
+  "problems": [],
+  "checked_at": "2026-12-06T05:46:19.467827+00:00"
+}

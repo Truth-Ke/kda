@@ -1,0 +1,223 @@
+{
+  "artifacts": [
+    "runs/run_devdet/build/source.sha256",
+    "runs/run_devdet/build/binary.sha256",
+    "runs/run_devdet/build/runner"
+  ],
+  "build_dir": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v21/tileops-min-p-mask/runs/run_devdet/build",
+  "builds": [
+    {
+      "artifacts": [
+        {
+          "exists": true,
+          "expected_sha256": "8d9e41ac9c670627a0483d848267e778788e83b2957485d07303e5dd90344ce0",
+          "matches": false,
+          "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v21/tileops-min-p-mask/runs/run_devdet/build/source.sha256",
+          "sha256": "cd6153a5e489d74004368cc30f39212e0841c177281fb658515105b46139798f",
+          "size": 65
+        },
+        {
+          "exists": true,
+          "expected_sha256": "99edd0b5fbd7f9f89f539a77106e3a032d9e29fc08fc46f3222308f7d9dcdfd0",
+          "matches": false,
+          "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v21/tileops-min-p-mask/runs/run_devdet/build/binary.sha256",
+          "sha256": "12ae4c8f59f2eb41cedb502e6f1c2348f2223ee53c3e60c78de5e85087369533",
+          "size": 65
+        },
+        {
+          "exists": true,
+          "expected_sha256": "99edd0b5fbd7f9f89f539a77106e3a032d9e29fc08fc46f3222308f7d9dcdfd0",
+          "matches": true,
+          "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v21/tileops-min-p-mask/runs/run_devdet/build/runner",
+          "sha256": "99edd0b5fbd7f9f89f539a77106e3a032d9e29fc08fc46f3222308f7d9dcdfd0",
+          "size": 269856
+        }
+      ],
+      "binary_sha256": "99edd0b5fbd7f9f89f539a77106e3a032d9e29fc08fc46f3222308f7d9dcdfd0",
+      "binary_size": 269856,
+      "command": [
+        "bash",
+        "scripts/build.sh",
+        "run_devdet"
+      ],
+      "duration_s": 4.778,
+      "exit_code": 0,
+      "label": "first",
+      "log": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v21/tileops-min-p-mask/runs/run_devdet/build_determinism/first.log",
+      "manifest_sha256": "ac354f6e8240aed367b8ea34d2fab5a67425ce8d5b375c0c0244c317e1e32938",
+      "problems": [
+        "artifact does not match: runs/run_devdet/build/source.sha256",
+        "artifact does not match: runs/run_devdet/build/binary.sha256"
+      ],
+      "source_sha256": "8d9e41ac9c670627a0483d848267e778788e83b2957485d07303e5dd90344ce0",
+      "timed_out": false,
+      "verify": {
+        "artifacts": [
+          {
+            "declared_sha256": "8d9e41ac9c670627a0483d848267e778788e83b2957485d07303e5dd90344ce0",
+            "expected_sha256": "8d9e41ac9c670627a0483d848267e778788e83b2957485d07303e5dd90344ce0",
+            "label": "source.sha256",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v21/tileops-min-p-mask/runs/run_devdet/build/source.sha256"
+          },
+          {
+            "declared_sha256": "99edd0b5fbd7f9f89f539a77106e3a032d9e29fc08fc46f3222308f7d9dcdfd0",
+            "expected_sha256": "99edd0b5fbd7f9f89f539a77106e3a032d9e29fc08fc46f3222308f7d9dcdfd0",
+            "label": "binary.sha256",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v21/tileops-min-p-mask/runs/run_devdet/build/binary.sha256"
+          },
+          {
+            "actual_sha256": "99edd0b5fbd7f9f89f539a77106e3a032d9e29fc08fc46f3222308f7d9dcdfd0",
+            "exists": true,
+            "expected_sha256": "99edd0b5fbd7f9f89f539a77106e3a032d9e29fc08fc46f3222308f7d9dcdfd0",
+            "label": "runner",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v21/tileops-min-p-mask/runs/run_devdet/build/runner"
+          }
+        ],
+        "binary_sha256": "99edd0b5fbd7f9f89f539a77106e3a032d9e29fc08fc46f3222308f7d9dcdfd0",
+        "manifest": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v21/tileops-min-p-mask/runs/run_devdet/build/manifest.json",
+        "manifest_sha256": "ac354f6e8240aed367b8ea34d2fab5a67425ce8d5b375c0c0244c317e1e32938",
+        "observed_binary_sha256": "99edd0b5fbd7f9f89f539a77106e3a032d9e29fc08fc46f3222308f7d9dcdfd0",
+        "observed_source_sha256": "8d9e41ac9c670627a0483d848267e778788e83b2957485d07303e5dd90344ce0",
+        "passed": true,
+        "problems": [],
+        "source_files": [
+          {
+            "actual_sha256": "94307dfcf69b00b5af1de4dda0ce6fcf13aa8a517ce77ef361bc767d53fd6ca1",
+            "exists": true,
+            "expected_sha256": "94307dfcf69b00b5af1de4dda0ce6fcf13aa8a517ce77ef361bc767d53fd6ca1",
+            "label": "src/runner.cu",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v21/tileops-min-p-mask/src/runner.cu"
+          }
+        ],
+        "source_sha256": "8d9e41ac9c670627a0483d848267e778788e83b2957485d07303e5dd90344ce0"
+      },
+      "verify_passed": true
+    },
+    {
+      "artifacts": [
+        {
+          "exists": true,
+          "expected_sha256": "8d9e41ac9c670627a0483d848267e778788e83b2957485d07303e5dd90344ce0",
+          "matches": false,
+          "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v21/tileops-min-p-mask/runs/run_devdet/build/source.sha256",
+          "sha256": "cd6153a5e489d74004368cc30f39212e0841c177281fb658515105b46139798f",
+          "size": 65
+        },
+        {
+          "exists": true,
+          "expected_sha256": "99edd0b5fbd7f9f89f539a77106e3a032d9e29fc08fc46f3222308f7d9dcdfd0",
+          "matches": false,
+          "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v21/tileops-min-p-mask/runs/run_devdet/build/binary.sha256",
+          "sha256": "12ae4c8f59f2eb41cedb502e6f1c2348f2223ee53c3e60c78de5e85087369533",
+          "size": 65
+        },
+        {
+          "exists": true,
+          "expected_sha256": "99edd0b5fbd7f9f89f539a77106e3a032d9e29fc08fc46f3222308f7d9dcdfd0",
+          "matches": true,
+          "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v21/tileops-min-p-mask/runs/run_devdet/build/runner",
+          "sha256": "99edd0b5fbd7f9f89f539a77106e3a032d9e29fc08fc46f3222308f7d9dcdfd0",
+          "size": 269856
+        }
+      ],
+      "binary_sha256": "99edd0b5fbd7f9f89f539a77106e3a032d9e29fc08fc46f3222308f7d9dcdfd0",
+      "binary_size": 269856,
+      "command": [
+        "bash",
+        "scripts/build.sh",
+        "run_devdet"
+      ],
+      "duration_s": 4.795,
+      "exit_code": 0,
+      "label": "second",
+      "log": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v21/tileops-min-p-mask/runs/run_devdet/build_determinism/second.log",
+      "manifest_sha256": "ac354f6e8240aed367b8ea34d2fab5a67425ce8d5b375c0c0244c317e1e32938",
+      "problems": [
+        "artifact does not match: runs/run_devdet/build/source.sha256",
+        "artifact does not match: runs/run_devdet/build/binary.sha256"
+      ],
+      "source_sha256": "8d9e41ac9c670627a0483d848267e778788e83b2957485d07303e5dd90344ce0",
+      "timed_out": false,
+      "verify": {
+        "artifacts": [
+          {
+            "declared_sha256": "8d9e41ac9c670627a0483d848267e778788e83b2957485d07303e5dd90344ce0",
+            "expected_sha256": "8d9e41ac9c670627a0483d848267e778788e83b2957485d07303e5dd90344ce0",
+            "label": "source.sha256",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v21/tileops-min-p-mask/runs/run_devdet/build/source.sha256"
+          },
+          {
+            "declared_sha256": "99edd0b5fbd7f9f89f539a77106e3a032d9e29fc08fc46f3222308f7d9dcdfd0",
+            "expected_sha256": "99edd0b5fbd7f9f89f539a77106e3a032d9e29fc08fc46f3222308f7d9dcdfd0",
+            "label": "binary.sha256",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v21/tileops-min-p-mask/runs/run_devdet/build/binary.sha256"
+          },
+          {
+            "actual_sha256": "99edd0b5fbd7f9f89f539a77106e3a032d9e29fc08fc46f3222308f7d9dcdfd0",
+            "exists": true,
+            "expected_sha256": "99edd0b5fbd7f9f89f539a77106e3a032d9e29fc08fc46f3222308f7d9dcdfd0",
+            "label": "runner",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v21/tileops-min-p-mask/runs/run_devdet/build/runner"
+          }
+        ],
+        "binary_sha256": "99edd0b5fbd7f9f89f539a77106e3a032d9e29fc08fc46f3222308f7d9dcdfd0",
+        "manifest": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v21/tileops-min-p-mask/runs/run_devdet/build/manifest.json",
+        "manifest_sha256": "ac354f6e8240aed367b8ea34d2fab5a67425ce8d5b375c0c0244c317e1e32938",
+        "observed_binary_sha256": "99edd0b5fbd7f9f89f539a77106e3a032d9e29fc08fc46f3222308f7d9dcdfd0",
+        "observed_source_sha256": "8d9e41ac9c670627a0483d848267e778788e83b2957485d07303e5dd90344ce0",
+        "passed": true,
+        "problems": [],
+        "source_files": [
+          {
+            "actual_sha256": "94307dfcf69b00b5af1de4dda0ce6fcf13aa8a517ce77ef361bc767d53fd6ca1",
+            "exists": true,
+            "expected_sha256": "94307dfcf69b00b5af1de4dda0ce6fcf13aa8a517ce77ef361bc767d53fd6ca1",
+            "label": "src/runner.cu",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v21/tileops-min-p-mask/src/runner.cu"
+          }
+        ],
+        "source_sha256": "8d9e41ac9c670627a0483d848267e778788e83b2957485d07303e5dd90344ce0"
+      },
+      "verify_passed": true
+    }
+  ],
+  "command": [
+    "bash",
+    "scripts/build.sh",
+    "run_devdet"
+  ],
+  "comparison": {
+    "binary_equal": true,
+    "size_equal": true,
+    "source_equal": true
+  },
+  "compiler": {
+    "found": true,
+    "name": "cucc",
+    "path": "/opt/maca-3.8.2/tools/cu-bridge/bin/cucc",
+    "problems": [],
+    "sha256": "b589e8c42532401aa363ef288ca056a9aad555b29f7370997a416372c4cac7fe",
+    "version": "mxcc version 1.0.0 (890c70f3aa)",
+    "version_output": "mxcc version 1.0.0 (890c70f3aa)\nTarget: x86_64-unknown-linux-gnu\nThread model: posix\nInstalledDir: /opt/maca-3.8.2/mxgpu_llvm/bin"
+  },
+  "created_at": "2026-12-06T02:42:56.867316+00:00",
+  "log_dir": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v21/tileops-min-p-mask/runs/run_devdet/build_determinism",
+  "manifest": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v21/tileops-min-p-mask/runs/run_devdet/build/manifest.json",
+  "mode": "clean",
+  "passed": true,
+  "problems": [],
+  "restore_problems": [],
+  "retry_policy": null,
+  "schema": "kda-build-determinism/1",
+  "snapshot_restored": true,
+  "state": "deterministic",
+  "workspace": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v21/tileops-min-p-mask"
+}

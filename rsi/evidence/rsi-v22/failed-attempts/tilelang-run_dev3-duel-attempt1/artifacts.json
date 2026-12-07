@@ -1,0 +1,17 @@
+{
+  "artifacts": [
+    {
+      "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/tilelang-topk/runs/run_dev3/duel.json",
+      "declared": true,
+      "exists": false,
+      "sha256": null,
+      "size": null,
+      "json_valid": false,
+      "json_error": "missing",
+      "mtime_ns": null,
+      "fresh": null,
+      "declared_copy": null,
+      "declared_copy_error": null
+    }
+  ]
+}

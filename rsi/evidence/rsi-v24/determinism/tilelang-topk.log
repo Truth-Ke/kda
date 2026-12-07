@@ -1,0 +1,22 @@
+{
+  "schema": "kda-build-determinism/2",
+  "state": "deterministic",
+  "passed": true,
+  "compiler": "cucc",
+  "compiler_found": true,
+  "sampling": {
+    "pairs_requested": 4,
+    "pairs_completed": 4,
+    "min_pairs": 4,
+    "confidence": "sampled",
+    "escalation": "conflict_marks_nondeterministic"
+  },
+  "first_binary_sha256": "24df34315460e5bb9d04c510eb2ce61409024657a87d21d6db2012837870dcb8",
+  "second_binary_sha256": "24df34315460e5bb9d04c510eb2ce61409024657a87d21d6db2012837870dcb8",
+  "retry_policy": {
+    "max_attempts": 16,
+    "identity_check": "pre_post"
+  },
+  "problems": [],
+  "output": "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/campaign-v24/determinism/tilelang-topk.json"
+}

@@ -1,0 +1,10 @@
+{
+  "campaign": "campaign.yaml",
+  "campaign_id": "rsi-v24-continuous",
+  "manifest_sha256": "6937ef34725fdb4f4ef6ce3913dd375394e7b8e6e30199539c69631477fb1118",
+  "freeze": "campaign-freeze.json",
+  "freeze_sha256": "e634f99a8b511bccdce00a5d262bdba8a81bd7aa37527d5e63391d264dd878bf",
+  "checked_at": "2026-12-07T05:29:32.067236+00:00",
+  "passed": true,
+  "problems": []
+}

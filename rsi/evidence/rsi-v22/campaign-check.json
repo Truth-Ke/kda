@@ -1,0 +1,10 @@
+{
+  "campaign": "campaign-v22/campaign.yaml",
+  "campaign_id": "rsi-v22-continuous",
+  "manifest_sha256": "a2bb889b846aa82d3f54e1051fe9b05b1d09ec39799b15c6c2540eded162e828",
+  "split_sha256": "3868f8febd57af4a4bcd622b42e6acc4074aaef794eb842c5226b011c805c40d",
+  "role": null,
+  "workloads": [],
+  "passed": true,
+  "problems": []
+}

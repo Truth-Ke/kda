@@ -1,0 +1,96 @@
+{
+  "campaign_id": "rsi-v22-continuous",
+  "phase": "selection",
+  "selected": [
+    {
+      "package_id": "mctlass-dense-gemm-v14",
+      "operator_family": "mctlass",
+      "candidate_id": "candidate_001",
+      "lineage_id": "candidate_001",
+      "incumbent_id": "candidate_000",
+      "run_id": "run_002",
+      "duel_run": "run_004",
+      "duel_decision": "candidate",
+      "chosen": "challenger"
+    },
+    {
+      "package_id": "mcoplib-moe-gate-v14",
+      "operator_family": "mcoplib",
+      "candidate_id": "candidate_002",
+      "lineage_id": "candidate_002",
+      "incumbent_id": "candidate_000",
+      "run_id": "run_003",
+      "duel_run": "run_005",
+      "duel_decision": "candidate",
+      "chosen": "challenger"
+    },
+    {
+      "package_id": "mcflashinfer-block-sparse-offsets-v17",
+      "operator_family": "mcflashinfer-block-sparse-offsets",
+      "candidate_id": "candidate_002",
+      "lineage_id": "candidate_003",
+      "incumbent_id": "candidate_001",
+      "run_id": "run_002",
+      "duel_run": "run_003",
+      "duel_decision": "candidate",
+      "chosen": "challenger"
+    },
+    {
+      "package_id": "tileops-min-p-mask-v19",
+      "operator_family": "tileops-min-p-mask",
+      "candidate_id": "candidate_002",
+      "lineage_id": "candidate_002",
+      "incumbent_id": "candidate_001",
+      "run_id": "run_002",
+      "duel_run": "run_006",
+      "duel_decision": "candidate",
+      "chosen": "challenger"
+    },
+    {
+      "package_id": "flashattn-layer-norm-v19",
+      "operator_family": "flashattn-layer-norm",
+      "candidate_id": "candidate_001",
+      "lineage_id": "candidate_001",
+      "incumbent_id": "pinned_baseline",
+      "run_id": "run_001",
+      "duel_run": "run_007",
+      "duel_decision": "incumbent",
+      "chosen": "incumbent"
+    },
+    {
+      "package_id": "vllm-silu-and-mul-v20",
+      "operator_family": "vllm-silu-and-mul",
+      "candidate_id": "candidate_001",
+      "lineage_id": "candidate_001",
+      "incumbent_id": "pinned_baseline",
+      "run_id": "run_001",
+      "duel_run": "run_008",
+      "duel_decision": "incumbent",
+      "chosen": "incumbent"
+    },
+    {
+      "package_id": "tilekernels-batched-transpose-v21",
+      "operator_family": "tilekernels-batched-transpose",
+      "candidate_id": "candidate_002",
+      "lineage_id": "candidate_002",
+      "incumbent_id": "candidate_001",
+      "run_id": "run_002",
+      "duel_run": "run_009",
+      "duel_decision": "candidate",
+      "chosen": "challenger"
+    },
+    {
+      "package_id": "tilelang-topk-v22",
+      "operator_family": "tilelang-topk",
+      "candidate_id": "candidate_002",
+      "lineage_id": "candidate_002",
+      "incumbent_id": "candidate_001",
+      "run_id": "run_002",
+      "duel_run": "run_010",
+      "duel_decision": "candidate",
+      "chosen": "challenger"
+    }
+  ],
+  "created_at": "2026-12-06T05:45:30.420218+00:00",
+  "basis": "each measured family keeps the arm chosen by its pre-registered duel"
+}

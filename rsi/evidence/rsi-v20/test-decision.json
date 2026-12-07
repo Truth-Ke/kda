@@ -1,0 +1,84 @@
+{
+  "campaign_id": "rsi-v20-continuous",
+  "phase": "test",
+  "selected": [
+    {
+      "package_id": "mctlass-dense-gemm-v14",
+      "operator_family": "mctlass",
+      "candidate_id": "candidate_001",
+      "lineage_id": "candidate_001",
+      "incumbent_id": "candidate_000",
+      "run_id": "run_002",
+      "duel_run": "run_004",
+      "duel_decision": "candidate",
+      "chosen": "challenger"
+    },
+    {
+      "package_id": "mcoplib-moe-gate-v14",
+      "operator_family": "mcoplib",
+      "candidate_id": "candidate_002",
+      "lineage_id": "candidate_002",
+      "incumbent_id": "candidate_000",
+      "run_id": "run_003",
+      "duel_run": "run_005",
+      "duel_decision": "candidate",
+      "chosen": "challenger"
+    },
+    {
+      "package_id": "mcflashinfer-block-sparse-offsets-v17",
+      "operator_family": "mcflashinfer-block-sparse-offsets",
+      "candidate_id": "candidate_002",
+      "lineage_id": "candidate_003",
+      "incumbent_id": "candidate_001",
+      "run_id": "run_002",
+      "duel_run": "run_003",
+      "duel_decision": "candidate",
+      "chosen": "challenger"
+    },
+    {
+      "package_id": "tileops-min-p-mask-v19",
+      "operator_family": "tileops-min-p-mask",
+      "candidate_id": "candidate_002",
+      "lineage_id": "candidate_002",
+      "incumbent_id": "candidate_001",
+      "run_id": "run_002",
+      "duel_run": "run_006",
+      "duel_decision": "candidate",
+      "chosen": "challenger"
+    },
+    {
+      "package_id": "flashattn-layer-norm-v19",
+      "operator_family": "flashattn-layer-norm",
+      "candidate_id": "candidate_001",
+      "lineage_id": "candidate_001",
+      "incumbent_id": "pinned_baseline",
+      "run_id": "run_001",
+      "duel_run": "run_007",
+      "duel_decision": "incumbent",
+      "chosen": "incumbent"
+    },
+    {
+      "package_id": "vllm-silu-and-mul-v20",
+      "operator_family": "vllm-silu-and-mul",
+      "candidate_id": "candidate_001",
+      "lineage_id": "candidate_001",
+      "incumbent_id": "pinned_baseline",
+      "run_id": "run_001",
+      "duel_run": "run_008",
+      "duel_decision": "incumbent",
+      "chosen": "incumbent"
+    },
+    {
+      "package_id": "tilekernels-batched-transpose-v20",
+      "candidate_id": "candidate_002",
+      "run_id": "run_001",
+      "note": "held-out fifth-library test; not a selection input"
+    }
+  ],
+  "test_package": {
+    "package_id": "tilekernels-batched-transpose-v20",
+    "run_id": "run_001"
+  },
+  "created_at": "2026-12-06T02:21:08.445285+00:00",
+  "interpretation": "the TileKernels batched-transpose test is observed against the measured selection; it is never a selection or duel input"
+}

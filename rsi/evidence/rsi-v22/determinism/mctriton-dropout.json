@@ -1,0 +1,881 @@
+{
+  "artifacts": [
+    "runs/run_devdet/build/source.sha256",
+    "runs/run_devdet/build/binary.sha256",
+    "runs/run_devdet/build/runner"
+  ],
+  "build_dir": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mctriton-dropout/runs/run_devdet/build",
+  "builds": [
+    {
+      "artifacts": [
+        {
+          "exists": true,
+          "expected_sha256": "1a526f6e6f34d22cf5c2416cf81a96a955a344b3a222defa80d5c7c42e87a479",
+          "matches": false,
+          "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mctriton-dropout/runs/run_devdet/build/source.sha256",
+          "sha256": "9d74203aa850d932e8c7378225667243e7807449dc990eb6e34564c9549ccfd9",
+          "size": 65
+        },
+        {
+          "exists": true,
+          "expected_sha256": "99fdde5de857f072dcf146022eef734955dd90a12b3a087012007ba7e2da3900",
+          "matches": false,
+          "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mctriton-dropout/runs/run_devdet/build/binary.sha256",
+          "sha256": "6ec48b60356f661f5b12515b4f523f1f8a8ab6eefba55aec903e5a1aab06c52f",
+          "size": 65
+        },
+        {
+          "exists": true,
+          "expected_sha256": "99fdde5de857f072dcf146022eef734955dd90a12b3a087012007ba7e2da3900",
+          "matches": true,
+          "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mctriton-dropout/runs/run_devdet/build/runner",
+          "sha256": "99fdde5de857f072dcf146022eef734955dd90a12b3a087012007ba7e2da3900",
+          "size": 87344
+        }
+      ],
+      "binary_sha256": "99fdde5de857f072dcf146022eef734955dd90a12b3a087012007ba7e2da3900",
+      "binary_size": 87344,
+      "command": [
+        "bash",
+        "scripts/build.sh",
+        "run_devdet"
+      ],
+      "duration_s": 3.619,
+      "exit_code": 0,
+      "label": "pair_01_first",
+      "log": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mctriton-dropout/runs/run_devdet/build_determinism/pair_01_first.log",
+      "manifest_sha256": "f71010a96756f9d495b05148adb7886683141343db937ee3767e452706763a68",
+      "problems": [
+        "artifact does not match: runs/run_devdet/build/source.sha256",
+        "artifact does not match: runs/run_devdet/build/binary.sha256"
+      ],
+      "source_sha256": "1a526f6e6f34d22cf5c2416cf81a96a955a344b3a222defa80d5c7c42e87a479",
+      "timed_out": false,
+      "verify": {
+        "artifacts": [
+          {
+            "declared_sha256": "1a526f6e6f34d22cf5c2416cf81a96a955a344b3a222defa80d5c7c42e87a479",
+            "expected_sha256": "1a526f6e6f34d22cf5c2416cf81a96a955a344b3a222defa80d5c7c42e87a479",
+            "label": "source.sha256",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mctriton-dropout/runs/run_devdet/build/source.sha256"
+          },
+          {
+            "declared_sha256": "99fdde5de857f072dcf146022eef734955dd90a12b3a087012007ba7e2da3900",
+            "expected_sha256": "99fdde5de857f072dcf146022eef734955dd90a12b3a087012007ba7e2da3900",
+            "label": "binary.sha256",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mctriton-dropout/runs/run_devdet/build/binary.sha256"
+          },
+          {
+            "actual_sha256": "99fdde5de857f072dcf146022eef734955dd90a12b3a087012007ba7e2da3900",
+            "exists": true,
+            "expected_sha256": "99fdde5de857f072dcf146022eef734955dd90a12b3a087012007ba7e2da3900",
+            "label": "runner",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mctriton-dropout/runs/run_devdet/build/runner"
+          }
+        ],
+        "binary_sha256": "99fdde5de857f072dcf146022eef734955dd90a12b3a087012007ba7e2da3900",
+        "manifest": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mctriton-dropout/runs/run_devdet/build/manifest.json",
+        "manifest_sha256": "f71010a96756f9d495b05148adb7886683141343db937ee3767e452706763a68",
+        "observed_binary_sha256": "99fdde5de857f072dcf146022eef734955dd90a12b3a087012007ba7e2da3900",
+        "observed_source_sha256": "1a526f6e6f34d22cf5c2416cf81a96a955a344b3a222defa80d5c7c42e87a479",
+        "passed": true,
+        "problems": [],
+        "source_files": [
+          {
+            "actual_sha256": "c8487d65fe0867e723371d893d1e660a492fa08ab9957b23343ec741dbf879bf",
+            "exists": true,
+            "expected_sha256": "c8487d65fe0867e723371d893d1e660a492fa08ab9957b23343ec741dbf879bf",
+            "label": "src/runner.cu",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mctriton-dropout/src/runner.cu"
+          }
+        ],
+        "source_sha256": "1a526f6e6f34d22cf5c2416cf81a96a955a344b3a222defa80d5c7c42e87a479"
+      },
+      "verify_passed": true
+    },
+    {
+      "artifacts": [
+        {
+          "exists": true,
+          "expected_sha256": "1a526f6e6f34d22cf5c2416cf81a96a955a344b3a222defa80d5c7c42e87a479",
+          "matches": false,
+          "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mctriton-dropout/runs/run_devdet/build/source.sha256",
+          "sha256": "9d74203aa850d932e8c7378225667243e7807449dc990eb6e34564c9549ccfd9",
+          "size": 65
+        },
+        {
+          "exists": true,
+          "expected_sha256": "99fdde5de857f072dcf146022eef734955dd90a12b3a087012007ba7e2da3900",
+          "matches": false,
+          "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mctriton-dropout/runs/run_devdet/build/binary.sha256",
+          "sha256": "6ec48b60356f661f5b12515b4f523f1f8a8ab6eefba55aec903e5a1aab06c52f",
+          "size": 65
+        },
+        {
+          "exists": true,
+          "expected_sha256": "99fdde5de857f072dcf146022eef734955dd90a12b3a087012007ba7e2da3900",
+          "matches": true,
+          "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mctriton-dropout/runs/run_devdet/build/runner",
+          "sha256": "99fdde5de857f072dcf146022eef734955dd90a12b3a087012007ba7e2da3900",
+          "size": 87344
+        }
+      ],
+      "binary_sha256": "99fdde5de857f072dcf146022eef734955dd90a12b3a087012007ba7e2da3900",
+      "binary_size": 87344,
+      "command": [
+        "bash",
+        "scripts/build.sh",
+        "run_devdet"
+      ],
+      "duration_s": 3.671,
+      "exit_code": 0,
+      "label": "pair_01_second",
+      "log": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mctriton-dropout/runs/run_devdet/build_determinism/pair_01_second.log",
+      "manifest_sha256": "f71010a96756f9d495b05148adb7886683141343db937ee3767e452706763a68",
+      "problems": [
+        "artifact does not match: runs/run_devdet/build/source.sha256",
+        "artifact does not match: runs/run_devdet/build/binary.sha256"
+      ],
+      "source_sha256": "1a526f6e6f34d22cf5c2416cf81a96a955a344b3a222defa80d5c7c42e87a479",
+      "timed_out": false,
+      "verify": {
+        "artifacts": [
+          {
+            "declared_sha256": "1a526f6e6f34d22cf5c2416cf81a96a955a344b3a222defa80d5c7c42e87a479",
+            "expected_sha256": "1a526f6e6f34d22cf5c2416cf81a96a955a344b3a222defa80d5c7c42e87a479",
+            "label": "source.sha256",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mctriton-dropout/runs/run_devdet/build/source.sha256"
+          },
+          {
+            "declared_sha256": "99fdde5de857f072dcf146022eef734955dd90a12b3a087012007ba7e2da3900",
+            "expected_sha256": "99fdde5de857f072dcf146022eef734955dd90a12b3a087012007ba7e2da3900",
+            "label": "binary.sha256",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mctriton-dropout/runs/run_devdet/build/binary.sha256"
+          },
+          {
+            "actual_sha256": "99fdde5de857f072dcf146022eef734955dd90a12b3a087012007ba7e2da3900",
+            "exists": true,
+            "expected_sha256": "99fdde5de857f072dcf146022eef734955dd90a12b3a087012007ba7e2da3900",
+            "label": "runner",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mctriton-dropout/runs/run_devdet/build/runner"
+          }
+        ],
+        "binary_sha256": "99fdde5de857f072dcf146022eef734955dd90a12b3a087012007ba7e2da3900",
+        "manifest": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mctriton-dropout/runs/run_devdet/build/manifest.json",
+        "manifest_sha256": "f71010a96756f9d495b05148adb7886683141343db937ee3767e452706763a68",
+        "observed_binary_sha256": "99fdde5de857f072dcf146022eef734955dd90a12b3a087012007ba7e2da3900",
+        "observed_source_sha256": "1a526f6e6f34d22cf5c2416cf81a96a955a344b3a222defa80d5c7c42e87a479",
+        "passed": true,
+        "problems": [],
+        "source_files": [
+          {
+            "actual_sha256": "c8487d65fe0867e723371d893d1e660a492fa08ab9957b23343ec741dbf879bf",
+            "exists": true,
+            "expected_sha256": "c8487d65fe0867e723371d893d1e660a492fa08ab9957b23343ec741dbf879bf",
+            "label": "src/runner.cu",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mctriton-dropout/src/runner.cu"
+          }
+        ],
+        "source_sha256": "1a526f6e6f34d22cf5c2416cf81a96a955a344b3a222defa80d5c7c42e87a479"
+      },
+      "verify_passed": true
+    },
+    {
+      "artifacts": [
+        {
+          "exists": true,
+          "expected_sha256": "1a526f6e6f34d22cf5c2416cf81a96a955a344b3a222defa80d5c7c42e87a479",
+          "matches": false,
+          "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mctriton-dropout/runs/run_devdet/build/source.sha256",
+          "sha256": "9d74203aa850d932e8c7378225667243e7807449dc990eb6e34564c9549ccfd9",
+          "size": 65
+        },
+        {
+          "exists": true,
+          "expected_sha256": "99fdde5de857f072dcf146022eef734955dd90a12b3a087012007ba7e2da3900",
+          "matches": false,
+          "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mctriton-dropout/runs/run_devdet/build/binary.sha256",
+          "sha256": "6ec48b60356f661f5b12515b4f523f1f8a8ab6eefba55aec903e5a1aab06c52f",
+          "size": 65
+        },
+        {
+          "exists": true,
+          "expected_sha256": "99fdde5de857f072dcf146022eef734955dd90a12b3a087012007ba7e2da3900",
+          "matches": true,
+          "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mctriton-dropout/runs/run_devdet/build/runner",
+          "sha256": "99fdde5de857f072dcf146022eef734955dd90a12b3a087012007ba7e2da3900",
+          "size": 87344
+        }
+      ],
+      "binary_sha256": "99fdde5de857f072dcf146022eef734955dd90a12b3a087012007ba7e2da3900",
+      "binary_size": 87344,
+      "command": [
+        "bash",
+        "scripts/build.sh",
+        "run_devdet"
+      ],
+      "duration_s": 3.469,
+      "exit_code": 0,
+      "label": "pair_02_first",
+      "log": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mctriton-dropout/runs/run_devdet/build_determinism/pair_02_first.log",
+      "manifest_sha256": "f71010a96756f9d495b05148adb7886683141343db937ee3767e452706763a68",
+      "problems": [
+        "artifact does not match: runs/run_devdet/build/source.sha256",
+        "artifact does not match: runs/run_devdet/build/binary.sha256"
+      ],
+      "source_sha256": "1a526f6e6f34d22cf5c2416cf81a96a955a344b3a222defa80d5c7c42e87a479",
+      "timed_out": false,
+      "verify": {
+        "artifacts": [
+          {
+            "declared_sha256": "1a526f6e6f34d22cf5c2416cf81a96a955a344b3a222defa80d5c7c42e87a479",
+            "expected_sha256": "1a526f6e6f34d22cf5c2416cf81a96a955a344b3a222defa80d5c7c42e87a479",
+            "label": "source.sha256",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mctriton-dropout/runs/run_devdet/build/source.sha256"
+          },
+          {
+            "declared_sha256": "99fdde5de857f072dcf146022eef734955dd90a12b3a087012007ba7e2da3900",
+            "expected_sha256": "99fdde5de857f072dcf146022eef734955dd90a12b3a087012007ba7e2da3900",
+            "label": "binary.sha256",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mctriton-dropout/runs/run_devdet/build/binary.sha256"
+          },
+          {
+            "actual_sha256": "99fdde5de857f072dcf146022eef734955dd90a12b3a087012007ba7e2da3900",
+            "exists": true,
+            "expected_sha256": "99fdde5de857f072dcf146022eef734955dd90a12b3a087012007ba7e2da3900",
+            "label": "runner",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mctriton-dropout/runs/run_devdet/build/runner"
+          }
+        ],
+        "binary_sha256": "99fdde5de857f072dcf146022eef734955dd90a12b3a087012007ba7e2da3900",
+        "manifest": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mctriton-dropout/runs/run_devdet/build/manifest.json",
+        "manifest_sha256": "f71010a96756f9d495b05148adb7886683141343db937ee3767e452706763a68",
+        "observed_binary_sha256": "99fdde5de857f072dcf146022eef734955dd90a12b3a087012007ba7e2da3900",
+        "observed_source_sha256": "1a526f6e6f34d22cf5c2416cf81a96a955a344b3a222defa80d5c7c42e87a479",
+        "passed": true,
+        "problems": [],
+        "source_files": [
+          {
+            "actual_sha256": "c8487d65fe0867e723371d893d1e660a492fa08ab9957b23343ec741dbf879bf",
+            "exists": true,
+            "expected_sha256": "c8487d65fe0867e723371d893d1e660a492fa08ab9957b23343ec741dbf879bf",
+            "label": "src/runner.cu",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mctriton-dropout/src/runner.cu"
+          }
+        ],
+        "source_sha256": "1a526f6e6f34d22cf5c2416cf81a96a955a344b3a222defa80d5c7c42e87a479"
+      },
+      "verify_passed": true
+    },
+    {
+      "artifacts": [
+        {
+          "exists": true,
+          "expected_sha256": "1a526f6e6f34d22cf5c2416cf81a96a955a344b3a222defa80d5c7c42e87a479",
+          "matches": false,
+          "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mctriton-dropout/runs/run_devdet/build/source.sha256",
+          "sha256": "9d74203aa850d932e8c7378225667243e7807449dc990eb6e34564c9549ccfd9",
+          "size": 65
+        },
+        {
+          "exists": true,
+          "expected_sha256": "99fdde5de857f072dcf146022eef734955dd90a12b3a087012007ba7e2da3900",
+          "matches": false,
+          "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mctriton-dropout/runs/run_devdet/build/binary.sha256",
+          "sha256": "6ec48b60356f661f5b12515b4f523f1f8a8ab6eefba55aec903e5a1aab06c52f",
+          "size": 65
+        },
+        {
+          "exists": true,
+          "expected_sha256": "99fdde5de857f072dcf146022eef734955dd90a12b3a087012007ba7e2da3900",
+          "matches": true,
+          "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mctriton-dropout/runs/run_devdet/build/runner",
+          "sha256": "99fdde5de857f072dcf146022eef734955dd90a12b3a087012007ba7e2da3900",
+          "size": 87344
+        }
+      ],
+      "binary_sha256": "99fdde5de857f072dcf146022eef734955dd90a12b3a087012007ba7e2da3900",
+      "binary_size": 87344,
+      "command": [
+        "bash",
+        "scripts/build.sh",
+        "run_devdet"
+      ],
+      "duration_s": 3.271,
+      "exit_code": 0,
+      "label": "pair_02_second",
+      "log": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mctriton-dropout/runs/run_devdet/build_determinism/pair_02_second.log",
+      "manifest_sha256": "f71010a96756f9d495b05148adb7886683141343db937ee3767e452706763a68",
+      "problems": [
+        "artifact does not match: runs/run_devdet/build/source.sha256",
+        "artifact does not match: runs/run_devdet/build/binary.sha256"
+      ],
+      "source_sha256": "1a526f6e6f34d22cf5c2416cf81a96a955a344b3a222defa80d5c7c42e87a479",
+      "timed_out": false,
+      "verify": {
+        "artifacts": [
+          {
+            "declared_sha256": "1a526f6e6f34d22cf5c2416cf81a96a955a344b3a222defa80d5c7c42e87a479",
+            "expected_sha256": "1a526f6e6f34d22cf5c2416cf81a96a955a344b3a222defa80d5c7c42e87a479",
+            "label": "source.sha256",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mctriton-dropout/runs/run_devdet/build/source.sha256"
+          },
+          {
+            "declared_sha256": "99fdde5de857f072dcf146022eef734955dd90a12b3a087012007ba7e2da3900",
+            "expected_sha256": "99fdde5de857f072dcf146022eef734955dd90a12b3a087012007ba7e2da3900",
+            "label": "binary.sha256",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mctriton-dropout/runs/run_devdet/build/binary.sha256"
+          },
+          {
+            "actual_sha256": "99fdde5de857f072dcf146022eef734955dd90a12b3a087012007ba7e2da3900",
+            "exists": true,
+            "expected_sha256": "99fdde5de857f072dcf146022eef734955dd90a12b3a087012007ba7e2da3900",
+            "label": "runner",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mctriton-dropout/runs/run_devdet/build/runner"
+          }
+        ],
+        "binary_sha256": "99fdde5de857f072dcf146022eef734955dd90a12b3a087012007ba7e2da3900",
+        "manifest": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mctriton-dropout/runs/run_devdet/build/manifest.json",
+        "manifest_sha256": "f71010a96756f9d495b05148adb7886683141343db937ee3767e452706763a68",
+        "observed_binary_sha256": "99fdde5de857f072dcf146022eef734955dd90a12b3a087012007ba7e2da3900",
+        "observed_source_sha256": "1a526f6e6f34d22cf5c2416cf81a96a955a344b3a222defa80d5c7c42e87a479",
+        "passed": true,
+        "problems": [],
+        "source_files": [
+          {
+            "actual_sha256": "c8487d65fe0867e723371d893d1e660a492fa08ab9957b23343ec741dbf879bf",
+            "exists": true,
+            "expected_sha256": "c8487d65fe0867e723371d893d1e660a492fa08ab9957b23343ec741dbf879bf",
+            "label": "src/runner.cu",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mctriton-dropout/src/runner.cu"
+          }
+        ],
+        "source_sha256": "1a526f6e6f34d22cf5c2416cf81a96a955a344b3a222defa80d5c7c42e87a479"
+      },
+      "verify_passed": true
+    },
+    {
+      "artifacts": [
+        {
+          "exists": true,
+          "expected_sha256": "1a526f6e6f34d22cf5c2416cf81a96a955a344b3a222defa80d5c7c42e87a479",
+          "matches": false,
+          "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mctriton-dropout/runs/run_devdet/build/source.sha256",
+          "sha256": "9d74203aa850d932e8c7378225667243e7807449dc990eb6e34564c9549ccfd9",
+          "size": 65
+        },
+        {
+          "exists": true,
+          "expected_sha256": "99fdde5de857f072dcf146022eef734955dd90a12b3a087012007ba7e2da3900",
+          "matches": false,
+          "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mctriton-dropout/runs/run_devdet/build/binary.sha256",
+          "sha256": "6ec48b60356f661f5b12515b4f523f1f8a8ab6eefba55aec903e5a1aab06c52f",
+          "size": 65
+        },
+        {
+          "exists": true,
+          "expected_sha256": "99fdde5de857f072dcf146022eef734955dd90a12b3a087012007ba7e2da3900",
+          "matches": true,
+          "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mctriton-dropout/runs/run_devdet/build/runner",
+          "sha256": "99fdde5de857f072dcf146022eef734955dd90a12b3a087012007ba7e2da3900",
+          "size": 87344
+        }
+      ],
+      "binary_sha256": "99fdde5de857f072dcf146022eef734955dd90a12b3a087012007ba7e2da3900",
+      "binary_size": 87344,
+      "command": [
+        "bash",
+        "scripts/build.sh",
+        "run_devdet"
+      ],
+      "duration_s": 3.319,
+      "exit_code": 0,
+      "label": "pair_03_first",
+      "log": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mctriton-dropout/runs/run_devdet/build_determinism/pair_03_first.log",
+      "manifest_sha256": "f71010a96756f9d495b05148adb7886683141343db937ee3767e452706763a68",
+      "problems": [
+        "artifact does not match: runs/run_devdet/build/source.sha256",
+        "artifact does not match: runs/run_devdet/build/binary.sha256"
+      ],
+      "source_sha256": "1a526f6e6f34d22cf5c2416cf81a96a955a344b3a222defa80d5c7c42e87a479",
+      "timed_out": false,
+      "verify": {
+        "artifacts": [
+          {
+            "declared_sha256": "1a526f6e6f34d22cf5c2416cf81a96a955a344b3a222defa80d5c7c42e87a479",
+            "expected_sha256": "1a526f6e6f34d22cf5c2416cf81a96a955a344b3a222defa80d5c7c42e87a479",
+            "label": "source.sha256",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mctriton-dropout/runs/run_devdet/build/source.sha256"
+          },
+          {
+            "declared_sha256": "99fdde5de857f072dcf146022eef734955dd90a12b3a087012007ba7e2da3900",
+            "expected_sha256": "99fdde5de857f072dcf146022eef734955dd90a12b3a087012007ba7e2da3900",
+            "label": "binary.sha256",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mctriton-dropout/runs/run_devdet/build/binary.sha256"
+          },
+          {
+            "actual_sha256": "99fdde5de857f072dcf146022eef734955dd90a12b3a087012007ba7e2da3900",
+            "exists": true,
+            "expected_sha256": "99fdde5de857f072dcf146022eef734955dd90a12b3a087012007ba7e2da3900",
+            "label": "runner",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mctriton-dropout/runs/run_devdet/build/runner"
+          }
+        ],
+        "binary_sha256": "99fdde5de857f072dcf146022eef734955dd90a12b3a087012007ba7e2da3900",
+        "manifest": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mctriton-dropout/runs/run_devdet/build/manifest.json",
+        "manifest_sha256": "f71010a96756f9d495b05148adb7886683141343db937ee3767e452706763a68",
+        "observed_binary_sha256": "99fdde5de857f072dcf146022eef734955dd90a12b3a087012007ba7e2da3900",
+        "observed_source_sha256": "1a526f6e6f34d22cf5c2416cf81a96a955a344b3a222defa80d5c7c42e87a479",
+        "passed": true,
+        "problems": [],
+        "source_files": [
+          {
+            "actual_sha256": "c8487d65fe0867e723371d893d1e660a492fa08ab9957b23343ec741dbf879bf",
+            "exists": true,
+            "expected_sha256": "c8487d65fe0867e723371d893d1e660a492fa08ab9957b23343ec741dbf879bf",
+            "label": "src/runner.cu",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mctriton-dropout/src/runner.cu"
+          }
+        ],
+        "source_sha256": "1a526f6e6f34d22cf5c2416cf81a96a955a344b3a222defa80d5c7c42e87a479"
+      },
+      "verify_passed": true
+    },
+    {
+      "artifacts": [
+        {
+          "exists": true,
+          "expected_sha256": "1a526f6e6f34d22cf5c2416cf81a96a955a344b3a222defa80d5c7c42e87a479",
+          "matches": false,
+          "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mctriton-dropout/runs/run_devdet/build/source.sha256",
+          "sha256": "9d74203aa850d932e8c7378225667243e7807449dc990eb6e34564c9549ccfd9",
+          "size": 65
+        },
+        {
+          "exists": true,
+          "expected_sha256": "99fdde5de857f072dcf146022eef734955dd90a12b3a087012007ba7e2da3900",
+          "matches": false,
+          "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mctriton-dropout/runs/run_devdet/build/binary.sha256",
+          "sha256": "6ec48b60356f661f5b12515b4f523f1f8a8ab6eefba55aec903e5a1aab06c52f",
+          "size": 65
+        },
+        {
+          "exists": true,
+          "expected_sha256": "99fdde5de857f072dcf146022eef734955dd90a12b3a087012007ba7e2da3900",
+          "matches": true,
+          "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mctriton-dropout/runs/run_devdet/build/runner",
+          "sha256": "99fdde5de857f072dcf146022eef734955dd90a12b3a087012007ba7e2da3900",
+          "size": 87344
+        }
+      ],
+      "binary_sha256": "99fdde5de857f072dcf146022eef734955dd90a12b3a087012007ba7e2da3900",
+      "binary_size": 87344,
+      "command": [
+        "bash",
+        "scripts/build.sh",
+        "run_devdet"
+      ],
+      "duration_s": 3.469,
+      "exit_code": 0,
+      "label": "pair_03_second",
+      "log": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mctriton-dropout/runs/run_devdet/build_determinism/pair_03_second.log",
+      "manifest_sha256": "f71010a96756f9d495b05148adb7886683141343db937ee3767e452706763a68",
+      "problems": [
+        "artifact does not match: runs/run_devdet/build/source.sha256",
+        "artifact does not match: runs/run_devdet/build/binary.sha256"
+      ],
+      "source_sha256": "1a526f6e6f34d22cf5c2416cf81a96a955a344b3a222defa80d5c7c42e87a479",
+      "timed_out": false,
+      "verify": {
+        "artifacts": [
+          {
+            "declared_sha256": "1a526f6e6f34d22cf5c2416cf81a96a955a344b3a222defa80d5c7c42e87a479",
+            "expected_sha256": "1a526f6e6f34d22cf5c2416cf81a96a955a344b3a222defa80d5c7c42e87a479",
+            "label": "source.sha256",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mctriton-dropout/runs/run_devdet/build/source.sha256"
+          },
+          {
+            "declared_sha256": "99fdde5de857f072dcf146022eef734955dd90a12b3a087012007ba7e2da3900",
+            "expected_sha256": "99fdde5de857f072dcf146022eef734955dd90a12b3a087012007ba7e2da3900",
+            "label": "binary.sha256",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mctriton-dropout/runs/run_devdet/build/binary.sha256"
+          },
+          {
+            "actual_sha256": "99fdde5de857f072dcf146022eef734955dd90a12b3a087012007ba7e2da3900",
+            "exists": true,
+            "expected_sha256": "99fdde5de857f072dcf146022eef734955dd90a12b3a087012007ba7e2da3900",
+            "label": "runner",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mctriton-dropout/runs/run_devdet/build/runner"
+          }
+        ],
+        "binary_sha256": "99fdde5de857f072dcf146022eef734955dd90a12b3a087012007ba7e2da3900",
+        "manifest": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mctriton-dropout/runs/run_devdet/build/manifest.json",
+        "manifest_sha256": "f71010a96756f9d495b05148adb7886683141343db937ee3767e452706763a68",
+        "observed_binary_sha256": "99fdde5de857f072dcf146022eef734955dd90a12b3a087012007ba7e2da3900",
+        "observed_source_sha256": "1a526f6e6f34d22cf5c2416cf81a96a955a344b3a222defa80d5c7c42e87a479",
+        "passed": true,
+        "problems": [],
+        "source_files": [
+          {
+            "actual_sha256": "c8487d65fe0867e723371d893d1e660a492fa08ab9957b23343ec741dbf879bf",
+            "exists": true,
+            "expected_sha256": "c8487d65fe0867e723371d893d1e660a492fa08ab9957b23343ec741dbf879bf",
+            "label": "src/runner.cu",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mctriton-dropout/src/runner.cu"
+          }
+        ],
+        "source_sha256": "1a526f6e6f34d22cf5c2416cf81a96a955a344b3a222defa80d5c7c42e87a479"
+      },
+      "verify_passed": true
+    },
+    {
+      "artifacts": [
+        {
+          "exists": true,
+          "expected_sha256": "1a526f6e6f34d22cf5c2416cf81a96a955a344b3a222defa80d5c7c42e87a479",
+          "matches": false,
+          "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mctriton-dropout/runs/run_devdet/build/source.sha256",
+          "sha256": "9d74203aa850d932e8c7378225667243e7807449dc990eb6e34564c9549ccfd9",
+          "size": 65
+        },
+        {
+          "exists": true,
+          "expected_sha256": "99fdde5de857f072dcf146022eef734955dd90a12b3a087012007ba7e2da3900",
+          "matches": false,
+          "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mctriton-dropout/runs/run_devdet/build/binary.sha256",
+          "sha256": "6ec48b60356f661f5b12515b4f523f1f8a8ab6eefba55aec903e5a1aab06c52f",
+          "size": 65
+        },
+        {
+          "exists": true,
+          "expected_sha256": "99fdde5de857f072dcf146022eef734955dd90a12b3a087012007ba7e2da3900",
+          "matches": true,
+          "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mctriton-dropout/runs/run_devdet/build/runner",
+          "sha256": "99fdde5de857f072dcf146022eef734955dd90a12b3a087012007ba7e2da3900",
+          "size": 87344
+        }
+      ],
+      "binary_sha256": "99fdde5de857f072dcf146022eef734955dd90a12b3a087012007ba7e2da3900",
+      "binary_size": 87344,
+      "command": [
+        "bash",
+        "scripts/build.sh",
+        "run_devdet"
+      ],
+      "duration_s": 3.269,
+      "exit_code": 0,
+      "label": "pair_04_first",
+      "log": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mctriton-dropout/runs/run_devdet/build_determinism/pair_04_first.log",
+      "manifest_sha256": "f71010a96756f9d495b05148adb7886683141343db937ee3767e452706763a68",
+      "problems": [
+        "artifact does not match: runs/run_devdet/build/source.sha256",
+        "artifact does not match: runs/run_devdet/build/binary.sha256"
+      ],
+      "source_sha256": "1a526f6e6f34d22cf5c2416cf81a96a955a344b3a222defa80d5c7c42e87a479",
+      "timed_out": false,
+      "verify": {
+        "artifacts": [
+          {
+            "declared_sha256": "1a526f6e6f34d22cf5c2416cf81a96a955a344b3a222defa80d5c7c42e87a479",
+            "expected_sha256": "1a526f6e6f34d22cf5c2416cf81a96a955a344b3a222defa80d5c7c42e87a479",
+            "label": "source.sha256",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mctriton-dropout/runs/run_devdet/build/source.sha256"
+          },
+          {
+            "declared_sha256": "99fdde5de857f072dcf146022eef734955dd90a12b3a087012007ba7e2da3900",
+            "expected_sha256": "99fdde5de857f072dcf146022eef734955dd90a12b3a087012007ba7e2da3900",
+            "label": "binary.sha256",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mctriton-dropout/runs/run_devdet/build/binary.sha256"
+          },
+          {
+            "actual_sha256": "99fdde5de857f072dcf146022eef734955dd90a12b3a087012007ba7e2da3900",
+            "exists": true,
+            "expected_sha256": "99fdde5de857f072dcf146022eef734955dd90a12b3a087012007ba7e2da3900",
+            "label": "runner",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mctriton-dropout/runs/run_devdet/build/runner"
+          }
+        ],
+        "binary_sha256": "99fdde5de857f072dcf146022eef734955dd90a12b3a087012007ba7e2da3900",
+        "manifest": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mctriton-dropout/runs/run_devdet/build/manifest.json",
+        "manifest_sha256": "f71010a96756f9d495b05148adb7886683141343db937ee3767e452706763a68",
+        "observed_binary_sha256": "99fdde5de857f072dcf146022eef734955dd90a12b3a087012007ba7e2da3900",
+        "observed_source_sha256": "1a526f6e6f34d22cf5c2416cf81a96a955a344b3a222defa80d5c7c42e87a479",
+        "passed": true,
+        "problems": [],
+        "source_files": [
+          {
+            "actual_sha256": "c8487d65fe0867e723371d893d1e660a492fa08ab9957b23343ec741dbf879bf",
+            "exists": true,
+            "expected_sha256": "c8487d65fe0867e723371d893d1e660a492fa08ab9957b23343ec741dbf879bf",
+            "label": "src/runner.cu",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mctriton-dropout/src/runner.cu"
+          }
+        ],
+        "source_sha256": "1a526f6e6f34d22cf5c2416cf81a96a955a344b3a222defa80d5c7c42e87a479"
+      },
+      "verify_passed": true
+    },
+    {
+      "artifacts": [
+        {
+          "exists": true,
+          "expected_sha256": "1a526f6e6f34d22cf5c2416cf81a96a955a344b3a222defa80d5c7c42e87a479",
+          "matches": false,
+          "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mctriton-dropout/runs/run_devdet/build/source.sha256",
+          "sha256": "9d74203aa850d932e8c7378225667243e7807449dc990eb6e34564c9549ccfd9",
+          "size": 65
+        },
+        {
+          "exists": true,
+          "expected_sha256": "99fdde5de857f072dcf146022eef734955dd90a12b3a087012007ba7e2da3900",
+          "matches": false,
+          "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mctriton-dropout/runs/run_devdet/build/binary.sha256",
+          "sha256": "6ec48b60356f661f5b12515b4f523f1f8a8ab6eefba55aec903e5a1aab06c52f",
+          "size": 65
+        },
+        {
+          "exists": true,
+          "expected_sha256": "99fdde5de857f072dcf146022eef734955dd90a12b3a087012007ba7e2da3900",
+          "matches": true,
+          "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mctriton-dropout/runs/run_devdet/build/runner",
+          "sha256": "99fdde5de857f072dcf146022eef734955dd90a12b3a087012007ba7e2da3900",
+          "size": 87344
+        }
+      ],
+      "binary_sha256": "99fdde5de857f072dcf146022eef734955dd90a12b3a087012007ba7e2da3900",
+      "binary_size": 87344,
+      "command": [
+        "bash",
+        "scripts/build.sh",
+        "run_devdet"
+      ],
+      "duration_s": 3.22,
+      "exit_code": 0,
+      "label": "pair_04_second",
+      "log": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mctriton-dropout/runs/run_devdet/build_determinism/pair_04_second.log",
+      "manifest_sha256": "f71010a96756f9d495b05148adb7886683141343db937ee3767e452706763a68",
+      "problems": [
+        "artifact does not match: runs/run_devdet/build/source.sha256",
+        "artifact does not match: runs/run_devdet/build/binary.sha256"
+      ],
+      "source_sha256": "1a526f6e6f34d22cf5c2416cf81a96a955a344b3a222defa80d5c7c42e87a479",
+      "timed_out": false,
+      "verify": {
+        "artifacts": [
+          {
+            "declared_sha256": "1a526f6e6f34d22cf5c2416cf81a96a955a344b3a222defa80d5c7c42e87a479",
+            "expected_sha256": "1a526f6e6f34d22cf5c2416cf81a96a955a344b3a222defa80d5c7c42e87a479",
+            "label": "source.sha256",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mctriton-dropout/runs/run_devdet/build/source.sha256"
+          },
+          {
+            "declared_sha256": "99fdde5de857f072dcf146022eef734955dd90a12b3a087012007ba7e2da3900",
+            "expected_sha256": "99fdde5de857f072dcf146022eef734955dd90a12b3a087012007ba7e2da3900",
+            "label": "binary.sha256",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mctriton-dropout/runs/run_devdet/build/binary.sha256"
+          },
+          {
+            "actual_sha256": "99fdde5de857f072dcf146022eef734955dd90a12b3a087012007ba7e2da3900",
+            "exists": true,
+            "expected_sha256": "99fdde5de857f072dcf146022eef734955dd90a12b3a087012007ba7e2da3900",
+            "label": "runner",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mctriton-dropout/runs/run_devdet/build/runner"
+          }
+        ],
+        "binary_sha256": "99fdde5de857f072dcf146022eef734955dd90a12b3a087012007ba7e2da3900",
+        "manifest": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mctriton-dropout/runs/run_devdet/build/manifest.json",
+        "manifest_sha256": "f71010a96756f9d495b05148adb7886683141343db937ee3767e452706763a68",
+        "observed_binary_sha256": "99fdde5de857f072dcf146022eef734955dd90a12b3a087012007ba7e2da3900",
+        "observed_source_sha256": "1a526f6e6f34d22cf5c2416cf81a96a955a344b3a222defa80d5c7c42e87a479",
+        "passed": true,
+        "problems": [],
+        "source_files": [
+          {
+            "actual_sha256": "c8487d65fe0867e723371d893d1e660a492fa08ab9957b23343ec741dbf879bf",
+            "exists": true,
+            "expected_sha256": "c8487d65fe0867e723371d893d1e660a492fa08ab9957b23343ec741dbf879bf",
+            "label": "src/runner.cu",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mctriton-dropout/src/runner.cu"
+          }
+        ],
+        "source_sha256": "1a526f6e6f34d22cf5c2416cf81a96a955a344b3a222defa80d5c7c42e87a479"
+      },
+      "verify_passed": true
+    }
+  ],
+  "command": [
+    "bash",
+    "scripts/build.sh",
+    "run_devdet"
+  ],
+  "comparison": {
+    "binary_equal": true,
+    "size_equal": true,
+    "source_equal": true
+  },
+  "compiler": {
+    "found": true,
+    "name": "cucc",
+    "path": "/opt/maca-3.8.2/tools/cu-bridge/bin/cucc",
+    "problems": [],
+    "sha256": "b589e8c42532401aa363ef288ca056a9aad555b29f7370997a416372c4cac7fe",
+    "version": "mxcc version 1.0.0 (890c70f3aa)",
+    "version_output": "mxcc version 1.0.0 (890c70f3aa)\nTarget: x86_64-unknown-linux-gnu\nThread model: posix\nInstalledDir: /opt/maca-3.8.2/mxgpu_llvm/bin"
+  },
+  "created_at": "2026-12-06T04:41:05.406567+00:00",
+  "log_dir": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mctriton-dropout/runs/run_devdet/build_determinism",
+  "manifest": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mctriton-dropout/runs/run_devdet/build/manifest.json",
+  "mode": "clean",
+  "pair_results": [
+    {
+      "binary_sha256": [
+        "99fdde5de857f072dcf146022eef734955dd90a12b3a087012007ba7e2da3900",
+        "99fdde5de857f072dcf146022eef734955dd90a12b3a087012007ba7e2da3900"
+      ],
+      "binary_size": [
+        87344,
+        87344
+      ],
+      "builds": [
+        "pair_01_first",
+        "pair_01_second"
+      ],
+      "comparison": {
+        "binary_equal": true,
+        "size_equal": true,
+        "source_equal": true
+      },
+      "equal": true,
+      "pair": 1,
+      "source_sha256": [
+        "1a526f6e6f34d22cf5c2416cf81a96a955a344b3a222defa80d5c7c42e87a479",
+        "1a526f6e6f34d22cf5c2416cf81a96a955a344b3a222defa80d5c7c42e87a479"
+      ]
+    },
+    {
+      "binary_sha256": [
+        "99fdde5de857f072dcf146022eef734955dd90a12b3a087012007ba7e2da3900",
+        "99fdde5de857f072dcf146022eef734955dd90a12b3a087012007ba7e2da3900"
+      ],
+      "binary_size": [
+        87344,
+        87344
+      ],
+      "builds": [
+        "pair_02_first",
+        "pair_02_second"
+      ],
+      "comparison": {
+        "binary_equal": true,
+        "size_equal": true,
+        "source_equal": true
+      },
+      "equal": true,
+      "pair": 2,
+      "source_sha256": [
+        "1a526f6e6f34d22cf5c2416cf81a96a955a344b3a222defa80d5c7c42e87a479",
+        "1a526f6e6f34d22cf5c2416cf81a96a955a344b3a222defa80d5c7c42e87a479"
+      ]
+    },
+    {
+      "binary_sha256": [
+        "99fdde5de857f072dcf146022eef734955dd90a12b3a087012007ba7e2da3900",
+        "99fdde5de857f072dcf146022eef734955dd90a12b3a087012007ba7e2da3900"
+      ],
+      "binary_size": [
+        87344,
+        87344
+      ],
+      "builds": [
+        "pair_03_first",
+        "pair_03_second"
+      ],
+      "comparison": {
+        "binary_equal": true,
+        "size_equal": true,
+        "source_equal": true
+      },
+      "equal": true,
+      "pair": 3,
+      "source_sha256": [
+        "1a526f6e6f34d22cf5c2416cf81a96a955a344b3a222defa80d5c7c42e87a479",
+        "1a526f6e6f34d22cf5c2416cf81a96a955a344b3a222defa80d5c7c42e87a479"
+      ]
+    },
+    {
+      "binary_sha256": [
+        "99fdde5de857f072dcf146022eef734955dd90a12b3a087012007ba7e2da3900",
+        "99fdde5de857f072dcf146022eef734955dd90a12b3a087012007ba7e2da3900"
+      ],
+      "binary_size": [
+        87344,
+        87344
+      ],
+      "builds": [
+        "pair_04_first",
+        "pair_04_second"
+      ],
+      "comparison": {
+        "binary_equal": true,
+        "size_equal": true,
+        "source_equal": true
+      },
+      "equal": true,
+      "pair": 4,
+      "source_sha256": [
+        "1a526f6e6f34d22cf5c2416cf81a96a955a344b3a222defa80d5c7c42e87a479",
+        "1a526f6e6f34d22cf5c2416cf81a96a955a344b3a222defa80d5c7c42e87a479"
+      ]
+    }
+  ],
+  "passed": true,
+  "problems": [],
+  "restore_problems": [],
+  "retry_policy": {
+    "identity_check": "pre_post",
+    "max_attempts": 16
+  },
+  "sampling": {
+    "confidence": "sampled",
+    "escalation": "conflict_marks_nondeterministic",
+    "min_pairs": 4,
+    "pairs_completed": 4,
+    "pairs_requested": 4
+  },
+  "schema": "kda-build-determinism/2",
+  "snapshot_restored": true,
+  "state": "deterministic",
+  "workspace": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mctriton-dropout"
+}

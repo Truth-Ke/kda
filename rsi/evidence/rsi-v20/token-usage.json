@@ -1,0 +1,76 @@
+{
+  "campaign_id": "rsi-v20-continuous",
+  "tokens": "not_instrumented",
+  "note": "per-stage agent tokens are not instrumented in this harness; the stage attempts and their records are recorded instead",
+  "ledgers": {
+    "bsparse": {
+      "records": 7,
+      "formal": 7,
+      "stages": [
+        "benchmark",
+        "build",
+        "duel",
+        "validate"
+      ]
+    },
+    "flashattn": {
+      "records": 7,
+      "formal": 7,
+      "stages": [
+        "benchmark",
+        "build",
+        "duel",
+        "validate"
+      ]
+    },
+    "mcoplib": {
+      "records": 7,
+      "formal": 7,
+      "stages": [
+        "benchmark",
+        "build",
+        "duel",
+        "validate"
+      ]
+    },
+    "mctlass": {
+      "records": 15,
+      "formal": 15,
+      "stages": [
+        "benchmark",
+        "build",
+        "duel",
+        "validate"
+      ]
+    },
+    "minp": {
+      "records": 7,
+      "formal": 7,
+      "stages": [
+        "benchmark",
+        "build",
+        "duel",
+        "validate"
+      ]
+    },
+    "transpose": {
+      "records": 3,
+      "formal": 3,
+      "stages": [
+        "benchmark",
+        "build",
+        "validate"
+      ]
+    },
+    "vllm": {
+      "records": 7,
+      "formal": 7,
+      "stages": [
+        "benchmark",
+        "build",
+        "duel",
+        "validate"
+      ]
+    }
+  }
+}

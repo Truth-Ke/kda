@@ -1,0 +1,14 @@
+{
+  "schema": "kda.experiment_ledger_check/1",
+  "experiments": "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/campaign-v20/experiments.jsonl",
+  "diagnosis": null,
+  "outcomes": {
+    "total": 3,
+    "supported": 0,
+    "refuted": 2,
+    "inconclusive": 1
+  },
+  "check": "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/campaign-v20/experiments_check.json",
+  "passed": true,
+  "problems": []
+}

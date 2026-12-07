@@ -1,0 +1,4 @@
+  File "<stdin>", line 6
+    print(print(",".join(
+         ^
+SyntaxError: '(' was never closed

@@ -1,0 +1,16 @@
+{
+  "campaign": "campaign.yaml",
+  "campaign_id": "rsi-v24-continuous",
+  "manifest_sha256": "6937ef34725fdb4f4ef6ce3913dd375394e7b8e6e30199539c69631477fb1118",
+  "split_sha256": "79d0c9e3f798f082c9c9d4151f1313d4e2999f159144baf7b9398af78112ef6b",
+  "role": "test",
+  "workloads": [
+    "large",
+    "main",
+    "odd",
+    "tall",
+    "wide"
+  ],
+  "passed": true,
+  "problems": []
+}

@@ -1,0 +1,117 @@
+{
+  "campaign_id": "rsi-v23-continuous",
+  "campaign_dir": "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/campaign-v23",
+  "manifest_path": "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/campaign-v23/campaign.yaml",
+  "manifest_sha256": "752b9b36cb28cdd5aa7560e2ebcc5864d2eb18ed0ca6cd55a2848077f35716cf",
+  "records": {
+    "campaign-preflight.json": "eb0ea52465e873218759c78862d80eda22c195c41f15ab5b389872d0d9d4ffab",
+    "campaign-freeze.json": "e4564eb491b3001849767dd63d925233561ef0ab688f2735d3157da210618a7f",
+    "campaign-lineage.json": "1b83ed6e37ae6c6781a84e96bc0ba9dcaf5d06f6a2514496dc2e315b8f8eb339",
+    "selection.json": "2597ba0a4e2f66fc0100024dc4c828ae62838a6ecd6876c20ca7652bcc03cab1",
+    "test-decision.json": "e514a1717c0cb6b12849cba134ff2d3965b3a24dfe84085bdc250fc4e75aedb2",
+    "verification.json": "0cc18ac3ef77c31597a4d482fd817d8b33bfdc8c5415bb0040f478883c70a636",
+    "experiments.jsonl": "2fed0466afa6327d2e5214b3bfaea3688499a5209d4a8923aaf280517f74ef33",
+    "experiments_check.json": "b260053db093c862741ca47731cd47d4ac33717c71fd448ad033e1440729e1f7",
+    "issues.jsonl": "a533bb20d50fe2cc3f0523442a3ced6aae9686321210335f74dcf62d9f2d3148",
+    "decisions.jsonl": "64a0087665b7fa150fba153163e96f4869ebe2d87d7fe8fea9f42d7a4276a6df",
+    "experience.jsonl": "039424023bd0029d3facef8b97bcdd58e2e6b6c9a3b2f8c361e4950bc88d18b4",
+    "stage-log.jsonl": "bc82249664718ac6bd70d8f343c8615cb7c455a22c23671ffd15c340e09b33d0"
+  },
+  "checks": {
+    "freeze": {
+      "passed": true,
+      "problems": []
+    },
+    "preflight": {
+      "passed": true,
+      "problems": []
+    },
+    "lineage": {
+      "passed": true,
+      "problems": []
+    },
+    "selection": {
+      "passed": true,
+      "problems": []
+    },
+    "test_decision": {
+      "passed": true,
+      "problems": []
+    },
+    "verification": {
+      "passed": true,
+      "problems": []
+    },
+    "experiments": {
+      "passed": true,
+      "problems": []
+    },
+    "experience": {
+      "passed": true,
+      "problems": []
+    },
+    "stage_log": {
+      "passed": true,
+      "problems": []
+    },
+    "freeze_checks": {
+      "passed": true,
+      "problems": []
+    }
+  },
+  "stage_log": {
+    "path": "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/campaign-v23/stage-log.jsonl",
+    "sha256": "bc82249664718ac6bd70d8f343c8615cb7c455a22c23671ffd15c340e09b33d0",
+    "records": 88,
+    "ledgers": [
+      {
+        "name": "bsparse.jsonl",
+        "sha256": "72b06fc103138d7d45cfaa59c91782f85de0d7cdea4fd221df7783f6ee468848"
+      },
+      {
+        "name": "flashattn.jsonl",
+        "sha256": "9c150f1491ce5679823122ff8a842fcacb5f9f79a96905cfc76037854fd7c237"
+      },
+      {
+        "name": "gpubenchmark.jsonl",
+        "sha256": "37231e6c758f3f211932ced33d3f2ba1dfe2fab51c84dde191651256af6432a3"
+      },
+      {
+        "name": "mcoplib.jsonl",
+        "sha256": "33f890deb3d9ba3790374b6c273253bd67974790b4a4c4041c6c07daf91d5797"
+      },
+      {
+        "name": "mctlass.jsonl",
+        "sha256": "dad90ac3cb2af2cc2926dc4b1c16318c5c2b0017932edfb980e968efe76c11a5"
+      },
+      {
+        "name": "minp.jsonl",
+        "sha256": "6d2e69b507b8381e1758a8c6ab7339ae933299d3d5fd0bbc04d1ed4674223980"
+      },
+      {
+        "name": "tilelang.jsonl",
+        "sha256": "a8691392c31bed7ca6d748c51b2c8aefa85f8a467b2565ea8d43722eb505b378"
+      },
+      {
+        "name": "transpose.jsonl",
+        "sha256": "01624b91983151f9846ee996ae3bc1e411ff70f71bbe89d3315c889b6158d468"
+      },
+      {
+        "name": "vllm.jsonl",
+        "sha256": "95ff9184448ecae7d2a1cfe3b8e6fd481d5281ba8718c67cf3698e27a66e6bea"
+      }
+    ],
+    "formal_stages": 88,
+    "passed": true
+  },
+  "freeze_checks": {
+    "path": "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/campaign-v23/freeze-checks.jsonl",
+    "sha256": "86d4e9b640b972bc3d17579f1adea66d309929e37653ea8b448a4e4154bc34d6",
+    "records": 89,
+    "files": 89,
+    "passed": true
+  },
+  "passed": true,
+  "problems": [],
+  "checked_at": "2026-12-06T08:27:01.224142+00:00"
+}

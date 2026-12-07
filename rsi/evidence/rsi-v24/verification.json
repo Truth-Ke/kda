@@ -1,0 +1,1019 @@
+{
+  "campaign_id": "rsi-v24-continuous",
+  "manifest_sha256": "6937ef34725fdb4f4ef6ce3913dd375394e7b8e6e30199539c69631477fb1118",
+  "freeze_sha256": "e634f99a8b511bccdce00a5d262bdba8a81bd7aa37527d5e63391d264dd878bf",
+  "preflight_sha256": "0f8f246f0cb5518c55870af066078978e9af52202ad7064ccc808e5a5296468c",
+  "lineage_sha256": "e4d73fac7aee87a6806f9882138fbe26c2d5c62a1584a0fc927ddc60a3da9696",
+  "selection_sha256": "683e52099f03a39a74149c7b256ea1136a76dc02efea331c5e1e0cefc89b660e",
+  "test_decision_sha256": "6ce1ec11a5cd48240ccf5541a6df38a87ed2f7a81cdc6c8061c88dc84d938662",
+  "checks": {
+    "freeze": {
+      "passed": true,
+      "detail": []
+    },
+    "preflight_sha256": {
+      "passed": true,
+      "detail": null
+    },
+    "preflight_manifest": {
+      "passed": true,
+      "detail": null
+    },
+    "preflight_split": {
+      "passed": true,
+      "detail": null
+    },
+    "lineage_evidence": {
+      "passed": true,
+      "detail": []
+    },
+    "selection_lineage": {
+      "passed": true,
+      "detail": []
+    },
+    "test_decision": {
+      "passed": true,
+      "detail": []
+    },
+    "transfer_diagnosis_predicate": {
+      "passed": true,
+      "detail": []
+    },
+    "paired_items": {
+      "passed": true,
+      "detail": 84
+    },
+    "eight_measured_families": {
+      "passed": true,
+      "detail": [
+        "flashattn-layer-norm",
+        "mcflashinfer-block-sparse-offsets",
+        "mcoplib",
+        "mctlass",
+        "tilekernels-batched-transpose",
+        "tilelang-topk",
+        "tileops-min-p-mask",
+        "vllm-silu-and-mul"
+      ]
+    },
+    "nine_packages": {
+      "passed": true,
+      "detail": null
+    },
+    "test_one_family": {
+      "passed": true,
+      "detail": [
+        "maca-samples-vector-add"
+      ]
+    },
+    "build_guards": {
+      "passed": true,
+      "detail": [
+        {
+          "package_id": "mctlass-dense-gemm-v14",
+          "run_id": "run_001",
+          "replay": {
+            "mode": "not_required",
+            "reason": "the determinism probe classified the toolchain nondeterministic; the pre/post identity check is kept and the build retries to the frozen lineage binary"
+          },
+          "determinism": "nondeterministic",
+          "sampling": {
+            "confidence": "conflict",
+            "escalation": "conflict_marks_nondeterministic",
+            "min_pairs": 4,
+            "pairs_completed": 2,
+            "pairs_requested": 8
+          },
+          "determinism_retry": {
+            "identity_check": "pre_post",
+            "max_attempts": 16
+          },
+          "phases": [
+            "post",
+            "pre"
+          ],
+          "passed": true
+        },
+        {
+          "package_id": "mctlass-dense-gemm-v14",
+          "run_id": "run_002",
+          "replay": {
+            "mode": "not_required",
+            "reason": "the determinism probe classified the toolchain nondeterministic; the pre/post identity check is kept and the build retries to the frozen lineage binary"
+          },
+          "determinism": "nondeterministic",
+          "sampling": {
+            "confidence": "conflict",
+            "escalation": "conflict_marks_nondeterministic",
+            "min_pairs": 4,
+            "pairs_completed": 2,
+            "pairs_requested": 8
+          },
+          "determinism_retry": {
+            "identity_check": "pre_post",
+            "max_attempts": 16
+          },
+          "phases": [
+            "post",
+            "pre"
+          ],
+          "passed": true
+        },
+        {
+          "package_id": "mcoplib-moe-gate-v14",
+          "run_id": "run_001",
+          "replay": {
+            "mode": "required",
+            "reason": null
+          },
+          "determinism": "deterministic",
+          "sampling": {
+            "confidence": "sampled",
+            "escalation": "conflict_marks_nondeterministic",
+            "min_pairs": 4,
+            "pairs_completed": 4,
+            "pairs_requested": 4
+          },
+          "determinism_retry": {
+            "identity_check": "pre_post",
+            "max_attempts": 16
+          },
+          "phases": [
+            "post",
+            "pre",
+            "rebuild"
+          ],
+          "passed": true
+        },
+        {
+          "package_id": "mcoplib-moe-gate-v14",
+          "run_id": "run_003",
+          "replay": {
+            "mode": "required",
+            "reason": null
+          },
+          "determinism": "deterministic",
+          "sampling": {
+            "confidence": "sampled",
+            "escalation": "conflict_marks_nondeterministic",
+            "min_pairs": 4,
+            "pairs_completed": 4,
+            "pairs_requested": 4
+          },
+          "determinism_retry": {
+            "identity_check": "pre_post",
+            "max_attempts": 16
+          },
+          "phases": [
+            "post",
+            "pre",
+            "rebuild"
+          ],
+          "passed": true
+        },
+        {
+          "package_id": "mcflashinfer-block-sparse-offsets-v17",
+          "run_id": "run_001",
+          "replay": {
+            "mode": "required",
+            "reason": null
+          },
+          "determinism": "deterministic",
+          "sampling": {
+            "confidence": "sampled",
+            "escalation": "conflict_marks_nondeterministic",
+            "min_pairs": 4,
+            "pairs_completed": 4,
+            "pairs_requested": 4
+          },
+          "determinism_retry": {
+            "identity_check": "pre_post",
+            "max_attempts": 16
+          },
+          "phases": [
+            "post",
+            "pre",
+            "rebuild"
+          ],
+          "passed": true
+        },
+        {
+          "package_id": "mcflashinfer-block-sparse-offsets-v17",
+          "run_id": "run_002",
+          "replay": {
+            "mode": "required",
+            "reason": null
+          },
+          "determinism": "deterministic",
+          "sampling": {
+            "confidence": "sampled",
+            "escalation": "conflict_marks_nondeterministic",
+            "min_pairs": 4,
+            "pairs_completed": 4,
+            "pairs_requested": 4
+          },
+          "determinism_retry": {
+            "identity_check": "pre_post",
+            "max_attempts": 16
+          },
+          "phases": [
+            "post",
+            "pre",
+            "rebuild"
+          ],
+          "passed": true
+        },
+        {
+          "package_id": "tileops-min-p-mask-v19",
+          "run_id": "run_001",
+          "replay": {
+            "mode": "required",
+            "reason": null
+          },
+          "determinism": "deterministic",
+          "sampling": {
+            "confidence": "sampled",
+            "escalation": "conflict_marks_nondeterministic",
+            "min_pairs": 4,
+            "pairs_completed": 4,
+            "pairs_requested": 4
+          },
+          "determinism_retry": {
+            "identity_check": "pre_post",
+            "max_attempts": 16
+          },
+          "phases": [
+            "post",
+            "pre",
+            "rebuild"
+          ],
+          "passed": true
+        },
+        {
+          "package_id": "tileops-min-p-mask-v19",
+          "run_id": "run_002",
+          "replay": {
+            "mode": "required",
+            "reason": null
+          },
+          "determinism": "deterministic",
+          "sampling": {
+            "confidence": "sampled",
+            "escalation": "conflict_marks_nondeterministic",
+            "min_pairs": 4,
+            "pairs_completed": 4,
+            "pairs_requested": 4
+          },
+          "determinism_retry": {
+            "identity_check": "pre_post",
+            "max_attempts": 16
+          },
+          "phases": [
+            "post",
+            "pre",
+            "rebuild"
+          ],
+          "passed": true
+        },
+        {
+          "package_id": "flashattn-layer-norm-v19",
+          "run_id": "run_001",
+          "replay": {
+            "mode": "required",
+            "reason": null
+          },
+          "determinism": "deterministic",
+          "sampling": {
+            "confidence": "sampled",
+            "escalation": "conflict_marks_nondeterministic",
+            "min_pairs": 4,
+            "pairs_completed": 4,
+            "pairs_requested": 4
+          },
+          "determinism_retry": {
+            "identity_check": "pre_post",
+            "max_attempts": 16
+          },
+          "phases": [
+            "post",
+            "pre",
+            "rebuild"
+          ],
+          "passed": true
+        },
+        {
+          "package_id": "flashattn-layer-norm-v19",
+          "run_id": "run_002",
+          "replay": {
+            "mode": "required",
+            "reason": null
+          },
+          "determinism": "deterministic",
+          "sampling": {
+            "confidence": "sampled",
+            "escalation": "conflict_marks_nondeterministic",
+            "min_pairs": 4,
+            "pairs_completed": 4,
+            "pairs_requested": 4
+          },
+          "determinism_retry": {
+            "identity_check": "pre_post",
+            "max_attempts": 16
+          },
+          "phases": [
+            "post",
+            "pre",
+            "rebuild"
+          ],
+          "passed": true
+        },
+        {
+          "package_id": "vllm-silu-and-mul-v20",
+          "run_id": "run_001",
+          "replay": {
+            "mode": "required",
+            "reason": null
+          },
+          "determinism": "deterministic",
+          "sampling": {
+            "confidence": "sampled",
+            "escalation": "conflict_marks_nondeterministic",
+            "min_pairs": 4,
+            "pairs_completed": 4,
+            "pairs_requested": 4
+          },
+          "determinism_retry": {
+            "identity_check": "pre_post",
+            "max_attempts": 16
+          },
+          "phases": [
+            "post",
+            "pre",
+            "rebuild"
+          ],
+          "passed": true
+        },
+        {
+          "package_id": "vllm-silu-and-mul-v20",
+          "run_id": "run_002",
+          "replay": {
+            "mode": "required",
+            "reason": null
+          },
+          "determinism": "deterministic",
+          "sampling": {
+            "confidence": "sampled",
+            "escalation": "conflict_marks_nondeterministic",
+            "min_pairs": 4,
+            "pairs_completed": 4,
+            "pairs_requested": 4
+          },
+          "determinism_retry": {
+            "identity_check": "pre_post",
+            "max_attempts": 16
+          },
+          "phases": [
+            "post",
+            "pre",
+            "rebuild"
+          ],
+          "passed": true
+        },
+        {
+          "package_id": "tilekernels-batched-transpose-v21",
+          "run_id": "run_001",
+          "replay": {
+            "mode": "required",
+            "reason": null
+          },
+          "determinism": "deterministic",
+          "sampling": {
+            "confidence": "sampled",
+            "escalation": "conflict_marks_nondeterministic",
+            "min_pairs": 4,
+            "pairs_completed": 4,
+            "pairs_requested": 4
+          },
+          "determinism_retry": {
+            "identity_check": "pre_post",
+            "max_attempts": 16
+          },
+          "phases": [
+            "post",
+            "pre",
+            "rebuild"
+          ],
+          "passed": true
+        },
+        {
+          "package_id": "tilekernels-batched-transpose-v21",
+          "run_id": "run_002",
+          "replay": {
+            "mode": "required",
+            "reason": null
+          },
+          "determinism": "deterministic",
+          "sampling": {
+            "confidence": "sampled",
+            "escalation": "conflict_marks_nondeterministic",
+            "min_pairs": 4,
+            "pairs_completed": 4,
+            "pairs_requested": 4
+          },
+          "determinism_retry": {
+            "identity_check": "pre_post",
+            "max_attempts": 16
+          },
+          "phases": [
+            "post",
+            "pre",
+            "rebuild"
+          ],
+          "passed": true
+        },
+        {
+          "package_id": "tilelang-topk-v22",
+          "run_id": "run_001",
+          "replay": {
+            "mode": "required",
+            "reason": null
+          },
+          "determinism": "deterministic",
+          "sampling": {
+            "confidence": "sampled",
+            "escalation": "conflict_marks_nondeterministic",
+            "min_pairs": 4,
+            "pairs_completed": 4,
+            "pairs_requested": 4
+          },
+          "determinism_retry": {
+            "identity_check": "pre_post",
+            "max_attempts": 16
+          },
+          "phases": [
+            "post",
+            "pre",
+            "rebuild"
+          ],
+          "passed": true
+        },
+        {
+          "package_id": "tilelang-topk-v22",
+          "run_id": "run_002",
+          "replay": {
+            "mode": "required",
+            "reason": null
+          },
+          "determinism": "deterministic",
+          "sampling": {
+            "confidence": "sampled",
+            "escalation": "conflict_marks_nondeterministic",
+            "min_pairs": 4,
+            "pairs_completed": 4,
+            "pairs_requested": 4
+          },
+          "determinism_retry": {
+            "identity_check": "pre_post",
+            "max_attempts": 16
+          },
+          "phases": [
+            "post",
+            "pre",
+            "rebuild"
+          ],
+          "passed": true
+        }
+      ]
+    },
+    "duels": {
+      "passed": true,
+      "detail": [
+        {
+          "package_id": "mctlass-dense-gemm-v14",
+          "duel": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v24/mctlass-dense-gemm/runs/run_004/duel.json",
+          "decision": "candidate",
+          "selected": "candidate_001",
+          "problems": [],
+          "passed": true
+        },
+        {
+          "package_id": "mcoplib-moe-gate-v14",
+          "duel": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v24/mcoplib-moe-gate/runs/run_005/duel.json",
+          "decision": "candidate",
+          "selected": "candidate_002",
+          "problems": [],
+          "passed": true
+        },
+        {
+          "package_id": "mcflashinfer-block-sparse-offsets-v17",
+          "duel": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v24/mcflashinfer-block-sparse-offsets/runs/run_003/duel.json",
+          "decision": "candidate",
+          "selected": "candidate_002",
+          "problems": [],
+          "passed": true
+        },
+        {
+          "package_id": "tileops-min-p-mask-v19",
+          "duel": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v24/tileops-min-p-mask/runs/run_006/duel.json",
+          "decision": "candidate",
+          "selected": "candidate_002",
+          "problems": [],
+          "passed": true
+        },
+        {
+          "package_id": "flashattn-layer-norm-v19",
+          "duel": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v24/flashattn-layer-norm/runs/run_007/duel.json",
+          "decision": "incumbent",
+          "selected": "candidate_001",
+          "problems": [],
+          "passed": true
+        },
+        {
+          "package_id": "vllm-silu-and-mul-v20",
+          "duel": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v24/vllm-silu-and-mul/runs/run_008/duel.json",
+          "decision": "incumbent",
+          "selected": "candidate_001",
+          "problems": [],
+          "passed": true
+        },
+        {
+          "package_id": "tilekernels-batched-transpose-v21",
+          "duel": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v24/tilekernels-batched-transpose/runs/run_009/duel.json",
+          "decision": "candidate",
+          "selected": "candidate_002",
+          "problems": [],
+          "passed": true
+        },
+        {
+          "package_id": "tilelang-topk-v22",
+          "duel": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v24/tilelang-topk/runs/run_010/duel.json",
+          "decision": "candidate",
+          "selected": "candidate_002",
+          "problems": [],
+          "passed": true
+        }
+      ]
+    },
+    "test_after_selection": {
+      "passed": true,
+      "detail": {
+        "selection_created_at": "2026-12-06T09:52:51.608214+00:00",
+        "test_build_started_at": [
+          1796550783.621
+        ]
+      }
+    },
+    "exact_test_workloads": {
+      "passed": true,
+      "detail": null
+    },
+    "workspace_boundaries": {
+      "passed": true,
+      "detail": [
+        {
+          "workspace": "mctlass-dense-gemm",
+          "violations": []
+        },
+        {
+          "workspace": "mcoplib-moe-gate",
+          "violations": []
+        },
+        {
+          "workspace": "mcflashinfer-block-sparse-offsets",
+          "violations": []
+        },
+        {
+          "workspace": "tileops-min-p-mask",
+          "violations": []
+        },
+        {
+          "workspace": "flashattn-layer-norm",
+          "violations": []
+        },
+        {
+          "workspace": "vllm-silu-and-mul",
+          "violations": []
+        },
+        {
+          "workspace": "tilekernels-batched-transpose",
+          "violations": []
+        },
+        {
+          "workspace": "tilelang-topk",
+          "violations": []
+        },
+        {
+          "workspace": "maca-samples-vector-add",
+          "violations": []
+        }
+      ]
+    },
+    "formal_campaign_checks": {
+      "passed": true,
+      "detail": []
+    },
+    "freeze_check_before_each_formal_stage": {
+      "passed": true,
+      "detail": []
+    },
+    "experiments": {
+      "passed": true,
+      "detail": []
+    },
+    "experience_ledger": {
+      "passed": true,
+      "detail": {
+        "records": 9,
+        "retrieval_problems": []
+      }
+    },
+    "experience_retrieval_positive": {
+      "passed": true,
+      "detail": []
+    },
+    "negative_controls": {
+      "passed": true,
+      "detail": [
+        {
+          "name": "freeze without preflight",
+          "rejected": true,
+          "detail": "check_freeze reports the missing preflight"
+        },
+        {
+          "name": "freeze with a post-freeze tool edit",
+          "rejected": true,
+          "detail": "check_freeze reports the changed tool content"
+        },
+        {
+          "name": "not_required replay without a determinism probe",
+          "rejected": true,
+          "detail": "campaign lineage rejects the unproven skip"
+        },
+        {
+          "name": "not_required replay with a deterministic probe",
+          "rejected": true,
+          "detail": "campaign lineage rejects the deterministic skip"
+        },
+        {
+          "name": "determinism probe hash mismatch",
+          "rejected": true,
+          "detail": "campaign lineage re-reads the probe and rejects the hash"
+        },
+        {
+          "name": "under-sampled deterministic binding",
+          "rejected": true,
+          "detail": "the campaign check rejects a two-pair deterministic claim"
+        },
+        {
+          "name": "wrong determinism escalation rule",
+          "rejected": true,
+          "detail": "the campaign check rejects a non-declared escalation rule"
+        },
+        {
+          "name": "selection lineage-id swap",
+          "rejected": true,
+          "detail": "check_selection_lineage rejects the swapped lineage id"
+        },
+        {
+          "name": "selection run-id swap",
+          "rejected": true,
+          "detail": "check_selection_lineage rejects the swapped run id"
+        },
+        {
+          "name": "test workload in a validation stage",
+          "rejected": true,
+          "detail": "check_stage rejects a test workload under validation"
+        },
+        {
+          "name": "test stage without selection",
+          "rejected": true,
+          "detail": "check_stage requires a selection for a test stage"
+        },
+        {
+          "name": "duel pair mismatch",
+          "rejected": true,
+          "detail": "check_duel_pair rejects a different candidate run"
+        },
+        {
+          "name": "test-package duel",
+          "rejected": true,
+          "detail": "check_duel_pair rejects a duel for the test package"
+        },
+        {
+          "name": "the v23 test decision without a diagnosis",
+          "rejected": true,
+          "detail": "the shared predicate rejects the v23 negative case"
+        },
+        {
+          "name": "test decision without a transfer diagnosis",
+          "rejected": true,
+          "detail": "the predicate requires the record"
+        },
+        {
+          "name": "transfer diagnosis with empty evidence refs",
+          "rejected": true,
+          "detail": "the predicate requires a non-empty evidence ref list"
+        },
+        {
+          "name": "transfer diagnosis without a raw benchmark",
+          "rejected": true,
+          "detail": "the predicate requires the test's own benchmark"
+        },
+        {
+          "name": "transfer diagnosis with a missing benchmark file",
+          "rejected": true,
+          "detail": "the live check re-reads the cited benchmark"
+        },
+        {
+          "name": "transfer diagnosis with an unreproducible delta",
+          "rejected": true,
+          "detail": "the live check recomputes the delta from the benchmark"
+        },
+        {
+          "name": "transfer diagnosis citing a page never returned",
+          "rejected": true,
+          "detail": "the live check requires the page in experience pages_hit/used"
+        },
+        {
+          "name": "lineage evidence without a build guard",
+          "rejected": true,
+          "detail": "check_lineage_evidence reports the missing guard"
+        },
+        {
+          "name": "stage-log/ledger mismatch",
+          "rejected": true,
+          "detail": "the stage-log check rejects a reordered log"
+        },
+        {
+          "name": "reset freeze-check ledger",
+          "rejected": true,
+          "detail": "the check rejects a ledger that starts at seq 2"
+        },
+        {
+          "name": "rebuilt freeze-check entry",
+          "rejected": true,
+          "detail": "the check rejects a rebuilt, non-first-class entry"
+        },
+        {
+          "name": "missing per-stage freeze-check file",
+          "rejected": true,
+          "detail": "the check rejects a ledger whose per-stage file is gone"
+        },
+        {
+          "name": "queried stage with empty retrieval evidence",
+          "rejected": true,
+          "detail": "the shared predicate and live check reject the v22 record"
+        },
+        {
+          "name": "used page that was not returned",
+          "rejected": true,
+          "detail": "the shared predicate rejects a used page outside pages_hit"
+        }
+      ]
+    },
+    "determinism": {
+      "passed": true,
+      "detail": {
+        "flashattn-layer-norm.json": {
+          "state": "deterministic",
+          "sampling": {
+            "confidence": "sampled",
+            "escalation": "conflict_marks_nondeterministic",
+            "min_pairs": 4,
+            "pairs_completed": 4,
+            "pairs_requested": 4
+          },
+          "passed": true
+        },
+        "maca-samples-vector-add.json": {
+          "state": "deterministic",
+          "sampling": {
+            "confidence": "sampled",
+            "escalation": "conflict_marks_nondeterministic",
+            "min_pairs": 4,
+            "pairs_completed": 4,
+            "pairs_requested": 4
+          },
+          "passed": true
+        },
+        "mcflashinfer-block-sparse-offsets.json": {
+          "state": "deterministic",
+          "sampling": {
+            "confidence": "sampled",
+            "escalation": "conflict_marks_nondeterministic",
+            "min_pairs": 4,
+            "pairs_completed": 4,
+            "pairs_requested": 4
+          },
+          "passed": true
+        },
+        "mcoplib-moe-gate.json": {
+          "state": "deterministic",
+          "sampling": {
+            "confidence": "sampled",
+            "escalation": "conflict_marks_nondeterministic",
+            "min_pairs": 4,
+            "pairs_completed": 4,
+            "pairs_requested": 4
+          },
+          "passed": true
+        },
+        "mctlass-dense-gemm.json": {
+          "state": "nondeterministic",
+          "sampling": {
+            "confidence": "conflict",
+            "escalation": "conflict_marks_nondeterministic",
+            "min_pairs": 4,
+            "pairs_completed": 2,
+            "pairs_requested": 8
+          },
+          "passed": true
+        },
+        "tilekernels-batched-transpose.json": {
+          "state": "deterministic",
+          "sampling": {
+            "confidence": "sampled",
+            "escalation": "conflict_marks_nondeterministic",
+            "min_pairs": 4,
+            "pairs_completed": 4,
+            "pairs_requested": 4
+          },
+          "passed": true
+        },
+        "tilelang-topk.json": {
+          "state": "deterministic",
+          "sampling": {
+            "confidence": "sampled",
+            "escalation": "conflict_marks_nondeterministic",
+            "min_pairs": 4,
+            "pairs_completed": 4,
+            "pairs_requested": 4
+          },
+          "passed": true
+        },
+        "tileops-min-p-mask.json": {
+          "state": "deterministic",
+          "sampling": {
+            "confidence": "sampled",
+            "escalation": "conflict_marks_nondeterministic",
+            "min_pairs": 4,
+            "pairs_completed": 4,
+            "pairs_requested": 4
+          },
+          "passed": true
+        },
+        "vllm-silu-and-mul.json": {
+          "state": "deterministic",
+          "sampling": {
+            "confidence": "sampled",
+            "escalation": "conflict_marks_nondeterministic",
+            "min_pairs": 4,
+            "pairs_completed": 4,
+            "pairs_requested": 4
+          },
+          "passed": true
+        }
+      }
+    }
+  },
+  "negative_controls": [
+    {
+      "name": "freeze without preflight",
+      "rejected": true,
+      "detail": "check_freeze reports the missing preflight"
+    },
+    {
+      "name": "freeze with a post-freeze tool edit",
+      "rejected": true,
+      "detail": "check_freeze reports the changed tool content"
+    },
+    {
+      "name": "not_required replay without a determinism probe",
+      "rejected": true,
+      "detail": "campaign lineage rejects the unproven skip"
+    },
+    {
+      "name": "not_required replay with a deterministic probe",
+      "rejected": true,
+      "detail": "campaign lineage rejects the deterministic skip"
+    },
+    {
+      "name": "determinism probe hash mismatch",
+      "rejected": true,
+      "detail": "campaign lineage re-reads the probe and rejects the hash"
+    },
+    {
+      "name": "under-sampled deterministic binding",
+      "rejected": true,
+      "detail": "the campaign check rejects a two-pair deterministic claim"
+    },
+    {
+      "name": "wrong determinism escalation rule",
+      "rejected": true,
+      "detail": "the campaign check rejects a non-declared escalation rule"
+    },
+    {
+      "name": "selection lineage-id swap",
+      "rejected": true,
+      "detail": "check_selection_lineage rejects the swapped lineage id"
+    },
+    {
+      "name": "selection run-id swap",
+      "rejected": true,
+      "detail": "check_selection_lineage rejects the swapped run id"
+    },
+    {
+      "name": "test workload in a validation stage",
+      "rejected": true,
+      "detail": "check_stage rejects a test workload under validation"
+    },
+    {
+      "name": "test stage without selection",
+      "rejected": true,
+      "detail": "check_stage requires a selection for a test stage"
+    },
+    {
+      "name": "duel pair mismatch",
+      "rejected": true,
+      "detail": "check_duel_pair rejects a different candidate run"
+    },
+    {
+      "name": "test-package duel",
+      "rejected": true,
+      "detail": "check_duel_pair rejects a duel for the test package"
+    },
+    {
+      "name": "the v23 test decision without a diagnosis",
+      "rejected": true,
+      "detail": "the shared predicate rejects the v23 negative case"
+    },
+    {
+      "name": "test decision without a transfer diagnosis",
+      "rejected": true,
+      "detail": "the predicate requires the record"
+    },
+    {
+      "name": "transfer diagnosis with empty evidence refs",
+      "rejected": true,
+      "detail": "the predicate requires a non-empty evidence ref list"
+    },
+    {
+      "name": "transfer diagnosis without a raw benchmark",
+      "rejected": true,
+      "detail": "the predicate requires the test's own benchmark"
+    },
+    {
+      "name": "transfer diagnosis with a missing benchmark file",
+      "rejected": true,
+      "detail": "the live check re-reads the cited benchmark"
+    },
+    {
+      "name": "transfer diagnosis with an unreproducible delta",
+      "rejected": true,
+      "detail": "the live check recomputes the delta from the benchmark"
+    },
+    {
+      "name": "transfer diagnosis citing a page never returned",
+      "rejected": true,
+      "detail": "the live check requires the page in experience pages_hit/used"
+    },
+    {
+      "name": "lineage evidence without a build guard",
+      "rejected": true,
+      "detail": "check_lineage_evidence reports the missing guard"
+    },
+    {
+      "name": "stage-log/ledger mismatch",
+      "rejected": true,
+      "detail": "the stage-log check rejects a reordered log"
+    },
+    {
+      "name": "reset freeze-check ledger",
+      "rejected": true,
+      "detail": "the check rejects a ledger that starts at seq 2"
+    },
+    {
+      "name": "rebuilt freeze-check entry",
+      "rejected": true,
+      "detail": "the check rejects a rebuilt, non-first-class entry"
+    },
+    {
+      "name": "missing per-stage freeze-check file",
+      "rejected": true,
+      "detail": "the check rejects a ledger whose per-stage file is gone"
+    },
+    {
+      "name": "queried stage with empty retrieval evidence",
+      "rejected": true,
+      "detail": "the shared predicate and live check reject the v22 record"
+    },
+    {
+      "name": "used page that was not returned",
+      "rejected": true,
+      "detail": "the shared predicate rejects a used page outside pages_hit"
+    }
+  ],
+  "passed": true,
+  "problems": [],
+  "created_at": "2026-12-07T05:30:47.990721+00:00"
+}

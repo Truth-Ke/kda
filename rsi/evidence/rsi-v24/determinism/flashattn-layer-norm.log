@@ -1,0 +1,22 @@
+{
+  "schema": "kda-build-determinism/2",
+  "state": "deterministic",
+  "passed": true,
+  "compiler": "cucc",
+  "compiler_found": true,
+  "sampling": {
+    "pairs_requested": 4,
+    "pairs_completed": 4,
+    "min_pairs": 4,
+    "confidence": "sampled",
+    "escalation": "conflict_marks_nondeterministic"
+  },
+  "first_binary_sha256": "9d4561d887bd98f44dc2f82ecd664ba3db637e475da0a807e9bead97b4ca8aba",
+  "second_binary_sha256": "9d4561d887bd98f44dc2f82ecd664ba3db637e475da0a807e9bead97b4ca8aba",
+  "retry_policy": {
+    "max_attempts": 16,
+    "identity_check": "pre_post"
+  },
+  "problems": [],
+  "output": "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/campaign-v24/determinism/flashattn-layer-norm.json"
+}

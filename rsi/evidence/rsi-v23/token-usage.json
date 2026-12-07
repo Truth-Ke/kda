@@ -1,0 +1,96 @@
+{
+  "campaign_id": "rsi-v23-continuous",
+  "tokens": "not_instrumented",
+  "note": "per-stage agent tokens are not instrumented in this harness; the stage attempts and their records are recorded instead",
+  "ledgers": {
+    "bsparse": {
+      "records": 7,
+      "formal": 7,
+      "stages": [
+        "benchmark",
+        "build",
+        "duel",
+        "validate"
+      ]
+    },
+    "flashattn": {
+      "records": 7,
+      "formal": 7,
+      "stages": [
+        "benchmark",
+        "build",
+        "duel",
+        "validate"
+      ]
+    },
+    "gpubenchmark": {
+      "records": 3,
+      "formal": 3,
+      "stages": [
+        "benchmark",
+        "build",
+        "validate"
+      ]
+    },
+    "mcoplib": {
+      "records": 7,
+      "formal": 7,
+      "stages": [
+        "benchmark",
+        "build",
+        "duel",
+        "validate"
+      ]
+    },
+    "mctlass": {
+      "records": 36,
+      "formal": 36,
+      "stages": [
+        "benchmark",
+        "build",
+        "duel",
+        "validate"
+      ]
+    },
+    "minp": {
+      "records": 7,
+      "formal": 7,
+      "stages": [
+        "benchmark",
+        "build",
+        "duel",
+        "validate"
+      ]
+    },
+    "tilelang": {
+      "records": 7,
+      "formal": 7,
+      "stages": [
+        "benchmark",
+        "build",
+        "duel",
+        "validate"
+      ]
+    },
+    "transpose": {
+      "records": 7,
+      "formal": 7,
+      "stages": [
+        "benchmark",
+        "build",
+        "duel",
+        "validate"
+      ]
+    },
+    "vllm": {
+      "records": 7,
+      "formal": 7,
+      "stages": [
+        "benchmark",
+        "build",
+        "duel",
+        "validate"
+      ]
+    }
+  }
+}

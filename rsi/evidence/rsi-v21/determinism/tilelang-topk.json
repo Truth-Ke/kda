@@ -1,0 +1,223 @@
+{
+  "artifacts": [
+    "runs/run_devdet/build/source.sha256",
+    "runs/run_devdet/build/binary.sha256",
+    "runs/run_devdet/build/runner"
+  ],
+  "build_dir": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v21/tilelang-topk/runs/run_devdet/build",
+  "builds": [
+    {
+      "artifacts": [
+        {
+          "exists": true,
+          "expected_sha256": "6037bdb8e36bf28cb022f3179e8ba01c4e0ee5f6c90cabc73041b8781ba2e891",
+          "matches": false,
+          "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v21/tilelang-topk/runs/run_devdet/build/source.sha256",
+          "sha256": "ab688c8c8b07007b6f75d3cf5cd3c7743c1b62e5d5dd44f00bab27fbed55d539",
+          "size": 65
+        },
+        {
+          "exists": true,
+          "expected_sha256": "3f83d3d0fa4992464a2e8eec6755ad894468890a0dacca5a61b5e207ecacc817",
+          "matches": false,
+          "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v21/tilelang-topk/runs/run_devdet/build/binary.sha256",
+          "sha256": "aba9ac6567b37a14b8d0701fc398586038bd1a1386c6161df73cc952693684fc",
+          "size": 65
+        },
+        {
+          "exists": true,
+          "expected_sha256": "3f83d3d0fa4992464a2e8eec6755ad894468890a0dacca5a61b5e207ecacc817",
+          "matches": true,
+          "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v21/tilelang-topk/runs/run_devdet/build/runner",
+          "sha256": "3f83d3d0fa4992464a2e8eec6755ad894468890a0dacca5a61b5e207ecacc817",
+          "size": 99624
+        }
+      ],
+      "binary_sha256": "3f83d3d0fa4992464a2e8eec6755ad894468890a0dacca5a61b5e207ecacc817",
+      "binary_size": 99624,
+      "command": [
+        "bash",
+        "scripts/build.sh",
+        "run_devdet"
+      ],
+      "duration_s": 3.389,
+      "exit_code": 0,
+      "label": "first",
+      "log": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v21/tilelang-topk/runs/run_devdet/build_determinism/first.log",
+      "manifest_sha256": "55ea9d362a755a3455d2a74283e62ece80e2cebe1bbabb296ecfad80fbeb4aa4",
+      "problems": [
+        "artifact does not match: runs/run_devdet/build/source.sha256",
+        "artifact does not match: runs/run_devdet/build/binary.sha256"
+      ],
+      "source_sha256": "6037bdb8e36bf28cb022f3179e8ba01c4e0ee5f6c90cabc73041b8781ba2e891",
+      "timed_out": false,
+      "verify": {
+        "artifacts": [
+          {
+            "declared_sha256": "6037bdb8e36bf28cb022f3179e8ba01c4e0ee5f6c90cabc73041b8781ba2e891",
+            "expected_sha256": "6037bdb8e36bf28cb022f3179e8ba01c4e0ee5f6c90cabc73041b8781ba2e891",
+            "label": "source.sha256",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v21/tilelang-topk/runs/run_devdet/build/source.sha256"
+          },
+          {
+            "declared_sha256": "3f83d3d0fa4992464a2e8eec6755ad894468890a0dacca5a61b5e207ecacc817",
+            "expected_sha256": "3f83d3d0fa4992464a2e8eec6755ad894468890a0dacca5a61b5e207ecacc817",
+            "label": "binary.sha256",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v21/tilelang-topk/runs/run_devdet/build/binary.sha256"
+          },
+          {
+            "actual_sha256": "3f83d3d0fa4992464a2e8eec6755ad894468890a0dacca5a61b5e207ecacc817",
+            "exists": true,
+            "expected_sha256": "3f83d3d0fa4992464a2e8eec6755ad894468890a0dacca5a61b5e207ecacc817",
+            "label": "runner",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v21/tilelang-topk/runs/run_devdet/build/runner"
+          }
+        ],
+        "binary_sha256": "3f83d3d0fa4992464a2e8eec6755ad894468890a0dacca5a61b5e207ecacc817",
+        "manifest": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v21/tilelang-topk/runs/run_devdet/build/manifest.json",
+        "manifest_sha256": "55ea9d362a755a3455d2a74283e62ece80e2cebe1bbabb296ecfad80fbeb4aa4",
+        "observed_binary_sha256": "3f83d3d0fa4992464a2e8eec6755ad894468890a0dacca5a61b5e207ecacc817",
+        "observed_source_sha256": "6037bdb8e36bf28cb022f3179e8ba01c4e0ee5f6c90cabc73041b8781ba2e891",
+        "passed": true,
+        "problems": [],
+        "source_files": [
+          {
+            "actual_sha256": "8f6c82bcfacd72944c8b8a9d3ebb8fc0d3daf49101925986771f6054ee8735d9",
+            "exists": true,
+            "expected_sha256": "8f6c82bcfacd72944c8b8a9d3ebb8fc0d3daf49101925986771f6054ee8735d9",
+            "label": "src/runner.cu",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v21/tilelang-topk/src/runner.cu"
+          }
+        ],
+        "source_sha256": "6037bdb8e36bf28cb022f3179e8ba01c4e0ee5f6c90cabc73041b8781ba2e891"
+      },
+      "verify_passed": true
+    },
+    {
+      "artifacts": [
+        {
+          "exists": true,
+          "expected_sha256": "6037bdb8e36bf28cb022f3179e8ba01c4e0ee5f6c90cabc73041b8781ba2e891",
+          "matches": false,
+          "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v21/tilelang-topk/runs/run_devdet/build/source.sha256",
+          "sha256": "ab688c8c8b07007b6f75d3cf5cd3c7743c1b62e5d5dd44f00bab27fbed55d539",
+          "size": 65
+        },
+        {
+          "exists": true,
+          "expected_sha256": "3f83d3d0fa4992464a2e8eec6755ad894468890a0dacca5a61b5e207ecacc817",
+          "matches": false,
+          "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v21/tilelang-topk/runs/run_devdet/build/binary.sha256",
+          "sha256": "aba9ac6567b37a14b8d0701fc398586038bd1a1386c6161df73cc952693684fc",
+          "size": 65
+        },
+        {
+          "exists": true,
+          "expected_sha256": "3f83d3d0fa4992464a2e8eec6755ad894468890a0dacca5a61b5e207ecacc817",
+          "matches": true,
+          "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v21/tilelang-topk/runs/run_devdet/build/runner",
+          "sha256": "3f83d3d0fa4992464a2e8eec6755ad894468890a0dacca5a61b5e207ecacc817",
+          "size": 99624
+        }
+      ],
+      "binary_sha256": "3f83d3d0fa4992464a2e8eec6755ad894468890a0dacca5a61b5e207ecacc817",
+      "binary_size": 99624,
+      "command": [
+        "bash",
+        "scripts/build.sh",
+        "run_devdet"
+      ],
+      "duration_s": 3.329,
+      "exit_code": 0,
+      "label": "second",
+      "log": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v21/tilelang-topk/runs/run_devdet/build_determinism/second.log",
+      "manifest_sha256": "55ea9d362a755a3455d2a74283e62ece80e2cebe1bbabb296ecfad80fbeb4aa4",
+      "problems": [
+        "artifact does not match: runs/run_devdet/build/source.sha256",
+        "artifact does not match: runs/run_devdet/build/binary.sha256"
+      ],
+      "source_sha256": "6037bdb8e36bf28cb022f3179e8ba01c4e0ee5f6c90cabc73041b8781ba2e891",
+      "timed_out": false,
+      "verify": {
+        "artifacts": [
+          {
+            "declared_sha256": "6037bdb8e36bf28cb022f3179e8ba01c4e0ee5f6c90cabc73041b8781ba2e891",
+            "expected_sha256": "6037bdb8e36bf28cb022f3179e8ba01c4e0ee5f6c90cabc73041b8781ba2e891",
+            "label": "source.sha256",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v21/tilelang-topk/runs/run_devdet/build/source.sha256"
+          },
+          {
+            "declared_sha256": "3f83d3d0fa4992464a2e8eec6755ad894468890a0dacca5a61b5e207ecacc817",
+            "expected_sha256": "3f83d3d0fa4992464a2e8eec6755ad894468890a0dacca5a61b5e207ecacc817",
+            "label": "binary.sha256",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v21/tilelang-topk/runs/run_devdet/build/binary.sha256"
+          },
+          {
+            "actual_sha256": "3f83d3d0fa4992464a2e8eec6755ad894468890a0dacca5a61b5e207ecacc817",
+            "exists": true,
+            "expected_sha256": "3f83d3d0fa4992464a2e8eec6755ad894468890a0dacca5a61b5e207ecacc817",
+            "label": "runner",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v21/tilelang-topk/runs/run_devdet/build/runner"
+          }
+        ],
+        "binary_sha256": "3f83d3d0fa4992464a2e8eec6755ad894468890a0dacca5a61b5e207ecacc817",
+        "manifest": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v21/tilelang-topk/runs/run_devdet/build/manifest.json",
+        "manifest_sha256": "55ea9d362a755a3455d2a74283e62ece80e2cebe1bbabb296ecfad80fbeb4aa4",
+        "observed_binary_sha256": "3f83d3d0fa4992464a2e8eec6755ad894468890a0dacca5a61b5e207ecacc817",
+        "observed_source_sha256": "6037bdb8e36bf28cb022f3179e8ba01c4e0ee5f6c90cabc73041b8781ba2e891",
+        "passed": true,
+        "problems": [],
+        "source_files": [
+          {
+            "actual_sha256": "8f6c82bcfacd72944c8b8a9d3ebb8fc0d3daf49101925986771f6054ee8735d9",
+            "exists": true,
+            "expected_sha256": "8f6c82bcfacd72944c8b8a9d3ebb8fc0d3daf49101925986771f6054ee8735d9",
+            "label": "src/runner.cu",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v21/tilelang-topk/src/runner.cu"
+          }
+        ],
+        "source_sha256": "6037bdb8e36bf28cb022f3179e8ba01c4e0ee5f6c90cabc73041b8781ba2e891"
+      },
+      "verify_passed": true
+    }
+  ],
+  "command": [
+    "bash",
+    "scripts/build.sh",
+    "run_devdet"
+  ],
+  "comparison": {
+    "binary_equal": true,
+    "size_equal": true,
+    "source_equal": true
+  },
+  "compiler": {
+    "found": true,
+    "name": "cucc",
+    "path": "/opt/maca-3.8.2/tools/cu-bridge/bin/cucc",
+    "problems": [],
+    "sha256": "b589e8c42532401aa363ef288ca056a9aad555b29f7370997a416372c4cac7fe",
+    "version": "mxcc version 1.0.0 (890c70f3aa)",
+    "version_output": "mxcc version 1.0.0 (890c70f3aa)\nTarget: x86_64-unknown-linux-gnu\nThread model: posix\nInstalledDir: /opt/maca-3.8.2/mxgpu_llvm/bin"
+  },
+  "created_at": "2026-12-06T02:51:06.938899+00:00",
+  "log_dir": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v21/tilelang-topk/runs/run_devdet/build_determinism",
+  "manifest": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v21/tilelang-topk/runs/run_devdet/build/manifest.json",
+  "mode": "clean",
+  "passed": true,
+  "problems": [],
+  "restore_problems": [],
+  "retry_policy": null,
+  "schema": "kda-build-determinism/1",
+  "snapshot_restored": true,
+  "state": "deterministic",
+  "workspace": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v21/tilelang-topk"
+}

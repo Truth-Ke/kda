@@ -1,0 +1,18 @@
+{
+  "stage": "duel",
+  "attempt": 1,
+  "command": [
+    "bash",
+    "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/packages/tilelang-topk-v22/eval/duel.sh",
+    "run_dev3",
+    "run_dev1",
+    "run_dev2",
+    "run_dev2"
+  ],
+  "cwd": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/tilelang-topk",
+  "exit_code": 1,
+  "duration_s": 0.062,
+  "timed_out": false,
+  "started_at": 1796528888.728,
+  "ended_at": 1796528888.79
+}

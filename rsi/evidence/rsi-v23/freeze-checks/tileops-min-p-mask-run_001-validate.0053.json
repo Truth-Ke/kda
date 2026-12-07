@@ -1,0 +1,14 @@
+{
+  "campaign": "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/campaign-v23/campaign.yaml",
+  "campaign_id": "rsi-v23-continuous",
+  "manifest_sha256": "752b9b36cb28cdd5aa7560e2ebcc5864d2eb18ed0ca6cd55a2848077f35716cf",
+  "freeze": "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/campaign-v23/campaign-freeze.json",
+  "freeze_sha256": "e4564eb491b3001849767dd63d925233561ef0ab688f2735d3157da210618a7f",
+  "checked_at": "2026-12-06T08:21:21.305040+00:00",
+  "passed": true,
+  "problems": [],
+  "label": "tileops-min-p-mask-run_001-validate",
+  "seq": 53,
+  "check_id": "tileops-min-p-mask-run_001-validate.0053",
+  "output": "freeze-checks/tileops-min-p-mask-run_001-validate.0053.json"
+}

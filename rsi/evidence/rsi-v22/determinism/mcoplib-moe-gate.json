@@ -1,0 +1,1329 @@
+{
+  "artifacts": [
+    "runs/run_devdet/build/source.sha256",
+    "runs/run_devdet/build/binary.sha256",
+    "runs/run_devdet/build/runner"
+  ],
+  "build_dir": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcoplib-moe-gate/runs/run_devdet/build",
+  "builds": [
+    {
+      "artifacts": [
+        {
+          "exists": true,
+          "expected_sha256": "cb8c5ed43fef37b7d533a2798846d42ce633e41a5768c14a6e7bf696df76fec6",
+          "matches": false,
+          "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcoplib-moe-gate/runs/run_devdet/build/source.sha256",
+          "sha256": "c5a2690b0bffc60e463783c0df794033583cf251abbcda1609328fdc50fa4888",
+          "size": 65
+        },
+        {
+          "exists": true,
+          "expected_sha256": "2f8c018c162fbb135afbf4bfbc29f0a5dce64602286b053fea6f32a1ec077a76",
+          "matches": false,
+          "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcoplib-moe-gate/runs/run_devdet/build/binary.sha256",
+          "sha256": "c25d8c6e9890f767566b3e4068688ce0ae447f956ace8e2fc4f1ac6ef4085efc",
+          "size": 65
+        },
+        {
+          "exists": true,
+          "expected_sha256": "2f8c018c162fbb135afbf4bfbc29f0a5dce64602286b053fea6f32a1ec077a76",
+          "matches": true,
+          "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcoplib-moe-gate/runs/run_devdet/build/runner",
+          "sha256": "2f8c018c162fbb135afbf4bfbc29f0a5dce64602286b053fea6f32a1ec077a76",
+          "size": 62866848
+        }
+      ],
+      "binary_sha256": "2f8c018c162fbb135afbf4bfbc29f0a5dce64602286b053fea6f32a1ec077a76",
+      "binary_size": 62866848,
+      "command": [
+        "bash",
+        "scripts/build.sh",
+        "run_devdet"
+      ],
+      "duration_s": 253.287,
+      "exit_code": 0,
+      "label": "pair_01_first",
+      "log": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcoplib-moe-gate/runs/run_devdet/build_determinism/pair_01_first.log",
+      "manifest_sha256": "a204691adfd81fa7cf586d5f2578799e561f39aed443f0616a0995d883416ef3",
+      "problems": [
+        "artifact does not match: runs/run_devdet/build/source.sha256",
+        "artifact does not match: runs/run_devdet/build/binary.sha256"
+      ],
+      "source_sha256": "cb8c5ed43fef37b7d533a2798846d42ce633e41a5768c14a6e7bf696df76fec6",
+      "timed_out": false,
+      "verify": {
+        "artifacts": [
+          {
+            "declared_sha256": "cb8c5ed43fef37b7d533a2798846d42ce633e41a5768c14a6e7bf696df76fec6",
+            "expected_sha256": "cb8c5ed43fef37b7d533a2798846d42ce633e41a5768c14a6e7bf696df76fec6",
+            "label": "source.sha256",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcoplib-moe-gate/runs/run_devdet/build/source.sha256"
+          },
+          {
+            "declared_sha256": "2f8c018c162fbb135afbf4bfbc29f0a5dce64602286b053fea6f32a1ec077a76",
+            "expected_sha256": "2f8c018c162fbb135afbf4bfbc29f0a5dce64602286b053fea6f32a1ec077a76",
+            "label": "binary.sha256",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcoplib-moe-gate/runs/run_devdet/build/binary.sha256"
+          },
+          {
+            "actual_sha256": "2f8c018c162fbb135afbf4bfbc29f0a5dce64602286b053fea6f32a1ec077a76",
+            "exists": true,
+            "expected_sha256": "2f8c018c162fbb135afbf4bfbc29f0a5dce64602286b053fea6f32a1ec077a76",
+            "label": "runner",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcoplib-moe-gate/runs/run_devdet/build/runner"
+          }
+        ],
+        "binary_sha256": "2f8c018c162fbb135afbf4bfbc29f0a5dce64602286b053fea6f32a1ec077a76",
+        "manifest": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcoplib-moe-gate/runs/run_devdet/build/manifest.json",
+        "manifest_sha256": "a204691adfd81fa7cf586d5f2578799e561f39aed443f0616a0995d883416ef3",
+        "observed_binary_sha256": "2f8c018c162fbb135afbf4bfbc29f0a5dce64602286b053fea6f32a1ec077a76",
+        "observed_source_sha256": "cb8c5ed43fef37b7d533a2798846d42ce633e41a5768c14a6e7bf696df76fec6",
+        "passed": true,
+        "problems": [],
+        "source_files": [
+          {
+            "actual_sha256": "c27a2d69cc4e356fa7e3cb5b5c72d67037d58ac0c8bfc22e2e7eee8aebc8c336",
+            "exists": true,
+            "expected_sha256": "c27a2d69cc4e356fa7e3cb5b5c72d67037d58ac0c8bfc22e2e7eee8aebc8c336",
+            "label": "scripts/build.sh",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcoplib-moe-gate/scripts/build.sh"
+          },
+          {
+            "actual_sha256": "fe806c3c0ac1a6a241584bcccb02efb9dfef4d98a6ca11c86e5d054f35db13d6",
+            "exists": true,
+            "expected_sha256": "fe806c3c0ac1a6a241584bcccb02efb9dfef4d98a6ca11c86e5d054f35db13d6",
+            "label": "src/baseline/fused_moe_gate.cu",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcoplib-moe-gate/src/baseline/fused_moe_gate.cu"
+          },
+          {
+            "actual_sha256": "ca3590969cd4be72a81bd6679d157757aaeeb83ce131ee4cd5621734807a2de3",
+            "exists": true,
+            "expected_sha256": "ca3590969cd4be72a81bd6679d157757aaeeb83ce131ee4cd5621734807a2de3",
+            "label": "src/baseline/fused_moe_gate.h",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcoplib-moe-gate/src/baseline/fused_moe_gate.h"
+          },
+          {
+            "actual_sha256": "2cbd4be35a42853a0c2f7e29f32bb509c4afde00baa755aedc9df495b81929a3",
+            "exists": true,
+            "expected_sha256": "2cbd4be35a42853a0c2f7e29f32bb509c4afde00baa755aedc9df495b81929a3",
+            "label": "src/baseline/fused_moe_gate_kernel.cuh",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcoplib-moe-gate/src/baseline/fused_moe_gate_kernel.cuh"
+          },
+          {
+            "actual_sha256": "fe806c3c0ac1a6a241584bcccb02efb9dfef4d98a6ca11c86e5d054f35db13d6",
+            "exists": true,
+            "expected_sha256": "fe806c3c0ac1a6a241584bcccb02efb9dfef4d98a6ca11c86e5d054f35db13d6",
+            "label": "src/candidate_000/fused_moe_gate.cu",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcoplib-moe-gate/src/candidate_000/fused_moe_gate.cu"
+          },
+          {
+            "actual_sha256": "ca3590969cd4be72a81bd6679d157757aaeeb83ce131ee4cd5621734807a2de3",
+            "exists": true,
+            "expected_sha256": "ca3590969cd4be72a81bd6679d157757aaeeb83ce131ee4cd5621734807a2de3",
+            "label": "src/candidate_000/fused_moe_gate.h",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcoplib-moe-gate/src/candidate_000/fused_moe_gate.h"
+          },
+          {
+            "actual_sha256": "2cbd4be35a42853a0c2f7e29f32bb509c4afde00baa755aedc9df495b81929a3",
+            "exists": true,
+            "expected_sha256": "2cbd4be35a42853a0c2f7e29f32bb509c4afde00baa755aedc9df495b81929a3",
+            "label": "src/candidate_000/fused_moe_gate_kernel.cuh",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcoplib-moe-gate/src/candidate_000/fused_moe_gate_kernel.cuh"
+          },
+          {
+            "actual_sha256": "3571515d7295e269a593b3b1fb27abdacaf66330d525696a5908eca2ccf299b6",
+            "exists": true,
+            "expected_sha256": "3571515d7295e269a593b3b1fb27abdacaf66330d525696a5908eca2ccf299b6",
+            "label": "src/module/module.cpp",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcoplib-moe-gate/src/module/module.cpp"
+          }
+        ],
+        "source_sha256": "cb8c5ed43fef37b7d533a2798846d42ce633e41a5768c14a6e7bf696df76fec6"
+      },
+      "verify_passed": true
+    },
+    {
+      "artifacts": [
+        {
+          "exists": true,
+          "expected_sha256": "cb8c5ed43fef37b7d533a2798846d42ce633e41a5768c14a6e7bf696df76fec6",
+          "matches": false,
+          "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcoplib-moe-gate/runs/run_devdet/build/source.sha256",
+          "sha256": "c5a2690b0bffc60e463783c0df794033583cf251abbcda1609328fdc50fa4888",
+          "size": 65
+        },
+        {
+          "exists": true,
+          "expected_sha256": "2f8c018c162fbb135afbf4bfbc29f0a5dce64602286b053fea6f32a1ec077a76",
+          "matches": false,
+          "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcoplib-moe-gate/runs/run_devdet/build/binary.sha256",
+          "sha256": "c25d8c6e9890f767566b3e4068688ce0ae447f956ace8e2fc4f1ac6ef4085efc",
+          "size": 65
+        },
+        {
+          "exists": true,
+          "expected_sha256": "2f8c018c162fbb135afbf4bfbc29f0a5dce64602286b053fea6f32a1ec077a76",
+          "matches": true,
+          "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcoplib-moe-gate/runs/run_devdet/build/runner",
+          "sha256": "2f8c018c162fbb135afbf4bfbc29f0a5dce64602286b053fea6f32a1ec077a76",
+          "size": 62866848
+        }
+      ],
+      "binary_sha256": "2f8c018c162fbb135afbf4bfbc29f0a5dce64602286b053fea6f32a1ec077a76",
+      "binary_size": 62866848,
+      "command": [
+        "bash",
+        "scripts/build.sh",
+        "run_devdet"
+      ],
+      "duration_s": 251.92,
+      "exit_code": 0,
+      "label": "pair_01_second",
+      "log": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcoplib-moe-gate/runs/run_devdet/build_determinism/pair_01_second.log",
+      "manifest_sha256": "a204691adfd81fa7cf586d5f2578799e561f39aed443f0616a0995d883416ef3",
+      "problems": [
+        "artifact does not match: runs/run_devdet/build/source.sha256",
+        "artifact does not match: runs/run_devdet/build/binary.sha256"
+      ],
+      "source_sha256": "cb8c5ed43fef37b7d533a2798846d42ce633e41a5768c14a6e7bf696df76fec6",
+      "timed_out": false,
+      "verify": {
+        "artifacts": [
+          {
+            "declared_sha256": "cb8c5ed43fef37b7d533a2798846d42ce633e41a5768c14a6e7bf696df76fec6",
+            "expected_sha256": "cb8c5ed43fef37b7d533a2798846d42ce633e41a5768c14a6e7bf696df76fec6",
+            "label": "source.sha256",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcoplib-moe-gate/runs/run_devdet/build/source.sha256"
+          },
+          {
+            "declared_sha256": "2f8c018c162fbb135afbf4bfbc29f0a5dce64602286b053fea6f32a1ec077a76",
+            "expected_sha256": "2f8c018c162fbb135afbf4bfbc29f0a5dce64602286b053fea6f32a1ec077a76",
+            "label": "binary.sha256",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcoplib-moe-gate/runs/run_devdet/build/binary.sha256"
+          },
+          {
+            "actual_sha256": "2f8c018c162fbb135afbf4bfbc29f0a5dce64602286b053fea6f32a1ec077a76",
+            "exists": true,
+            "expected_sha256": "2f8c018c162fbb135afbf4bfbc29f0a5dce64602286b053fea6f32a1ec077a76",
+            "label": "runner",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcoplib-moe-gate/runs/run_devdet/build/runner"
+          }
+        ],
+        "binary_sha256": "2f8c018c162fbb135afbf4bfbc29f0a5dce64602286b053fea6f32a1ec077a76",
+        "manifest": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcoplib-moe-gate/runs/run_devdet/build/manifest.json",
+        "manifest_sha256": "a204691adfd81fa7cf586d5f2578799e561f39aed443f0616a0995d883416ef3",
+        "observed_binary_sha256": "2f8c018c162fbb135afbf4bfbc29f0a5dce64602286b053fea6f32a1ec077a76",
+        "observed_source_sha256": "cb8c5ed43fef37b7d533a2798846d42ce633e41a5768c14a6e7bf696df76fec6",
+        "passed": true,
+        "problems": [],
+        "source_files": [
+          {
+            "actual_sha256": "c27a2d69cc4e356fa7e3cb5b5c72d67037d58ac0c8bfc22e2e7eee8aebc8c336",
+            "exists": true,
+            "expected_sha256": "c27a2d69cc4e356fa7e3cb5b5c72d67037d58ac0c8bfc22e2e7eee8aebc8c336",
+            "label": "scripts/build.sh",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcoplib-moe-gate/scripts/build.sh"
+          },
+          {
+            "actual_sha256": "fe806c3c0ac1a6a241584bcccb02efb9dfef4d98a6ca11c86e5d054f35db13d6",
+            "exists": true,
+            "expected_sha256": "fe806c3c0ac1a6a241584bcccb02efb9dfef4d98a6ca11c86e5d054f35db13d6",
+            "label": "src/baseline/fused_moe_gate.cu",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcoplib-moe-gate/src/baseline/fused_moe_gate.cu"
+          },
+          {
+            "actual_sha256": "ca3590969cd4be72a81bd6679d157757aaeeb83ce131ee4cd5621734807a2de3",
+            "exists": true,
+            "expected_sha256": "ca3590969cd4be72a81bd6679d157757aaeeb83ce131ee4cd5621734807a2de3",
+            "label": "src/baseline/fused_moe_gate.h",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcoplib-moe-gate/src/baseline/fused_moe_gate.h"
+          },
+          {
+            "actual_sha256": "2cbd4be35a42853a0c2f7e29f32bb509c4afde00baa755aedc9df495b81929a3",
+            "exists": true,
+            "expected_sha256": "2cbd4be35a42853a0c2f7e29f32bb509c4afde00baa755aedc9df495b81929a3",
+            "label": "src/baseline/fused_moe_gate_kernel.cuh",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcoplib-moe-gate/src/baseline/fused_moe_gate_kernel.cuh"
+          },
+          {
+            "actual_sha256": "fe806c3c0ac1a6a241584bcccb02efb9dfef4d98a6ca11c86e5d054f35db13d6",
+            "exists": true,
+            "expected_sha256": "fe806c3c0ac1a6a241584bcccb02efb9dfef4d98a6ca11c86e5d054f35db13d6",
+            "label": "src/candidate_000/fused_moe_gate.cu",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcoplib-moe-gate/src/candidate_000/fused_moe_gate.cu"
+          },
+          {
+            "actual_sha256": "ca3590969cd4be72a81bd6679d157757aaeeb83ce131ee4cd5621734807a2de3",
+            "exists": true,
+            "expected_sha256": "ca3590969cd4be72a81bd6679d157757aaeeb83ce131ee4cd5621734807a2de3",
+            "label": "src/candidate_000/fused_moe_gate.h",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcoplib-moe-gate/src/candidate_000/fused_moe_gate.h"
+          },
+          {
+            "actual_sha256": "2cbd4be35a42853a0c2f7e29f32bb509c4afde00baa755aedc9df495b81929a3",
+            "exists": true,
+            "expected_sha256": "2cbd4be35a42853a0c2f7e29f32bb509c4afde00baa755aedc9df495b81929a3",
+            "label": "src/candidate_000/fused_moe_gate_kernel.cuh",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcoplib-moe-gate/src/candidate_000/fused_moe_gate_kernel.cuh"
+          },
+          {
+            "actual_sha256": "3571515d7295e269a593b3b1fb27abdacaf66330d525696a5908eca2ccf299b6",
+            "exists": true,
+            "expected_sha256": "3571515d7295e269a593b3b1fb27abdacaf66330d525696a5908eca2ccf299b6",
+            "label": "src/module/module.cpp",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcoplib-moe-gate/src/module/module.cpp"
+          }
+        ],
+        "source_sha256": "cb8c5ed43fef37b7d533a2798846d42ce633e41a5768c14a6e7bf696df76fec6"
+      },
+      "verify_passed": true
+    },
+    {
+      "artifacts": [
+        {
+          "exists": true,
+          "expected_sha256": "cb8c5ed43fef37b7d533a2798846d42ce633e41a5768c14a6e7bf696df76fec6",
+          "matches": false,
+          "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcoplib-moe-gate/runs/run_devdet/build/source.sha256",
+          "sha256": "c5a2690b0bffc60e463783c0df794033583cf251abbcda1609328fdc50fa4888",
+          "size": 65
+        },
+        {
+          "exists": true,
+          "expected_sha256": "2f8c018c162fbb135afbf4bfbc29f0a5dce64602286b053fea6f32a1ec077a76",
+          "matches": false,
+          "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcoplib-moe-gate/runs/run_devdet/build/binary.sha256",
+          "sha256": "c25d8c6e9890f767566b3e4068688ce0ae447f956ace8e2fc4f1ac6ef4085efc",
+          "size": 65
+        },
+        {
+          "exists": true,
+          "expected_sha256": "2f8c018c162fbb135afbf4bfbc29f0a5dce64602286b053fea6f32a1ec077a76",
+          "matches": true,
+          "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcoplib-moe-gate/runs/run_devdet/build/runner",
+          "sha256": "2f8c018c162fbb135afbf4bfbc29f0a5dce64602286b053fea6f32a1ec077a76",
+          "size": 62866848
+        }
+      ],
+      "binary_sha256": "2f8c018c162fbb135afbf4bfbc29f0a5dce64602286b053fea6f32a1ec077a76",
+      "binary_size": 62866848,
+      "command": [
+        "bash",
+        "scripts/build.sh",
+        "run_devdet"
+      ],
+      "duration_s": 252.018,
+      "exit_code": 0,
+      "label": "pair_02_first",
+      "log": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcoplib-moe-gate/runs/run_devdet/build_determinism/pair_02_first.log",
+      "manifest_sha256": "a204691adfd81fa7cf586d5f2578799e561f39aed443f0616a0995d883416ef3",
+      "problems": [
+        "artifact does not match: runs/run_devdet/build/source.sha256",
+        "artifact does not match: runs/run_devdet/build/binary.sha256"
+      ],
+      "source_sha256": "cb8c5ed43fef37b7d533a2798846d42ce633e41a5768c14a6e7bf696df76fec6",
+      "timed_out": false,
+      "verify": {
+        "artifacts": [
+          {
+            "declared_sha256": "cb8c5ed43fef37b7d533a2798846d42ce633e41a5768c14a6e7bf696df76fec6",
+            "expected_sha256": "cb8c5ed43fef37b7d533a2798846d42ce633e41a5768c14a6e7bf696df76fec6",
+            "label": "source.sha256",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcoplib-moe-gate/runs/run_devdet/build/source.sha256"
+          },
+          {
+            "declared_sha256": "2f8c018c162fbb135afbf4bfbc29f0a5dce64602286b053fea6f32a1ec077a76",
+            "expected_sha256": "2f8c018c162fbb135afbf4bfbc29f0a5dce64602286b053fea6f32a1ec077a76",
+            "label": "binary.sha256",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcoplib-moe-gate/runs/run_devdet/build/binary.sha256"
+          },
+          {
+            "actual_sha256": "2f8c018c162fbb135afbf4bfbc29f0a5dce64602286b053fea6f32a1ec077a76",
+            "exists": true,
+            "expected_sha256": "2f8c018c162fbb135afbf4bfbc29f0a5dce64602286b053fea6f32a1ec077a76",
+            "label": "runner",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcoplib-moe-gate/runs/run_devdet/build/runner"
+          }
+        ],
+        "binary_sha256": "2f8c018c162fbb135afbf4bfbc29f0a5dce64602286b053fea6f32a1ec077a76",
+        "manifest": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcoplib-moe-gate/runs/run_devdet/build/manifest.json",
+        "manifest_sha256": "a204691adfd81fa7cf586d5f2578799e561f39aed443f0616a0995d883416ef3",
+        "observed_binary_sha256": "2f8c018c162fbb135afbf4bfbc29f0a5dce64602286b053fea6f32a1ec077a76",
+        "observed_source_sha256": "cb8c5ed43fef37b7d533a2798846d42ce633e41a5768c14a6e7bf696df76fec6",
+        "passed": true,
+        "problems": [],
+        "source_files": [
+          {
+            "actual_sha256": "c27a2d69cc4e356fa7e3cb5b5c72d67037d58ac0c8bfc22e2e7eee8aebc8c336",
+            "exists": true,
+            "expected_sha256": "c27a2d69cc4e356fa7e3cb5b5c72d67037d58ac0c8bfc22e2e7eee8aebc8c336",
+            "label": "scripts/build.sh",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcoplib-moe-gate/scripts/build.sh"
+          },
+          {
+            "actual_sha256": "fe806c3c0ac1a6a241584bcccb02efb9dfef4d98a6ca11c86e5d054f35db13d6",
+            "exists": true,
+            "expected_sha256": "fe806c3c0ac1a6a241584bcccb02efb9dfef4d98a6ca11c86e5d054f35db13d6",
+            "label": "src/baseline/fused_moe_gate.cu",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcoplib-moe-gate/src/baseline/fused_moe_gate.cu"
+          },
+          {
+            "actual_sha256": "ca3590969cd4be72a81bd6679d157757aaeeb83ce131ee4cd5621734807a2de3",
+            "exists": true,
+            "expected_sha256": "ca3590969cd4be72a81bd6679d157757aaeeb83ce131ee4cd5621734807a2de3",
+            "label": "src/baseline/fused_moe_gate.h",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcoplib-moe-gate/src/baseline/fused_moe_gate.h"
+          },
+          {
+            "actual_sha256": "2cbd4be35a42853a0c2f7e29f32bb509c4afde00baa755aedc9df495b81929a3",
+            "exists": true,
+            "expected_sha256": "2cbd4be35a42853a0c2f7e29f32bb509c4afde00baa755aedc9df495b81929a3",
+            "label": "src/baseline/fused_moe_gate_kernel.cuh",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcoplib-moe-gate/src/baseline/fused_moe_gate_kernel.cuh"
+          },
+          {
+            "actual_sha256": "fe806c3c0ac1a6a241584bcccb02efb9dfef4d98a6ca11c86e5d054f35db13d6",
+            "exists": true,
+            "expected_sha256": "fe806c3c0ac1a6a241584bcccb02efb9dfef4d98a6ca11c86e5d054f35db13d6",
+            "label": "src/candidate_000/fused_moe_gate.cu",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcoplib-moe-gate/src/candidate_000/fused_moe_gate.cu"
+          },
+          {
+            "actual_sha256": "ca3590969cd4be72a81bd6679d157757aaeeb83ce131ee4cd5621734807a2de3",
+            "exists": true,
+            "expected_sha256": "ca3590969cd4be72a81bd6679d157757aaeeb83ce131ee4cd5621734807a2de3",
+            "label": "src/candidate_000/fused_moe_gate.h",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcoplib-moe-gate/src/candidate_000/fused_moe_gate.h"
+          },
+          {
+            "actual_sha256": "2cbd4be35a42853a0c2f7e29f32bb509c4afde00baa755aedc9df495b81929a3",
+            "exists": true,
+            "expected_sha256": "2cbd4be35a42853a0c2f7e29f32bb509c4afde00baa755aedc9df495b81929a3",
+            "label": "src/candidate_000/fused_moe_gate_kernel.cuh",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcoplib-moe-gate/src/candidate_000/fused_moe_gate_kernel.cuh"
+          },
+          {
+            "actual_sha256": "3571515d7295e269a593b3b1fb27abdacaf66330d525696a5908eca2ccf299b6",
+            "exists": true,
+            "expected_sha256": "3571515d7295e269a593b3b1fb27abdacaf66330d525696a5908eca2ccf299b6",
+            "label": "src/module/module.cpp",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcoplib-moe-gate/src/module/module.cpp"
+          }
+        ],
+        "source_sha256": "cb8c5ed43fef37b7d533a2798846d42ce633e41a5768c14a6e7bf696df76fec6"
+      },
+      "verify_passed": true
+    },
+    {
+      "artifacts": [
+        {
+          "exists": true,
+          "expected_sha256": "cb8c5ed43fef37b7d533a2798846d42ce633e41a5768c14a6e7bf696df76fec6",
+          "matches": false,
+          "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcoplib-moe-gate/runs/run_devdet/build/source.sha256",
+          "sha256": "c5a2690b0bffc60e463783c0df794033583cf251abbcda1609328fdc50fa4888",
+          "size": 65
+        },
+        {
+          "exists": true,
+          "expected_sha256": "2f8c018c162fbb135afbf4bfbc29f0a5dce64602286b053fea6f32a1ec077a76",
+          "matches": false,
+          "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcoplib-moe-gate/runs/run_devdet/build/binary.sha256",
+          "sha256": "c25d8c6e9890f767566b3e4068688ce0ae447f956ace8e2fc4f1ac6ef4085efc",
+          "size": 65
+        },
+        {
+          "exists": true,
+          "expected_sha256": "2f8c018c162fbb135afbf4bfbc29f0a5dce64602286b053fea6f32a1ec077a76",
+          "matches": true,
+          "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcoplib-moe-gate/runs/run_devdet/build/runner",
+          "sha256": "2f8c018c162fbb135afbf4bfbc29f0a5dce64602286b053fea6f32a1ec077a76",
+          "size": 62866848
+        }
+      ],
+      "binary_sha256": "2f8c018c162fbb135afbf4bfbc29f0a5dce64602286b053fea6f32a1ec077a76",
+      "binary_size": 62866848,
+      "command": [
+        "bash",
+        "scripts/build.sh",
+        "run_devdet"
+      ],
+      "duration_s": 251.812,
+      "exit_code": 0,
+      "label": "pair_02_second",
+      "log": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcoplib-moe-gate/runs/run_devdet/build_determinism/pair_02_second.log",
+      "manifest_sha256": "a204691adfd81fa7cf586d5f2578799e561f39aed443f0616a0995d883416ef3",
+      "problems": [
+        "artifact does not match: runs/run_devdet/build/source.sha256",
+        "artifact does not match: runs/run_devdet/build/binary.sha256"
+      ],
+      "source_sha256": "cb8c5ed43fef37b7d533a2798846d42ce633e41a5768c14a6e7bf696df76fec6",
+      "timed_out": false,
+      "verify": {
+        "artifacts": [
+          {
+            "declared_sha256": "cb8c5ed43fef37b7d533a2798846d42ce633e41a5768c14a6e7bf696df76fec6",
+            "expected_sha256": "cb8c5ed43fef37b7d533a2798846d42ce633e41a5768c14a6e7bf696df76fec6",
+            "label": "source.sha256",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcoplib-moe-gate/runs/run_devdet/build/source.sha256"
+          },
+          {
+            "declared_sha256": "2f8c018c162fbb135afbf4bfbc29f0a5dce64602286b053fea6f32a1ec077a76",
+            "expected_sha256": "2f8c018c162fbb135afbf4bfbc29f0a5dce64602286b053fea6f32a1ec077a76",
+            "label": "binary.sha256",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcoplib-moe-gate/runs/run_devdet/build/binary.sha256"
+          },
+          {
+            "actual_sha256": "2f8c018c162fbb135afbf4bfbc29f0a5dce64602286b053fea6f32a1ec077a76",
+            "exists": true,
+            "expected_sha256": "2f8c018c162fbb135afbf4bfbc29f0a5dce64602286b053fea6f32a1ec077a76",
+            "label": "runner",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcoplib-moe-gate/runs/run_devdet/build/runner"
+          }
+        ],
+        "binary_sha256": "2f8c018c162fbb135afbf4bfbc29f0a5dce64602286b053fea6f32a1ec077a76",
+        "manifest": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcoplib-moe-gate/runs/run_devdet/build/manifest.json",
+        "manifest_sha256": "a204691adfd81fa7cf586d5f2578799e561f39aed443f0616a0995d883416ef3",
+        "observed_binary_sha256": "2f8c018c162fbb135afbf4bfbc29f0a5dce64602286b053fea6f32a1ec077a76",
+        "observed_source_sha256": "cb8c5ed43fef37b7d533a2798846d42ce633e41a5768c14a6e7bf696df76fec6",
+        "passed": true,
+        "problems": [],
+        "source_files": [
+          {
+            "actual_sha256": "c27a2d69cc4e356fa7e3cb5b5c72d67037d58ac0c8bfc22e2e7eee8aebc8c336",
+            "exists": true,
+            "expected_sha256": "c27a2d69cc4e356fa7e3cb5b5c72d67037d58ac0c8bfc22e2e7eee8aebc8c336",
+            "label": "scripts/build.sh",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcoplib-moe-gate/scripts/build.sh"
+          },
+          {
+            "actual_sha256": "fe806c3c0ac1a6a241584bcccb02efb9dfef4d98a6ca11c86e5d054f35db13d6",
+            "exists": true,
+            "expected_sha256": "fe806c3c0ac1a6a241584bcccb02efb9dfef4d98a6ca11c86e5d054f35db13d6",
+            "label": "src/baseline/fused_moe_gate.cu",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcoplib-moe-gate/src/baseline/fused_moe_gate.cu"
+          },
+          {
+            "actual_sha256": "ca3590969cd4be72a81bd6679d157757aaeeb83ce131ee4cd5621734807a2de3",
+            "exists": true,
+            "expected_sha256": "ca3590969cd4be72a81bd6679d157757aaeeb83ce131ee4cd5621734807a2de3",
+            "label": "src/baseline/fused_moe_gate.h",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcoplib-moe-gate/src/baseline/fused_moe_gate.h"
+          },
+          {
+            "actual_sha256": "2cbd4be35a42853a0c2f7e29f32bb509c4afde00baa755aedc9df495b81929a3",
+            "exists": true,
+            "expected_sha256": "2cbd4be35a42853a0c2f7e29f32bb509c4afde00baa755aedc9df495b81929a3",
+            "label": "src/baseline/fused_moe_gate_kernel.cuh",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcoplib-moe-gate/src/baseline/fused_moe_gate_kernel.cuh"
+          },
+          {
+            "actual_sha256": "fe806c3c0ac1a6a241584bcccb02efb9dfef4d98a6ca11c86e5d054f35db13d6",
+            "exists": true,
+            "expected_sha256": "fe806c3c0ac1a6a241584bcccb02efb9dfef4d98a6ca11c86e5d054f35db13d6",
+            "label": "src/candidate_000/fused_moe_gate.cu",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcoplib-moe-gate/src/candidate_000/fused_moe_gate.cu"
+          },
+          {
+            "actual_sha256": "ca3590969cd4be72a81bd6679d157757aaeeb83ce131ee4cd5621734807a2de3",
+            "exists": true,
+            "expected_sha256": "ca3590969cd4be72a81bd6679d157757aaeeb83ce131ee4cd5621734807a2de3",
+            "label": "src/candidate_000/fused_moe_gate.h",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcoplib-moe-gate/src/candidate_000/fused_moe_gate.h"
+          },
+          {
+            "actual_sha256": "2cbd4be35a42853a0c2f7e29f32bb509c4afde00baa755aedc9df495b81929a3",
+            "exists": true,
+            "expected_sha256": "2cbd4be35a42853a0c2f7e29f32bb509c4afde00baa755aedc9df495b81929a3",
+            "label": "src/candidate_000/fused_moe_gate_kernel.cuh",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcoplib-moe-gate/src/candidate_000/fused_moe_gate_kernel.cuh"
+          },
+          {
+            "actual_sha256": "3571515d7295e269a593b3b1fb27abdacaf66330d525696a5908eca2ccf299b6",
+            "exists": true,
+            "expected_sha256": "3571515d7295e269a593b3b1fb27abdacaf66330d525696a5908eca2ccf299b6",
+            "label": "src/module/module.cpp",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcoplib-moe-gate/src/module/module.cpp"
+          }
+        ],
+        "source_sha256": "cb8c5ed43fef37b7d533a2798846d42ce633e41a5768c14a6e7bf696df76fec6"
+      },
+      "verify_passed": true
+    },
+    {
+      "artifacts": [
+        {
+          "exists": true,
+          "expected_sha256": "cb8c5ed43fef37b7d533a2798846d42ce633e41a5768c14a6e7bf696df76fec6",
+          "matches": false,
+          "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcoplib-moe-gate/runs/run_devdet/build/source.sha256",
+          "sha256": "c5a2690b0bffc60e463783c0df794033583cf251abbcda1609328fdc50fa4888",
+          "size": 65
+        },
+        {
+          "exists": true,
+          "expected_sha256": "2f8c018c162fbb135afbf4bfbc29f0a5dce64602286b053fea6f32a1ec077a76",
+          "matches": false,
+          "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcoplib-moe-gate/runs/run_devdet/build/binary.sha256",
+          "sha256": "c25d8c6e9890f767566b3e4068688ce0ae447f956ace8e2fc4f1ac6ef4085efc",
+          "size": 65
+        },
+        {
+          "exists": true,
+          "expected_sha256": "2f8c018c162fbb135afbf4bfbc29f0a5dce64602286b053fea6f32a1ec077a76",
+          "matches": true,
+          "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcoplib-moe-gate/runs/run_devdet/build/runner",
+          "sha256": "2f8c018c162fbb135afbf4bfbc29f0a5dce64602286b053fea6f32a1ec077a76",
+          "size": 62866848
+        }
+      ],
+      "binary_sha256": "2f8c018c162fbb135afbf4bfbc29f0a5dce64602286b053fea6f32a1ec077a76",
+      "binary_size": 62866848,
+      "command": [
+        "bash",
+        "scripts/build.sh",
+        "run_devdet"
+      ],
+      "duration_s": 252.762,
+      "exit_code": 0,
+      "label": "pair_03_first",
+      "log": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcoplib-moe-gate/runs/run_devdet/build_determinism/pair_03_first.log",
+      "manifest_sha256": "a204691adfd81fa7cf586d5f2578799e561f39aed443f0616a0995d883416ef3",
+      "problems": [
+        "artifact does not match: runs/run_devdet/build/source.sha256",
+        "artifact does not match: runs/run_devdet/build/binary.sha256"
+      ],
+      "source_sha256": "cb8c5ed43fef37b7d533a2798846d42ce633e41a5768c14a6e7bf696df76fec6",
+      "timed_out": false,
+      "verify": {
+        "artifacts": [
+          {
+            "declared_sha256": "cb8c5ed43fef37b7d533a2798846d42ce633e41a5768c14a6e7bf696df76fec6",
+            "expected_sha256": "cb8c5ed43fef37b7d533a2798846d42ce633e41a5768c14a6e7bf696df76fec6",
+            "label": "source.sha256",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcoplib-moe-gate/runs/run_devdet/build/source.sha256"
+          },
+          {
+            "declared_sha256": "2f8c018c162fbb135afbf4bfbc29f0a5dce64602286b053fea6f32a1ec077a76",
+            "expected_sha256": "2f8c018c162fbb135afbf4bfbc29f0a5dce64602286b053fea6f32a1ec077a76",
+            "label": "binary.sha256",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcoplib-moe-gate/runs/run_devdet/build/binary.sha256"
+          },
+          {
+            "actual_sha256": "2f8c018c162fbb135afbf4bfbc29f0a5dce64602286b053fea6f32a1ec077a76",
+            "exists": true,
+            "expected_sha256": "2f8c018c162fbb135afbf4bfbc29f0a5dce64602286b053fea6f32a1ec077a76",
+            "label": "runner",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcoplib-moe-gate/runs/run_devdet/build/runner"
+          }
+        ],
+        "binary_sha256": "2f8c018c162fbb135afbf4bfbc29f0a5dce64602286b053fea6f32a1ec077a76",
+        "manifest": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcoplib-moe-gate/runs/run_devdet/build/manifest.json",
+        "manifest_sha256": "a204691adfd81fa7cf586d5f2578799e561f39aed443f0616a0995d883416ef3",
+        "observed_binary_sha256": "2f8c018c162fbb135afbf4bfbc29f0a5dce64602286b053fea6f32a1ec077a76",
+        "observed_source_sha256": "cb8c5ed43fef37b7d533a2798846d42ce633e41a5768c14a6e7bf696df76fec6",
+        "passed": true,
+        "problems": [],
+        "source_files": [
+          {
+            "actual_sha256": "c27a2d69cc4e356fa7e3cb5b5c72d67037d58ac0c8bfc22e2e7eee8aebc8c336",
+            "exists": true,
+            "expected_sha256": "c27a2d69cc4e356fa7e3cb5b5c72d67037d58ac0c8bfc22e2e7eee8aebc8c336",
+            "label": "scripts/build.sh",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcoplib-moe-gate/scripts/build.sh"
+          },
+          {
+            "actual_sha256": "fe806c3c0ac1a6a241584bcccb02efb9dfef4d98a6ca11c86e5d054f35db13d6",
+            "exists": true,
+            "expected_sha256": "fe806c3c0ac1a6a241584bcccb02efb9dfef4d98a6ca11c86e5d054f35db13d6",
+            "label": "src/baseline/fused_moe_gate.cu",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcoplib-moe-gate/src/baseline/fused_moe_gate.cu"
+          },
+          {
+            "actual_sha256": "ca3590969cd4be72a81bd6679d157757aaeeb83ce131ee4cd5621734807a2de3",
+            "exists": true,
+            "expected_sha256": "ca3590969cd4be72a81bd6679d157757aaeeb83ce131ee4cd5621734807a2de3",
+            "label": "src/baseline/fused_moe_gate.h",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcoplib-moe-gate/src/baseline/fused_moe_gate.h"
+          },
+          {
+            "actual_sha256": "2cbd4be35a42853a0c2f7e29f32bb509c4afde00baa755aedc9df495b81929a3",
+            "exists": true,
+            "expected_sha256": "2cbd4be35a42853a0c2f7e29f32bb509c4afde00baa755aedc9df495b81929a3",
+            "label": "src/baseline/fused_moe_gate_kernel.cuh",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcoplib-moe-gate/src/baseline/fused_moe_gate_kernel.cuh"
+          },
+          {
+            "actual_sha256": "fe806c3c0ac1a6a241584bcccb02efb9dfef4d98a6ca11c86e5d054f35db13d6",
+            "exists": true,
+            "expected_sha256": "fe806c3c0ac1a6a241584bcccb02efb9dfef4d98a6ca11c86e5d054f35db13d6",
+            "label": "src/candidate_000/fused_moe_gate.cu",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcoplib-moe-gate/src/candidate_000/fused_moe_gate.cu"
+          },
+          {
+            "actual_sha256": "ca3590969cd4be72a81bd6679d157757aaeeb83ce131ee4cd5621734807a2de3",
+            "exists": true,
+            "expected_sha256": "ca3590969cd4be72a81bd6679d157757aaeeb83ce131ee4cd5621734807a2de3",
+            "label": "src/candidate_000/fused_moe_gate.h",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcoplib-moe-gate/src/candidate_000/fused_moe_gate.h"
+          },
+          {
+            "actual_sha256": "2cbd4be35a42853a0c2f7e29f32bb509c4afde00baa755aedc9df495b81929a3",
+            "exists": true,
+            "expected_sha256": "2cbd4be35a42853a0c2f7e29f32bb509c4afde00baa755aedc9df495b81929a3",
+            "label": "src/candidate_000/fused_moe_gate_kernel.cuh",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcoplib-moe-gate/src/candidate_000/fused_moe_gate_kernel.cuh"
+          },
+          {
+            "actual_sha256": "3571515d7295e269a593b3b1fb27abdacaf66330d525696a5908eca2ccf299b6",
+            "exists": true,
+            "expected_sha256": "3571515d7295e269a593b3b1fb27abdacaf66330d525696a5908eca2ccf299b6",
+            "label": "src/module/module.cpp",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcoplib-moe-gate/src/module/module.cpp"
+          }
+        ],
+        "source_sha256": "cb8c5ed43fef37b7d533a2798846d42ce633e41a5768c14a6e7bf696df76fec6"
+      },
+      "verify_passed": true
+    },
+    {
+      "artifacts": [
+        {
+          "exists": true,
+          "expected_sha256": "cb8c5ed43fef37b7d533a2798846d42ce633e41a5768c14a6e7bf696df76fec6",
+          "matches": false,
+          "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcoplib-moe-gate/runs/run_devdet/build/source.sha256",
+          "sha256": "c5a2690b0bffc60e463783c0df794033583cf251abbcda1609328fdc50fa4888",
+          "size": 65
+        },
+        {
+          "exists": true,
+          "expected_sha256": "2f8c018c162fbb135afbf4bfbc29f0a5dce64602286b053fea6f32a1ec077a76",
+          "matches": false,
+          "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcoplib-moe-gate/runs/run_devdet/build/binary.sha256",
+          "sha256": "c25d8c6e9890f767566b3e4068688ce0ae447f956ace8e2fc4f1ac6ef4085efc",
+          "size": 65
+        },
+        {
+          "exists": true,
+          "expected_sha256": "2f8c018c162fbb135afbf4bfbc29f0a5dce64602286b053fea6f32a1ec077a76",
+          "matches": true,
+          "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcoplib-moe-gate/runs/run_devdet/build/runner",
+          "sha256": "2f8c018c162fbb135afbf4bfbc29f0a5dce64602286b053fea6f32a1ec077a76",
+          "size": 62866848
+        }
+      ],
+      "binary_sha256": "2f8c018c162fbb135afbf4bfbc29f0a5dce64602286b053fea6f32a1ec077a76",
+      "binary_size": 62866848,
+      "command": [
+        "bash",
+        "scripts/build.sh",
+        "run_devdet"
+      ],
+      "duration_s": 249.911,
+      "exit_code": 0,
+      "label": "pair_03_second",
+      "log": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcoplib-moe-gate/runs/run_devdet/build_determinism/pair_03_second.log",
+      "manifest_sha256": "a204691adfd81fa7cf586d5f2578799e561f39aed443f0616a0995d883416ef3",
+      "problems": [
+        "artifact does not match: runs/run_devdet/build/source.sha256",
+        "artifact does not match: runs/run_devdet/build/binary.sha256"
+      ],
+      "source_sha256": "cb8c5ed43fef37b7d533a2798846d42ce633e41a5768c14a6e7bf696df76fec6",
+      "timed_out": false,
+      "verify": {
+        "artifacts": [
+          {
+            "declared_sha256": "cb8c5ed43fef37b7d533a2798846d42ce633e41a5768c14a6e7bf696df76fec6",
+            "expected_sha256": "cb8c5ed43fef37b7d533a2798846d42ce633e41a5768c14a6e7bf696df76fec6",
+            "label": "source.sha256",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcoplib-moe-gate/runs/run_devdet/build/source.sha256"
+          },
+          {
+            "declared_sha256": "2f8c018c162fbb135afbf4bfbc29f0a5dce64602286b053fea6f32a1ec077a76",
+            "expected_sha256": "2f8c018c162fbb135afbf4bfbc29f0a5dce64602286b053fea6f32a1ec077a76",
+            "label": "binary.sha256",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcoplib-moe-gate/runs/run_devdet/build/binary.sha256"
+          },
+          {
+            "actual_sha256": "2f8c018c162fbb135afbf4bfbc29f0a5dce64602286b053fea6f32a1ec077a76",
+            "exists": true,
+            "expected_sha256": "2f8c018c162fbb135afbf4bfbc29f0a5dce64602286b053fea6f32a1ec077a76",
+            "label": "runner",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcoplib-moe-gate/runs/run_devdet/build/runner"
+          }
+        ],
+        "binary_sha256": "2f8c018c162fbb135afbf4bfbc29f0a5dce64602286b053fea6f32a1ec077a76",
+        "manifest": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcoplib-moe-gate/runs/run_devdet/build/manifest.json",
+        "manifest_sha256": "a204691adfd81fa7cf586d5f2578799e561f39aed443f0616a0995d883416ef3",
+        "observed_binary_sha256": "2f8c018c162fbb135afbf4bfbc29f0a5dce64602286b053fea6f32a1ec077a76",
+        "observed_source_sha256": "cb8c5ed43fef37b7d533a2798846d42ce633e41a5768c14a6e7bf696df76fec6",
+        "passed": true,
+        "problems": [],
+        "source_files": [
+          {
+            "actual_sha256": "c27a2d69cc4e356fa7e3cb5b5c72d67037d58ac0c8bfc22e2e7eee8aebc8c336",
+            "exists": true,
+            "expected_sha256": "c27a2d69cc4e356fa7e3cb5b5c72d67037d58ac0c8bfc22e2e7eee8aebc8c336",
+            "label": "scripts/build.sh",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcoplib-moe-gate/scripts/build.sh"
+          },
+          {
+            "actual_sha256": "fe806c3c0ac1a6a241584bcccb02efb9dfef4d98a6ca11c86e5d054f35db13d6",
+            "exists": true,
+            "expected_sha256": "fe806c3c0ac1a6a241584bcccb02efb9dfef4d98a6ca11c86e5d054f35db13d6",
+            "label": "src/baseline/fused_moe_gate.cu",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcoplib-moe-gate/src/baseline/fused_moe_gate.cu"
+          },
+          {
+            "actual_sha256": "ca3590969cd4be72a81bd6679d157757aaeeb83ce131ee4cd5621734807a2de3",
+            "exists": true,
+            "expected_sha256": "ca3590969cd4be72a81bd6679d157757aaeeb83ce131ee4cd5621734807a2de3",
+            "label": "src/baseline/fused_moe_gate.h",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcoplib-moe-gate/src/baseline/fused_moe_gate.h"
+          },
+          {
+            "actual_sha256": "2cbd4be35a42853a0c2f7e29f32bb509c4afde00baa755aedc9df495b81929a3",
+            "exists": true,
+            "expected_sha256": "2cbd4be35a42853a0c2f7e29f32bb509c4afde00baa755aedc9df495b81929a3",
+            "label": "src/baseline/fused_moe_gate_kernel.cuh",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcoplib-moe-gate/src/baseline/fused_moe_gate_kernel.cuh"
+          },
+          {
+            "actual_sha256": "fe806c3c0ac1a6a241584bcccb02efb9dfef4d98a6ca11c86e5d054f35db13d6",
+            "exists": true,
+            "expected_sha256": "fe806c3c0ac1a6a241584bcccb02efb9dfef4d98a6ca11c86e5d054f35db13d6",
+            "label": "src/candidate_000/fused_moe_gate.cu",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcoplib-moe-gate/src/candidate_000/fused_moe_gate.cu"
+          },
+          {
+            "actual_sha256": "ca3590969cd4be72a81bd6679d157757aaeeb83ce131ee4cd5621734807a2de3",
+            "exists": true,
+            "expected_sha256": "ca3590969cd4be72a81bd6679d157757aaeeb83ce131ee4cd5621734807a2de3",
+            "label": "src/candidate_000/fused_moe_gate.h",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcoplib-moe-gate/src/candidate_000/fused_moe_gate.h"
+          },
+          {
+            "actual_sha256": "2cbd4be35a42853a0c2f7e29f32bb509c4afde00baa755aedc9df495b81929a3",
+            "exists": true,
+            "expected_sha256": "2cbd4be35a42853a0c2f7e29f32bb509c4afde00baa755aedc9df495b81929a3",
+            "label": "src/candidate_000/fused_moe_gate_kernel.cuh",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcoplib-moe-gate/src/candidate_000/fused_moe_gate_kernel.cuh"
+          },
+          {
+            "actual_sha256": "3571515d7295e269a593b3b1fb27abdacaf66330d525696a5908eca2ccf299b6",
+            "exists": true,
+            "expected_sha256": "3571515d7295e269a593b3b1fb27abdacaf66330d525696a5908eca2ccf299b6",
+            "label": "src/module/module.cpp",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcoplib-moe-gate/src/module/module.cpp"
+          }
+        ],
+        "source_sha256": "cb8c5ed43fef37b7d533a2798846d42ce633e41a5768c14a6e7bf696df76fec6"
+      },
+      "verify_passed": true
+    },
+    {
+      "artifacts": [
+        {
+          "exists": true,
+          "expected_sha256": "cb8c5ed43fef37b7d533a2798846d42ce633e41a5768c14a6e7bf696df76fec6",
+          "matches": false,
+          "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcoplib-moe-gate/runs/run_devdet/build/source.sha256",
+          "sha256": "c5a2690b0bffc60e463783c0df794033583cf251abbcda1609328fdc50fa4888",
+          "size": 65
+        },
+        {
+          "exists": true,
+          "expected_sha256": "2f8c018c162fbb135afbf4bfbc29f0a5dce64602286b053fea6f32a1ec077a76",
+          "matches": false,
+          "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcoplib-moe-gate/runs/run_devdet/build/binary.sha256",
+          "sha256": "c25d8c6e9890f767566b3e4068688ce0ae447f956ace8e2fc4f1ac6ef4085efc",
+          "size": 65
+        },
+        {
+          "exists": true,
+          "expected_sha256": "2f8c018c162fbb135afbf4bfbc29f0a5dce64602286b053fea6f32a1ec077a76",
+          "matches": true,
+          "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcoplib-moe-gate/runs/run_devdet/build/runner",
+          "sha256": "2f8c018c162fbb135afbf4bfbc29f0a5dce64602286b053fea6f32a1ec077a76",
+          "size": 62866848
+        }
+      ],
+      "binary_sha256": "2f8c018c162fbb135afbf4bfbc29f0a5dce64602286b053fea6f32a1ec077a76",
+      "binary_size": 62866848,
+      "command": [
+        "bash",
+        "scripts/build.sh",
+        "run_devdet"
+      ],
+      "duration_s": 251.304,
+      "exit_code": 0,
+      "label": "pair_04_first",
+      "log": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcoplib-moe-gate/runs/run_devdet/build_determinism/pair_04_first.log",
+      "manifest_sha256": "a204691adfd81fa7cf586d5f2578799e561f39aed443f0616a0995d883416ef3",
+      "problems": [
+        "artifact does not match: runs/run_devdet/build/source.sha256",
+        "artifact does not match: runs/run_devdet/build/binary.sha256"
+      ],
+      "source_sha256": "cb8c5ed43fef37b7d533a2798846d42ce633e41a5768c14a6e7bf696df76fec6",
+      "timed_out": false,
+      "verify": {
+        "artifacts": [
+          {
+            "declared_sha256": "cb8c5ed43fef37b7d533a2798846d42ce633e41a5768c14a6e7bf696df76fec6",
+            "expected_sha256": "cb8c5ed43fef37b7d533a2798846d42ce633e41a5768c14a6e7bf696df76fec6",
+            "label": "source.sha256",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcoplib-moe-gate/runs/run_devdet/build/source.sha256"
+          },
+          {
+            "declared_sha256": "2f8c018c162fbb135afbf4bfbc29f0a5dce64602286b053fea6f32a1ec077a76",
+            "expected_sha256": "2f8c018c162fbb135afbf4bfbc29f0a5dce64602286b053fea6f32a1ec077a76",
+            "label": "binary.sha256",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcoplib-moe-gate/runs/run_devdet/build/binary.sha256"
+          },
+          {
+            "actual_sha256": "2f8c018c162fbb135afbf4bfbc29f0a5dce64602286b053fea6f32a1ec077a76",
+            "exists": true,
+            "expected_sha256": "2f8c018c162fbb135afbf4bfbc29f0a5dce64602286b053fea6f32a1ec077a76",
+            "label": "runner",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcoplib-moe-gate/runs/run_devdet/build/runner"
+          }
+        ],
+        "binary_sha256": "2f8c018c162fbb135afbf4bfbc29f0a5dce64602286b053fea6f32a1ec077a76",
+        "manifest": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcoplib-moe-gate/runs/run_devdet/build/manifest.json",
+        "manifest_sha256": "a204691adfd81fa7cf586d5f2578799e561f39aed443f0616a0995d883416ef3",
+        "observed_binary_sha256": "2f8c018c162fbb135afbf4bfbc29f0a5dce64602286b053fea6f32a1ec077a76",
+        "observed_source_sha256": "cb8c5ed43fef37b7d533a2798846d42ce633e41a5768c14a6e7bf696df76fec6",
+        "passed": true,
+        "problems": [],
+        "source_files": [
+          {
+            "actual_sha256": "c27a2d69cc4e356fa7e3cb5b5c72d67037d58ac0c8bfc22e2e7eee8aebc8c336",
+            "exists": true,
+            "expected_sha256": "c27a2d69cc4e356fa7e3cb5b5c72d67037d58ac0c8bfc22e2e7eee8aebc8c336",
+            "label": "scripts/build.sh",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcoplib-moe-gate/scripts/build.sh"
+          },
+          {
+            "actual_sha256": "fe806c3c0ac1a6a241584bcccb02efb9dfef4d98a6ca11c86e5d054f35db13d6",
+            "exists": true,
+            "expected_sha256": "fe806c3c0ac1a6a241584bcccb02efb9dfef4d98a6ca11c86e5d054f35db13d6",
+            "label": "src/baseline/fused_moe_gate.cu",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcoplib-moe-gate/src/baseline/fused_moe_gate.cu"
+          },
+          {
+            "actual_sha256": "ca3590969cd4be72a81bd6679d157757aaeeb83ce131ee4cd5621734807a2de3",
+            "exists": true,
+            "expected_sha256": "ca3590969cd4be72a81bd6679d157757aaeeb83ce131ee4cd5621734807a2de3",
+            "label": "src/baseline/fused_moe_gate.h",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcoplib-moe-gate/src/baseline/fused_moe_gate.h"
+          },
+          {
+            "actual_sha256": "2cbd4be35a42853a0c2f7e29f32bb509c4afde00baa755aedc9df495b81929a3",
+            "exists": true,
+            "expected_sha256": "2cbd4be35a42853a0c2f7e29f32bb509c4afde00baa755aedc9df495b81929a3",
+            "label": "src/baseline/fused_moe_gate_kernel.cuh",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcoplib-moe-gate/src/baseline/fused_moe_gate_kernel.cuh"
+          },
+          {
+            "actual_sha256": "fe806c3c0ac1a6a241584bcccb02efb9dfef4d98a6ca11c86e5d054f35db13d6",
+            "exists": true,
+            "expected_sha256": "fe806c3c0ac1a6a241584bcccb02efb9dfef4d98a6ca11c86e5d054f35db13d6",
+            "label": "src/candidate_000/fused_moe_gate.cu",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcoplib-moe-gate/src/candidate_000/fused_moe_gate.cu"
+          },
+          {
+            "actual_sha256": "ca3590969cd4be72a81bd6679d157757aaeeb83ce131ee4cd5621734807a2de3",
+            "exists": true,
+            "expected_sha256": "ca3590969cd4be72a81bd6679d157757aaeeb83ce131ee4cd5621734807a2de3",
+            "label": "src/candidate_000/fused_moe_gate.h",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcoplib-moe-gate/src/candidate_000/fused_moe_gate.h"
+          },
+          {
+            "actual_sha256": "2cbd4be35a42853a0c2f7e29f32bb509c4afde00baa755aedc9df495b81929a3",
+            "exists": true,
+            "expected_sha256": "2cbd4be35a42853a0c2f7e29f32bb509c4afde00baa755aedc9df495b81929a3",
+            "label": "src/candidate_000/fused_moe_gate_kernel.cuh",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcoplib-moe-gate/src/candidate_000/fused_moe_gate_kernel.cuh"
+          },
+          {
+            "actual_sha256": "3571515d7295e269a593b3b1fb27abdacaf66330d525696a5908eca2ccf299b6",
+            "exists": true,
+            "expected_sha256": "3571515d7295e269a593b3b1fb27abdacaf66330d525696a5908eca2ccf299b6",
+            "label": "src/module/module.cpp",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcoplib-moe-gate/src/module/module.cpp"
+          }
+        ],
+        "source_sha256": "cb8c5ed43fef37b7d533a2798846d42ce633e41a5768c14a6e7bf696df76fec6"
+      },
+      "verify_passed": true
+    },
+    {
+      "artifacts": [
+        {
+          "exists": true,
+          "expected_sha256": "cb8c5ed43fef37b7d533a2798846d42ce633e41a5768c14a6e7bf696df76fec6",
+          "matches": false,
+          "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcoplib-moe-gate/runs/run_devdet/build/source.sha256",
+          "sha256": "c5a2690b0bffc60e463783c0df794033583cf251abbcda1609328fdc50fa4888",
+          "size": 65
+        },
+        {
+          "exists": true,
+          "expected_sha256": "2f8c018c162fbb135afbf4bfbc29f0a5dce64602286b053fea6f32a1ec077a76",
+          "matches": false,
+          "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcoplib-moe-gate/runs/run_devdet/build/binary.sha256",
+          "sha256": "c25d8c6e9890f767566b3e4068688ce0ae447f956ace8e2fc4f1ac6ef4085efc",
+          "size": 65
+        },
+        {
+          "exists": true,
+          "expected_sha256": "2f8c018c162fbb135afbf4bfbc29f0a5dce64602286b053fea6f32a1ec077a76",
+          "matches": true,
+          "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcoplib-moe-gate/runs/run_devdet/build/runner",
+          "sha256": "2f8c018c162fbb135afbf4bfbc29f0a5dce64602286b053fea6f32a1ec077a76",
+          "size": 62866848
+        }
+      ],
+      "binary_sha256": "2f8c018c162fbb135afbf4bfbc29f0a5dce64602286b053fea6f32a1ec077a76",
+      "binary_size": 62866848,
+      "command": [
+        "bash",
+        "scripts/build.sh",
+        "run_devdet"
+      ],
+      "duration_s": 251.058,
+      "exit_code": 0,
+      "label": "pair_04_second",
+      "log": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcoplib-moe-gate/runs/run_devdet/build_determinism/pair_04_second.log",
+      "manifest_sha256": "a204691adfd81fa7cf586d5f2578799e561f39aed443f0616a0995d883416ef3",
+      "problems": [
+        "artifact does not match: runs/run_devdet/build/source.sha256",
+        "artifact does not match: runs/run_devdet/build/binary.sha256"
+      ],
+      "source_sha256": "cb8c5ed43fef37b7d533a2798846d42ce633e41a5768c14a6e7bf696df76fec6",
+      "timed_out": false,
+      "verify": {
+        "artifacts": [
+          {
+            "declared_sha256": "cb8c5ed43fef37b7d533a2798846d42ce633e41a5768c14a6e7bf696df76fec6",
+            "expected_sha256": "cb8c5ed43fef37b7d533a2798846d42ce633e41a5768c14a6e7bf696df76fec6",
+            "label": "source.sha256",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcoplib-moe-gate/runs/run_devdet/build/source.sha256"
+          },
+          {
+            "declared_sha256": "2f8c018c162fbb135afbf4bfbc29f0a5dce64602286b053fea6f32a1ec077a76",
+            "expected_sha256": "2f8c018c162fbb135afbf4bfbc29f0a5dce64602286b053fea6f32a1ec077a76",
+            "label": "binary.sha256",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcoplib-moe-gate/runs/run_devdet/build/binary.sha256"
+          },
+          {
+            "actual_sha256": "2f8c018c162fbb135afbf4bfbc29f0a5dce64602286b053fea6f32a1ec077a76",
+            "exists": true,
+            "expected_sha256": "2f8c018c162fbb135afbf4bfbc29f0a5dce64602286b053fea6f32a1ec077a76",
+            "label": "runner",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcoplib-moe-gate/runs/run_devdet/build/runner"
+          }
+        ],
+        "binary_sha256": "2f8c018c162fbb135afbf4bfbc29f0a5dce64602286b053fea6f32a1ec077a76",
+        "manifest": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcoplib-moe-gate/runs/run_devdet/build/manifest.json",
+        "manifest_sha256": "a204691adfd81fa7cf586d5f2578799e561f39aed443f0616a0995d883416ef3",
+        "observed_binary_sha256": "2f8c018c162fbb135afbf4bfbc29f0a5dce64602286b053fea6f32a1ec077a76",
+        "observed_source_sha256": "cb8c5ed43fef37b7d533a2798846d42ce633e41a5768c14a6e7bf696df76fec6",
+        "passed": true,
+        "problems": [],
+        "source_files": [
+          {
+            "actual_sha256": "c27a2d69cc4e356fa7e3cb5b5c72d67037d58ac0c8bfc22e2e7eee8aebc8c336",
+            "exists": true,
+            "expected_sha256": "c27a2d69cc4e356fa7e3cb5b5c72d67037d58ac0c8bfc22e2e7eee8aebc8c336",
+            "label": "scripts/build.sh",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcoplib-moe-gate/scripts/build.sh"
+          },
+          {
+            "actual_sha256": "fe806c3c0ac1a6a241584bcccb02efb9dfef4d98a6ca11c86e5d054f35db13d6",
+            "exists": true,
+            "expected_sha256": "fe806c3c0ac1a6a241584bcccb02efb9dfef4d98a6ca11c86e5d054f35db13d6",
+            "label": "src/baseline/fused_moe_gate.cu",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcoplib-moe-gate/src/baseline/fused_moe_gate.cu"
+          },
+          {
+            "actual_sha256": "ca3590969cd4be72a81bd6679d157757aaeeb83ce131ee4cd5621734807a2de3",
+            "exists": true,
+            "expected_sha256": "ca3590969cd4be72a81bd6679d157757aaeeb83ce131ee4cd5621734807a2de3",
+            "label": "src/baseline/fused_moe_gate.h",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcoplib-moe-gate/src/baseline/fused_moe_gate.h"
+          },
+          {
+            "actual_sha256": "2cbd4be35a42853a0c2f7e29f32bb509c4afde00baa755aedc9df495b81929a3",
+            "exists": true,
+            "expected_sha256": "2cbd4be35a42853a0c2f7e29f32bb509c4afde00baa755aedc9df495b81929a3",
+            "label": "src/baseline/fused_moe_gate_kernel.cuh",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcoplib-moe-gate/src/baseline/fused_moe_gate_kernel.cuh"
+          },
+          {
+            "actual_sha256": "fe806c3c0ac1a6a241584bcccb02efb9dfef4d98a6ca11c86e5d054f35db13d6",
+            "exists": true,
+            "expected_sha256": "fe806c3c0ac1a6a241584bcccb02efb9dfef4d98a6ca11c86e5d054f35db13d6",
+            "label": "src/candidate_000/fused_moe_gate.cu",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcoplib-moe-gate/src/candidate_000/fused_moe_gate.cu"
+          },
+          {
+            "actual_sha256": "ca3590969cd4be72a81bd6679d157757aaeeb83ce131ee4cd5621734807a2de3",
+            "exists": true,
+            "expected_sha256": "ca3590969cd4be72a81bd6679d157757aaeeb83ce131ee4cd5621734807a2de3",
+            "label": "src/candidate_000/fused_moe_gate.h",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcoplib-moe-gate/src/candidate_000/fused_moe_gate.h"
+          },
+          {
+            "actual_sha256": "2cbd4be35a42853a0c2f7e29f32bb509c4afde00baa755aedc9df495b81929a3",
+            "exists": true,
+            "expected_sha256": "2cbd4be35a42853a0c2f7e29f32bb509c4afde00baa755aedc9df495b81929a3",
+            "label": "src/candidate_000/fused_moe_gate_kernel.cuh",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcoplib-moe-gate/src/candidate_000/fused_moe_gate_kernel.cuh"
+          },
+          {
+            "actual_sha256": "3571515d7295e269a593b3b1fb27abdacaf66330d525696a5908eca2ccf299b6",
+            "exists": true,
+            "expected_sha256": "3571515d7295e269a593b3b1fb27abdacaf66330d525696a5908eca2ccf299b6",
+            "label": "src/module/module.cpp",
+            "matches": true,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcoplib-moe-gate/src/module/module.cpp"
+          }
+        ],
+        "source_sha256": "cb8c5ed43fef37b7d533a2798846d42ce633e41a5768c14a6e7bf696df76fec6"
+      },
+      "verify_passed": true
+    }
+  ],
+  "command": [
+    "bash",
+    "scripts/build.sh",
+    "run_devdet"
+  ],
+  "comparison": {
+    "binary_equal": true,
+    "size_equal": true,
+    "source_equal": true
+  },
+  "compiler": {
+    "found": true,
+    "name": "cucc",
+    "path": "/opt/maca-3.8.2/tools/cu-bridge/bin/cucc",
+    "problems": [],
+    "sha256": "b589e8c42532401aa363ef288ca056a9aad555b29f7370997a416372c4cac7fe",
+    "version": "mxcc version 1.0.0 (890c70f3aa)",
+    "version_output": "mxcc version 1.0.0 (890c70f3aa)\nTarget: x86_64-unknown-linux-gnu\nThread model: posix\nInstalledDir: /opt/maca-3.8.2/mxgpu_llvm/bin"
+  },
+  "created_at": "2026-12-06T04:37:28.999232+00:00",
+  "log_dir": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcoplib-moe-gate/runs/run_devdet/build_determinism",
+  "manifest": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcoplib-moe-gate/runs/run_devdet/build/manifest.json",
+  "mode": "clean",
+  "pair_results": [
+    {
+      "binary_sha256": [
+        "2f8c018c162fbb135afbf4bfbc29f0a5dce64602286b053fea6f32a1ec077a76",
+        "2f8c018c162fbb135afbf4bfbc29f0a5dce64602286b053fea6f32a1ec077a76"
+      ],
+      "binary_size": [
+        62866848,
+        62866848
+      ],
+      "builds": [
+        "pair_01_first",
+        "pair_01_second"
+      ],
+      "comparison": {
+        "binary_equal": true,
+        "size_equal": true,
+        "source_equal": true
+      },
+      "equal": true,
+      "pair": 1,
+      "source_sha256": [
+        "cb8c5ed43fef37b7d533a2798846d42ce633e41a5768c14a6e7bf696df76fec6",
+        "cb8c5ed43fef37b7d533a2798846d42ce633e41a5768c14a6e7bf696df76fec6"
+      ]
+    },
+    {
+      "binary_sha256": [
+        "2f8c018c162fbb135afbf4bfbc29f0a5dce64602286b053fea6f32a1ec077a76",
+        "2f8c018c162fbb135afbf4bfbc29f0a5dce64602286b053fea6f32a1ec077a76"
+      ],
+      "binary_size": [
+        62866848,
+        62866848
+      ],
+      "builds": [
+        "pair_02_first",
+        "pair_02_second"
+      ],
+      "comparison": {
+        "binary_equal": true,
+        "size_equal": true,
+        "source_equal": true
+      },
+      "equal": true,
+      "pair": 2,
+      "source_sha256": [
+        "cb8c5ed43fef37b7d533a2798846d42ce633e41a5768c14a6e7bf696df76fec6",
+        "cb8c5ed43fef37b7d533a2798846d42ce633e41a5768c14a6e7bf696df76fec6"
+      ]
+    },
+    {
+      "binary_sha256": [
+        "2f8c018c162fbb135afbf4bfbc29f0a5dce64602286b053fea6f32a1ec077a76",
+        "2f8c018c162fbb135afbf4bfbc29f0a5dce64602286b053fea6f32a1ec077a76"
+      ],
+      "binary_size": [
+        62866848,
+        62866848
+      ],
+      "builds": [
+        "pair_03_first",
+        "pair_03_second"
+      ],
+      "comparison": {
+        "binary_equal": true,
+        "size_equal": true,
+        "source_equal": true
+      },
+      "equal": true,
+      "pair": 3,
+      "source_sha256": [
+        "cb8c5ed43fef37b7d533a2798846d42ce633e41a5768c14a6e7bf696df76fec6",
+        "cb8c5ed43fef37b7d533a2798846d42ce633e41a5768c14a6e7bf696df76fec6"
+      ]
+    },
+    {
+      "binary_sha256": [
+        "2f8c018c162fbb135afbf4bfbc29f0a5dce64602286b053fea6f32a1ec077a76",
+        "2f8c018c162fbb135afbf4bfbc29f0a5dce64602286b053fea6f32a1ec077a76"
+      ],
+      "binary_size": [
+        62866848,
+        62866848
+      ],
+      "builds": [
+        "pair_04_first",
+        "pair_04_second"
+      ],
+      "comparison": {
+        "binary_equal": true,
+        "size_equal": true,
+        "source_equal": true
+      },
+      "equal": true,
+      "pair": 4,
+      "source_sha256": [
+        "cb8c5ed43fef37b7d533a2798846d42ce633e41a5768c14a6e7bf696df76fec6",
+        "cb8c5ed43fef37b7d533a2798846d42ce633e41a5768c14a6e7bf696df76fec6"
+      ]
+    }
+  ],
+  "passed": true,
+  "problems": [],
+  "restore_problems": [],
+  "retry_policy": {
+    "identity_check": "pre_post",
+    "max_attempts": 16
+  },
+  "sampling": {
+    "confidence": "sampled",
+    "escalation": "conflict_marks_nondeterministic",
+    "min_pairs": 4,
+    "pairs_completed": 4,
+    "pairs_requested": 4
+  },
+  "schema": "kda-build-determinism/2",
+  "snapshot_restored": true,
+  "state": "deterministic",
+  "workspace": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v22/mcoplib-moe-gate"
+}
