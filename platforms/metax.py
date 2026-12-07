@@ -20,13 +20,31 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Mapping, Sequence
 
-from .base import EnvironmentSnapshot, ProfileResult, ProfileSpec
+from .base import ClockSnapshot, EnvironmentSnapshot, ProfileResult, ProfileSpec
 
 DEFAULT_MACA_PATH = "/opt/maca"
 TOOL_TIMEOUT_S = 30.0
 PATH_ENV_KEYS = ("MACA_PATH", "CUCC_PATH", "CUDA_PATH", "PATH", "LD_LIBRARY_PATH")
-DEVICE_ENV_KEYS = ("MACA_VISIBLE_DEVICES", "CUDA_VISIBLE_DEVICES")
+DEVICE_ENV_KEYS = ("CUDA_VISIBLE_DEVICES", "MACA_VISIBLE_DEVICES")
 ENV_KEYS = PATH_ENV_KEYS + DEVICE_ENV_KEYS
+CLOCK_GPU_RE = re.compile(r"^GPU#(\d+)\s+(\S+)\s+([0-9a-fA-F:.]+)\s*$")
+CLOCK_VALUE_RE = re.compile(r"^(XCORE|MC|VPUE|VPUD)\s*:\s*(\d+)\s*MHz\s*$")
+CLOCK_IDLE_MAX_MHZ = 500
+CLOCK_BOOST_MIN_MHZ = 900
+
+
+def clock_state(mhz: float) -> str:
+    """Classifies an XCORE reading into the benchmark-state bands.
+
+    C500 XCORE idles around 428 MHz and ramps through 600-1125 MHz under
+    load; exact equality is too strict. Readings at or above 900 MHz are
+    boost, at or below 500 MHz idle, and the ramp between them intermediate.
+    """
+    if mhz <= CLOCK_IDLE_MAX_MHZ:
+        return "idle"
+    if mhz >= CLOCK_BOOST_MIN_MHZ:
+        return "boost"
+    return "intermediate"
 
 
 @dataclass(frozen=True)
@@ -144,12 +162,13 @@ class MetaXBackend:
             detail = listing.error or listing.stderr.strip() or f"exit {listing.returncode}"
             raise RuntimeError(f"mx-smi -L failed: {detail}")
         try:
-            chip_raw, device_count = self._parse_devices(listing.stdout)
+            chip_raw, devices = self._parse_devices(listing.stdout)
         except ValueError as exc:
             raise RuntimeError(f"mx-smi -L: {exc}") from exc
-        if chip_raw is None or device_count == 0:
+        if chip_raw is None or not devices:
             raise RuntimeError("mx-smi -L reported no MetaX devices")
         chip = self._normalize_chip(chip_raw)
+        device_count = len(devices)
 
         version_text = self._run([mx_smi, "--show-version"], env)
         versions = self._parse_versions(version_text.output if version_text.ok else "")
@@ -193,6 +212,41 @@ class MetaXBackend:
             tools=tools,
             ambient_env=ambient_env,
             selected_env=selected_env,
+            devices=devices,
+            selected_device=self._select_device(devices, ambient_env),
+            sdk_version=versions.get("maca"),
+            compiler_version=tools.get("cucc"),
+        )
+
+    def clock(self) -> ClockSnapshot:
+        """Reads the current XCORE/MC/VPU clocks for every visible GPU.
+
+        The clock is a benchmark-state signal, not a kernel property: C500
+        XCORE is 428 MHz idle and 1125 MHz under load, so a ratio measured
+        across a state change is not comparable. The caller records the
+        clock before and after a workload and rejects ratios that span a
+        state change.
+        """
+        env = self.prepare_env(os.environ)
+        mx_smi = shutil.which("mx-smi", path=env.get("PATH", ""))
+        if mx_smi is None:
+            raise RuntimeError(
+                "mx-smi not found in the merged PATH; cannot read clocks")
+        listing = self._run([mx_smi, "--show-clock"], env)
+        if not listing.ok:
+            detail = (listing.error or listing.stderr.strip()
+                      or f"exit {listing.returncode}")
+            raise RuntimeError(f"mx-smi --show-clock failed: {detail}")
+        try:
+            devices = self._parse_clock(listing.stdout)
+        except ValueError as exc:
+            raise RuntimeError(f"mx-smi --show-clock: {exc}") from exc
+        ambient_env = {key: os.environ[key] for key in ENV_KEYS
+                       if key in os.environ}
+        return ClockSnapshot(
+            timestamp=time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+            devices=devices,
+            selected_device=self._select_clock_device(devices, ambient_env),
         )
 
     # ------------------------------------------------------------------
@@ -336,8 +390,8 @@ class MetaXBackend:
         return aliases.get(chip_raw, chip_raw)
 
     @staticmethod
-    def _parse_devices(text: str) -> tuple[str | None, int]:
-        devices: dict[int, str] = {}
+    def _parse_devices(text: str) -> tuple[str | None, tuple[dict[str, str], ...]]:
+        devices: dict[int, dict[str, str]] = {}
         unrecognized: list[str] = []
         for raw_line in text.splitlines():
             line = raw_line.strip()
@@ -352,19 +406,141 @@ class MetaXBackend:
             rest = match.group(3)
             if "not available" in rest.lower() or "unavailable" in rest.lower():
                 raise ValueError(f"GPU#{index} is not available: {line}")
-            if "UUID:" not in rest:
+            uuid_match = re.search(r"UUID:\s*([^\s)]+)", rest)
+            if uuid_match is None:
                 raise ValueError(f"GPU#{index} has no UUID and is not usable: {line}")
-            if index in devices and devices[index] != model:
+            bus_match = re.search(
+                r"\b([0-9a-fA-F]{4}:[0-9a-fA-F]{2}:[0-9a-fA-F]{2}\.[0-9a-fA-F])\b",
+                rest)
+            entry = {
+                "index": str(index),
+                "model": model,
+                "pci_bus_id": bus_match.group(1) if bus_match else "",
+                "uuid": uuid_match.group(1),
+            }
+            if index in devices and devices[index]["model"] != model:
                 raise ValueError(
-                    f"GPU#{index} reported with two models: {devices[index]} and {model}")
-            devices[index] = model
+                    f"GPU#{index} reported with two models: "
+                    f"{devices[index]['model']} and {model}")
+            devices[index] = entry
         if not devices:
             if unrecognized:
                 raise ValueError(f"unrecognized output: {unrecognized[0]}")
-            return None, 0
-        models = sorted(set(devices.values()))
+            return None, ()
+        models = sorted({entry["model"] for entry in devices.values()})
         chip = models[0] if len(models) == 1 else "mixed"
-        return chip, len(devices)
+        return chip, tuple(devices[index] for index in sorted(devices))
+
+    @staticmethod
+    def _select_device(devices: tuple[dict[str, str], ...],
+                       ambient_env: Mapping[str, str]) -> dict[str, str] | None:
+        """Maps the visibility filter to the physical device the runtime sees.
+
+        A single numeric or UUID token selects that device. No filter selects
+        device 0, the runtime default. A multi-device filter is left
+        unresolved because the first logical device depends on the runtime's
+        order, which the probe cannot observe without executing device code.
+        When both visibility variables are set they must name the same
+        physical device; otherwise the selection is ambiguous and unresolved.
+        The contract spelling (CUDA_VISIBLE_DEVICES) is recorded as
+        `visibility`, and both variables stay in `visibility_vars`.
+        """
+        by_index = {entry["index"]: entry for entry in devices}
+        by_uuid = {entry["uuid"]: entry for entry in devices}
+        filters: list[tuple[str, str, dict[str, str]]] = []
+        for name in DEVICE_ENV_KEYS:
+            if name not in ambient_env:
+                continue
+            tokens = [token.strip() for token in ambient_env[name].split(",")
+                      if token.strip()]
+            if len(tokens) != 1:
+                return None
+            entry = by_index.get(tokens[0]) or by_uuid.get(tokens[0])
+            if entry is None:
+                return None
+            filters.append((name, ambient_env[name], entry))
+        if not filters:
+            selected = dict(by_index.get("0", devices[0])) if devices else None
+            if selected is not None:
+                selected["visibility"] = "unset"
+                selected["visibility_vars"] = {}
+            return selected
+        if len({entry["pci_bus_id"] for _, _, entry in filters}) > 1:
+            return None
+        name, value, entry = filters[0]
+        selected = dict(entry)
+        selected["visibility"] = f"{name}={value}"
+        selected["visibility_vars"] = {
+            key: ambient_env[key] for key in DEVICE_ENV_KEYS
+            if key in ambient_env
+        }
+        return selected
+
+    @staticmethod
+    def _parse_clock(text: str) -> tuple[dict[str, str | int], ...]:
+        """Parses `mx-smi --show-clock` into per-GPU clock records.
+
+        The output is a sequence of `GPU#<n> <model> <pci>` blocks with
+        `XCORE/MC/VPUE/VPUD : <mhz> MHz` lines. A GPU without an XCORE value
+        is malformed evidence, not a zero clock.
+        """
+        devices: list[dict[str, str | int]] = []
+        current: dict[str, str | int] | None = None
+        for raw_line in text.splitlines():
+            line = raw_line.strip()
+            match = CLOCK_GPU_RE.match(line)
+            if match:
+                current = {
+                    "index": match.group(1),
+                    "model": match.group(2),
+                    "pci_bus_id": match.group(3),
+                }
+                devices.append(current)
+                continue
+            match = CLOCK_VALUE_RE.match(line)
+            if match and current is not None:
+                name = match.group(1).lower()
+                mhz = int(match.group(2))
+                current[f"{name}_mhz"] = mhz
+                if name == "xcore":
+                    current["xcore_state"] = clock_state(mhz)
+        if not devices:
+            raise ValueError("no GPU clock blocks recognized")
+        missing = [device["index"] for device in devices
+                   if "xcore_mhz" not in device]
+        if missing:
+            raise ValueError(f"no XCORE clock for GPU(s) {missing}")
+        return tuple(devices)
+
+    @staticmethod
+    def _select_clock_device(devices: tuple[dict[str, str | int], ...],
+                             ambient_env: Mapping[str, str]) -> dict[str, str | int] | None:
+        """Resolves the visibility filter for the clock snapshot.
+
+        Only numeric indexes and PCI bus ids can be matched against
+        `mx-smi --show-clock`, which carries no UUIDs; a UUID filter is left
+        unresolved. This is a clock-state convenience, not device provenance;
+        the probe's `selected_device` remains the provenance source.
+        """
+        for name in DEVICE_ENV_KEYS:
+            token = ambient_env.get(name, "").strip()
+            if not token:
+                continue
+            if "," in token:
+                return None
+            selected = next((entry for entry in devices
+                             if entry["index"] == token
+                             or entry["pci_bus_id"] == token), None)
+            if selected is None:
+                return None
+            item = dict(selected)
+            item["visibility"] = f"{name}={token}"
+            return item
+        selected = next((entry for entry in devices if entry["index"] == "0"),
+                        devices[0])
+        item = dict(selected)
+        item["visibility"] = "unset"
+        return item
 
     @staticmethod
     def _parse_versions(text: str) -> dict[str, str | None]:
