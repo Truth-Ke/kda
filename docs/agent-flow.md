@@ -15,11 +15,12 @@ constraints below always apply.
    burst and the declared A/A threshold.
 3. **Evidence before knowledge.** Nothing becomes "verified knowledge" without
    recorded evidence. Wiki write-back is a separate, reviewed step.
-4. **Formal evidence is KDA evidence.** `run_001` and later come from the
-   `task.yaml` stage commands; a direct `bash scripts/...` run is development.
+4. **Formal evidence is KDA evidence.** Formal runs (any unique `run_*` id,
+   e.g. `run_001`) come from the `task.yaml` stage commands; a direct
+   `bash scripts/...` run is development.
 5. **Thresholds are declared, not discovered.** The A/A threshold is frozen in
-   `docs/plan.md` before the baseline and never widened after seeing a
-   candidate.
+   `docs/plan.md` before the first formal candidate benchmark and never
+   widened after seeing a candidate.
 
 ## Loop
 
@@ -76,7 +77,7 @@ holds.
 | --- | --- |
 | Probe | `environment.json` exits 0 and names the chip, device visibility, SDK and compiler. |
 | Draft | `docs/draft.md` records the inspected baseline, ranked directions and the evidence needed to promote or reject. |
-| Plan | `docs/plan.md` freezes tolerances, comparison method, A/A gates and stop conditions before any candidate data exists. |
+| Plan | `docs/plan.md` freezes tolerances, comparison method, A/A gates and stop conditions before the first formal candidate benchmark; exploratory dev data may inform it. |
 | Build | The run-scoped `manifest.json`, `source.sha256`, `binary.sha256` and the measured `runner` are declared and consistent. |
 | Validate | `correctness.json` passes with the declared negatives and invariants, and names the same binary hash as the build. |
 | Benchmark | `benchmark.json` passes `--check-benchmark`: A/A at or below the frozen gate, a valid clock class, the window floor met and one shared burst. |
@@ -131,8 +132,9 @@ task, not from a new backend.
 - `docs/plan.md`: the executable plan with frozen semantics, shapes,
   tolerances, measurement method, gates and thresholds.
 
-Do not edit operator code before the draft exists; do not freeze thresholds
-after seeing candidate data.
+Exploratory `run_dev*` code and profiling may precede the draft. `docs/draft.md`
+and `docs/plan.md` must exist before the first formal benchmark; do not freeze
+thresholds after seeing candidate data.
 
 Freeze before timing: `tolerance_basis`, `baseline_class`, the comparison
 method, the per-workload A/A thresholds and the regression thresholds. If a
@@ -268,8 +270,9 @@ stale GO would release the runner early.
 when pinned, `KDA_DEVICE` for the stage script. `KDA_ROOT` names the checkout
 that launched the stage, so a stage script can call `"$KDA_ROOT/scripts/kda.py"`
 without hard-coding the path. The scripts source `scripts/kda_guard.sh` and
-refuse a formal run (`run_001`+) unless the stage values match the stage and
-run id; `validate.sh` and `benchmark.sh` also require the predecessor stage's
+refuse a formal run (any `run_*` id outside `run_dev*`) unless the stage
+values match the stage and run id; `validate.sh` and `benchmark.sh` also
+require the predecessor stage's
 `artifacts.json` and a zero exit in its `command.json`. Development runs
 (`run_dev*`) are exempt.
 

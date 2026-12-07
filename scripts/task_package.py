@@ -20,6 +20,8 @@ from typing import Any, Iterable
 
 import yaml
 
+from duel_evidence import PER_SHAPE_FLOOR_RULE
+
 DEFAULT_ALLOWLIST = (
     "src/",
     "scripts/build.sh",
@@ -179,39 +181,64 @@ def load(path: str | Path, workspace: str | Path) -> dict:
     if promotion is not None:
         if not isinstance(promotion, dict):
             raise PackageError("task.yaml: promotion must be an object")
-        lambda_value = promotion.get("lambda")
-        if not isinstance(lambda_value, (int, float)) or isinstance(
-                lambda_value, bool) or lambda_value < 1:
-            raise PackageError("task.yaml: promotion.lambda must be >= 1")
-        tie = promotion.get("tie_pct")
-        if not isinstance(tie, (int, float)) or isinstance(tie, bool) or tie < 0:
-            raise PackageError("task.yaml: promotion.tie_pct must be >= 0")
-        broken = promotion.get("broken_fraction_max")
-        if not isinstance(broken, (int, float)) or isinstance(
-                broken, bool) or not 0 <= broken <= 1:
-            raise PackageError(
-                "task.yaml: promotion.broken_fraction_max must be in [0,1]")
-        minimum = promotion.get("min_official_workloads")
-        if not isinstance(minimum, int) or isinstance(minimum, bool) or minimum <= 0:
-            raise PackageError(
-                "task.yaml: promotion.min_official_workloads must be positive")
-        weights = promotion.get("guard_weights")
-        if not isinstance(weights, dict) or not weights:
-            raise PackageError(
-                "task.yaml: promotion.guard_weights must be a non-empty object")
-        for name, weight in weights.items():
-            if name not in names:
+        rule = promotion.get("rule")
+        if rule == PER_SHAPE_FLOOR_RULE:
+            regression_floor = promotion.get("regression_floor_pct")
+            if (not isinstance(regression_floor, (int, float))
+                    or isinstance(regression_floor, bool)
+                    or not -0.5 <= regression_floor <= 0):
                 raise PackageError(
-                    f"task.yaml: promotion weight names unknown workload {name}")
-            if not isinstance(weight, (int, float)) or isinstance(
-                    weight, bool) or weight < 0:
+                    "task.yaml: promotion.regression_floor_pct must be in "
+                    "[-0.5, 0]")
+            win_floor = promotion.get("win_floor_pct")
+            if (not isinstance(win_floor, (int, float))
+                    or isinstance(win_floor, bool)
+                    or not 0 <= win_floor <= 0.5):
                 raise PackageError(
-                    f"task.yaml: promotion weight for {name} must be >= 0")
-        official = [name for name, weight in weights.items() if weight > 0]
-        if len(official) < minimum:
+                    "task.yaml: promotion.win_floor_pct must be in [0, 0.5]")
+            aa_validity = promotion.get("aa_validity_pct")
+            if (not isinstance(aa_validity, (int, float))
+                    or isinstance(aa_validity, bool)
+                    or not 0 <= aa_validity <= 1.0):
+                raise PackageError(
+                    "task.yaml: promotion.aa_validity_pct must be in [0, 1.0]")
+        elif rule is not None:
             raise PackageError(
-                "task.yaml: promotion.min_official_workloads exceeds the "
-                "positive-weight workload count")
+                f"task.yaml: unknown promotion.rule {rule!r}")
+        else:
+            lambda_value = promotion.get("lambda")
+            if not isinstance(lambda_value, (int, float)) or isinstance(
+                    lambda_value, bool) or lambda_value < 1:
+                raise PackageError("task.yaml: promotion.lambda must be >= 1")
+            tie = promotion.get("tie_pct")
+            if not isinstance(tie, (int, float)) or isinstance(tie, bool) or tie < 0:
+                raise PackageError("task.yaml: promotion.tie_pct must be >= 0")
+            broken = promotion.get("broken_fraction_max")
+            if not isinstance(broken, (int, float)) or isinstance(
+                    broken, bool) or not 0 <= broken <= 1:
+                raise PackageError(
+                    "task.yaml: promotion.broken_fraction_max must be in [0,1]")
+            minimum = promotion.get("min_official_workloads")
+            if not isinstance(minimum, int) or isinstance(minimum, bool) or minimum <= 0:
+                raise PackageError(
+                    "task.yaml: promotion.min_official_workloads must be positive")
+            weights = promotion.get("guard_weights")
+            if not isinstance(weights, dict) or not weights:
+                raise PackageError(
+                    "task.yaml: promotion.guard_weights must be a non-empty object")
+            for name, weight in weights.items():
+                if name not in names:
+                    raise PackageError(
+                        f"task.yaml: promotion weight names unknown workload {name}")
+                if not isinstance(weight, (int, float)) or isinstance(
+                        weight, bool) or weight < 0:
+                    raise PackageError(
+                        f"task.yaml: promotion weight for {name} must be >= 0")
+            official = [name for name, weight in weights.items() if weight > 0]
+            if len(official) < minimum:
+                raise PackageError(
+                    "task.yaml: promotion.min_official_workloads exceeds the "
+                    "positive-weight workload count")
     return {
         "package_id": package_id,
         "package_path": str(package),

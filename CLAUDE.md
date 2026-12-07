@@ -63,16 +63,18 @@ promotion. It is not a generic NVIDIA workflow any more.
 1. Create the external task workspace from `prompts/task-workspace.md`; active workspaces live under the sibling `metax-tasks/` directory.
 2. Read the task workspace, then query `skills/MetaX-KernelWiki` through its
    own scripts (`query.py`, `get_page.py`, `get_code.py`); do not copy Wiki
-   content into the task or this repository. If an operator implementation
-   template matches, start from it and record its id in `docs/draft.md`.
+   content into the task or this repository. Templates are optional references;
+   if one matches, record its id in `docs/draft.md`.
    Read `platforms/docs/metax-platform.md` before writing the build script; it has the
    validated build/link line, device visibility and timer facts.
 3. Fill in the Task Contract (`task.yaml`, `docs/draft.md`, `docs/plan.md`)
    with target/device visibility, kernel, baseline class, correctness
    tolerance basis, benchmark method, commands, evidence paths and acceptance.
 4. `python3 scripts/kda.py probe --platform metax --output runs/<id>/environment.json`.
-5. Write `docs/draft.md`, then the executable `docs/plan.md`.
-6. Implement one candidate at a time; write `runs/<id>/candidate.txt`, run
+5. After exploration, write `docs/draft.md` and the executable `docs/plan.md`
+   before the first formal benchmark.
+6. Implement one formal candidate identity at a time; a candidate may contain
+   multiple shape-dispatched kernels. Write `runs/<id>/candidate.txt`, run
    build and correctness before timing, and keep the run-scoped source/binary
    hashes, `manifest.json` and measured `runner` consistent across correctness
    and benchmark. Formal runs go through the task.yaml KDA commands; a direct
@@ -112,7 +114,7 @@ RSI harness commands (campaigns, evidence, statistics):
 python3 -m rsi.kda_rsi campaign-preflight --campaign MANIFEST \
   --preflight SPEC.json --output PREFLIGHT.json
 python3 -m rsi.kda_rsi campaign-freeze --campaign MANIFEST \
-  --preflight PREFLIGHT.json --output FREEZE.json   # clean checkout only
+  --preflight PREFLIGHT.json --output FREEZE.json   # records dirty state
 python3 -m rsi.kda_rsi campaign-evidence --campaign MANIFEST \
   [--collect] --output EVIDENCE_CHECK.json
 python3 -m rsi.kda_rsi run --campaign MANIFEST --campaign-role validation \

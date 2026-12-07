@@ -13,9 +13,9 @@ is queried through its own scripts, never copied into the workspace.
       `used` must be a subset of `pages_hit`. A stage with no query has
       nothing to evidence. (The RSI harness enforces this on append and in
       campaign evidence; see `rsi/README.md`.)
-- [ ] If an operator template matches, record its id and start from it; if
-      none matches, record the archetype card you used and build the harness
-      from this contract.
+- [ ] If an operator template matches, record its id as a reference; if none
+      matches, record the archetype card you used and build the harness from
+      this contract. A novel design is valid.
 - [ ] Do not copy Wiki prose, schema or code indices into the task workspace;
       cite the page id and use `get_code.py` for code.
 - [ ] Label NVIDIA-specific content as comparative; it is not a MetaX fact.

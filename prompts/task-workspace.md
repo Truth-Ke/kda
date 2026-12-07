@@ -12,10 +12,11 @@ the freeze rules and the stop conditions. Two companions do not replace it:
   contract; if they disagree, this file wins.
 
 Copy this file into an external task workspace; do not put task data in the
-KDA repository. Use `run_000` for the environment probe and `run_001` for the
-first candidate round. Use `run_dev*` for every non-formal run (probes,
-calibration, retries): only that prefix is exempt from the provenance and
-predecessor guards. Keep one workspace per operator.
+KDA repository. Use `run_dev*` for every non-formal run (probes, calibration,
+spikes, retries): only that prefix is exempt from the provenance and
+predecessor guards. Formal runs may use any unique `run_*` id; `run_000` and
+`run_001` are examples, not a required numbering. Keep one workspace per
+operator.
 
 ## Read first
 
@@ -49,7 +50,7 @@ from `task.yaml` and the Wiki, not from previous task code.
 │   │   └── attempts.jsonl # one summary line per attempt
 │   ├── validate/          # KDA log (same attempts layout)
 │   ├── benchmark_log/     # KDA log (same attempts layout; benchmark.json is the evidence)
-│   ├── environment.json   # probe snapshot (run_000, copied or re-probed)
+│   ├── environment.json   # probe snapshot (copied or re-probed per run)
 │   ├── correctness.json
 │   └── benchmark.json
 ├── candidates.jsonl
@@ -85,7 +86,7 @@ in `docs/plan.md` blocks timing.
 task:
   name: <operator>-<scope>
   objective: <user-facing goal>
-  run_id_convention: "run_000 for the environment probe; run_001+ for candidate rounds"
+  # optional: run_id_convention: "<how you name formal runs>"
 
 target:
   platform: metax
@@ -162,7 +163,7 @@ commands:
   diagnose: "bash scripts/diagnose.sh"
 
 evidence:
-  environment: runs/run_000/environment.json   # shared probe snapshot; copy to runs/$RUN_ID/environment.json only if the run environment differs
+  environment: runs/<probe_run>/environment.json   # shared probe snapshot; copy to runs/$RUN_ID/environment.json only if the run environment differs
   candidate: runs/$RUN_ID/candidate.txt
   build_hashes: runs/$RUN_ID/build/{source.sha256,binary.sha256,manifest.json,runner}
   stage_logs: runs/$RUN_ID/{build,validate,benchmark_log}/
@@ -196,12 +197,12 @@ executes the command without a shell. `--device` sets
 `CUDA_VISIBLE_DEVICES` and `MACA_VISIBLE_DEVICES` for the stage and records
 `KDA_DEVICE`; do not rely on the ambient environment. A bare
 `bash scripts/...` run is development, not recorded stage evidence. A formal
-run (`run_001` and later) must be produced only through these commands; the
-scripts enforce it with the provenance check below. Development runs may use
-`run_dev*` and are exempt. `--timeout 1800` is a backstop; the task's own
-scripts should still bound their subprocesses. Probe with
-`kda.py probe --platform metax --device "$DEVICE" --output
-runs/run_000/environment.json`; a missing, stale or malformed declared JSON
+run (any unique `run_*` id outside `run_dev*`) must be produced only through
+these commands; the scripts enforce it with the provenance check below.
+Development runs may use `run_dev*` and are exempt. `--timeout 1800` is a
+backstop; the task's own scripts should still bound their subprocesses. Probe
+with `kda.py probe --platform metax --device "$DEVICE" --output
+runs/<probe_run>/environment.json`; a missing, stale or malformed declared JSON
 fails a stage with exit 5, because a declared JSON must be written during that
 stage, not reused. The stage command's own exit code still wins.
 `--expect-json` is repeatable; declare each promised JSON
@@ -525,9 +526,9 @@ correctness, not an implementation detail.
 
 ## Freeze rules
 
-1. **Draft before code, plan before timing.** `docs/draft.md` must exist before
-   the first operator source file; `docs/plan.md` must exist before the first
-   candidate benchmark.
+1. **Draft before formal timing.** Exploratory `run_dev*` code and profiling
+   may precede the draft; `docs/draft.md` and `docs/plan.md` must exist before
+   the first formal candidate benchmark.
 2. **Tolerance basis is frozen before candidate timing.** Choose it from the
    dtype, accumulation and the baseline's observed error distribution. If a
    candidate forces a change, record a new plan version and the reason; never
@@ -541,7 +542,9 @@ correctness, not an implementation detail.
    larger-scale negative.
 5. **Device provenance is physical and logical.** Record the visibility
    variable and `pci_bus_id`. `mcGetDevice()` alone reports the logical index.
-6. **One candidate at a time.** Keep the previous candidate's evidence and
+6. **One formal identity at a time.** A candidate may contain multiple kernels
+   selected by shape; one formal run still has one candidate id, one binary and
+   one correctness/benchmark pair. Keep the previous candidate's evidence and
    parent link; a newer build does not automatically supersede an older one.
    A baseline candidate records `parent: "none"` (or `"baseline"`).
 7. **A rebuild invalidates correctness.** `correctness.json` and
@@ -552,14 +555,14 @@ correctness, not an implementation detail.
    noise; otherwise report the runs as not comparable. Do not compare medians
    from separate processes as if they were one benchmark.
 9. **The A/A threshold is declared, not discovered.** Write the per-workload
-   threshold in `docs/plan.md` before the baseline run; use the same number in
-   every later run. A measured A/A above it invalidates the run: increase the
-   shared burst/window or mark the workload not comparable. Never widen the
-   gate after seeing a candidate.
-10. **Formal runs are KDA runs.** `run_001` and later are produced only by the
-    `task.yaml` stage commands; the scripts refuse a direct formal invocation.
-    `run_dev*` is exempt development evidence and is never cited as a formal
-    result.
+   threshold in `docs/plan.md` before the first formal candidate benchmark; use
+   the same number in every later run. A measured A/A above it invalidates the
+   run: increase the shared burst/window or mark the workload not comparable.
+   Never widen the gate after seeing a candidate.
+10. **Formal runs are KDA runs.** Formal runs (any unique `run_*` id outside
+    `run_dev*`) are produced only by the `task.yaml` stage commands; the
+    scripts refuse a direct formal invocation. `run_dev*` is exempt development
+    evidence and is never cited as a formal result.
 
 ## Checklist index
 
@@ -615,10 +618,10 @@ python3 /mnt2/kezengxiang/inference/kerenl/kda/skills/MetaX-KernelWiki/scripts/q
   "<operator> <dtype>" --chip c500 --compact
 ```
 
-If an operator implementation template matches, start from it and record the
-template id and the kernel-archetype card in `docs/draft.md`. If none matches,
-use the archetype card for the kernel shape and write the harness from this
-template. Do not copy Wiki prose into the task workspace.
+Operator implementation templates are optional references. If one matches,
+record its id and the kernel-archetype card in `docs/draft.md`; a novel design
+is equally valid. Record the design rationale either way. Do not copy Wiki
+prose into the task workspace.
 
 ## Stop conditions
 

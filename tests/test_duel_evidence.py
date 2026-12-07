@@ -86,6 +86,54 @@ def write_package(root: Path) -> dict:
     return {"package": package, "workspace": workspace, "manifest": manifest}
 
 
+def write_v27_package(root: Path) -> dict:
+    package = root / "package"
+    workspace = root / "work"
+    (package / "eval").mkdir(parents=True)
+    workspace.mkdir()
+    task = package / "task.yaml"
+    task.write_text(
+        "kernel:\n"
+        "  workloads:\n"
+        "    - name: main\n"
+        "    - name: guard\n"
+        "    - name: guard2\n"
+        "benchmark:\n"
+        "  ab_frozen:\n"
+        "    aa_thresholds_pct: {main: 3.0, guard: 3.0, guard2: 3.0}\n"
+        "    abba_groups: 8\n"
+        "    burst_target_ms: 2.5\n"
+        "    window_floor_ms: 2.0\n"
+        "promotion:\n"
+        "  rule: per_shape_floor/1\n"
+        "  regression_floor_pct: -0.5\n"
+        "  win_floor_pct: 0.5\n"
+        "  aa_validity_pct: 1.0\n",
+        encoding="utf-8")
+    evaluator = package / "eval" / "reference.py"
+    evaluator.write_text("pass\n", encoding="utf-8")
+    held = package / "held_out.json"
+    held.write_text(
+        json.dumps({"workloads": [
+            {"name": "held", "aa_threshold_pct": 3.0}]}),
+        encoding="utf-8")
+    manifest = {
+        "package_id": "pkg-duel-v27",
+        "task_yaml": "task.yaml",
+        "task_yaml_sha256": sha(task),
+        "evaluator_files": {"eval/reference.py": sha(evaluator)},
+        "held_out": "held_out.json",
+        "held_out_sha256": sha(held),
+        "allowlist": ["src/", "scripts/build.sh", "runs/", "docs/",
+                      "STATUS.md", "KDA_ISSUES.md"],
+    }
+    (package / "package.json").write_text(json.dumps(manifest), encoding="utf-8")
+    (workspace / "task.yaml").write_text("read-only\n", encoding="utf-8")
+    (workspace / "scripts").mkdir()
+    (workspace / "scripts" / "build.sh").write_text("old\n", encoding="utf-8")
+    return {"package": package, "workspace": workspace, "manifest": manifest}
+
+
 def contract_for(package: Path, workspace: Path) -> dict:
     return task_package.load(package, workspace)
 
@@ -328,6 +376,114 @@ class DuelEvidenceTest(unittest.TestCase):
                       entries[1]["task_package"])
         self.assertEqual(entries[1]["task_package"]["held_out_sha256"],
                          sha(self.package / "held_out.json"))
+
+
+def v27_document(contract: dict, deltas: list[float], aas: list[float],
+                 summary: dict) -> dict:
+    names = ["main", "guard", "guard2", "held"]
+    weights = [1.0, 0.5, 0.5, 0.0]
+    official = [True, True, True, False]
+    workloads = []
+    for name, delta, aa, weight, is_official in zip(
+            names, deltas, aas, weights, official):
+        candidate = 10.0 * (1.0 - delta / 100.0)
+        row = workload(name, 10.0, candidate, [delta] * 8,
+                       weight, is_official)
+        row["aa_measured_pct"] = aa
+        workloads.append(row)
+    doc = document(contract)
+    doc["task_package"] = {
+        "package_id": contract["package_id"],
+        "task_yaml_sha256": contract["task_yaml_sha256"],
+    }
+    doc["policy"] = copy.deepcopy(contract["promotion"])
+    doc["workloads"] = workloads
+    doc["summary"] = summary
+    return doc
+
+
+class PerShapeFloorDuelTest(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.root = Path(self.temp.name)
+        paths = write_v27_package(self.root)
+        self.package = paths["package"]
+        self.workspace = paths["workspace"]
+        self.contract = contract_for(self.package, self.workspace)
+
+    def tearDown(self):
+        self.temp.cleanup()
+
+    def test_accepts_one_win_and_no_regression(self):
+        doc = v27_document(
+            self.contract,
+            [2.0, 0.1, -0.49, 0.0],
+            [0.2, 0.3, 0.4, 0.5],
+            {"wins": 1, "regressions": 0, "decision": "candidate"})
+        self.assertEqual(
+            duel_evidence.check_duel(doc, self.contract, expected_device=2),
+            [])
+
+    def test_minus_0_5_is_allowed(self):
+        doc = v27_document(
+            self.contract,
+            [2.0, 0.0, -0.5, 0.0],
+            [0.2, 0.3, 0.4, 0.5],
+            {"wins": 1, "regressions": 0, "decision": "candidate"})
+        self.assertEqual(duel_evidence.check_duel(doc, self.contract), [])
+
+    def test_incumbent_with_regression_is_valid(self):
+        doc = v27_document(
+            self.contract,
+            [2.0, 0.0, -0.51, 0.0],
+            [0.2, 0.3, 0.4, 0.5],
+            {"wins": 1, "regressions": 1, "decision": "incumbent"})
+        self.assertEqual(duel_evidence.check_duel(doc, self.contract), [])
+
+    def test_minus_0_51_is_a_regression(self):
+        doc = v27_document(
+            self.contract,
+            [2.0, 0.1, -0.51, 0.0],
+            [0.2, 0.3, 0.4, 0.5],
+            {"decision": "candidate"})
+        problems = duel_evidence.check_duel(doc, self.contract)
+        self.assertTrue(any("guard2" in p for p in problems))
+
+    def test_win_threshold_uses_aa(self):
+        doc = v27_document(
+            self.contract,
+            [0.7, 0.0, 0.0, 0.0],
+            [0.9, 0.2, 0.2, 0.2],
+            {"decision": "candidate"})
+        problems = duel_evidence.check_duel(doc, self.contract)
+        self.assertTrue(problems)
+
+    def test_aa_above_validity_is_rejected(self):
+        doc = v27_document(
+            self.contract,
+            [2.0, 0.0, 0.0, 0.0],
+            [0.2, 1.1, 0.2, 0.2],
+            {"decision": "candidate"})
+        problems = duel_evidence.check_duel(doc, self.contract)
+        self.assertTrue(problems)
+
+    def test_weighted_and_broken_fraction_are_report_only(self):
+        doc = v27_document(
+            self.contract,
+            [2.0, -0.4, -0.4, 0.0],
+            [0.2, 0.3, 0.3, 0.5],
+            {"wins": 1, "regressions": 0, "decision": "candidate",
+             "weighted_delta_pct": -100.0, "broken_fraction": 1.0})
+        self.assertEqual(duel_evidence.check_duel(doc, self.contract), [])
+
+    def test_held_out_weight_zero_is_still_guarded(self):
+        doc = v27_document(
+            self.contract,
+            [2.0, 0.0, 0.0, -0.6],
+            [0.2, 0.3, 0.3, 0.5],
+            {"wins": 1, "regressions": 0, "decision": "candidate"})
+        problems = duel_evidence.check_duel(doc, self.contract)
+        self.assertTrue(any("held" in p for p in problems))
 
 
 if __name__ == "__main__":

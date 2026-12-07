@@ -48,15 +48,17 @@ are KDA and the Wiki.
    `python3 <kda>/scripts/kda.py probe --platform metax --device <n> --output runs/<id>/environment.json`.
    Pass `--device <n>` to every stage; it pins both visibility variables and
    records `KDA_DEVICE`.
-4. Write `docs/draft.md`: baseline and validation path, risks and unknowns,
-   ranked candidate directions, first steps, exact commands, evidence needed.
-5. Turn the draft into `docs/plan.md` with frozen semantics, shapes,
-   tolerances, measurement method and gates.
-6. Implement one candidate at a time. Write `runs/<id>/candidate.txt`, run
+4. After exploratory dev runs, write `docs/draft.md`: baseline and validation
+   path, risks and unknowns, ranked candidate directions, first steps, exact
+   commands, evidence needed.
+5. Turn the draft into `docs/plan.md` before the first formal benchmark, with
+   frozen semantics, shapes, tolerances, measurement method and gates.
+6. Implement one formal candidate identity at a time; a candidate may contain
+   multiple shape-dispatched kernels. Write `runs/<id>/candidate.txt`, run
    the build and the full correctness matrix through `scripts/kda.py run`;
    declare each promised evidence file with `--expect-json`/`--artifact` so a
-   missing or malformed artifact fails the stage. A formal run (`run_001`+)
-   must be a KDA run; the stage scripts enforce `KDA_STAGE`/`KDA_LOG_DIR` and
+   missing or malformed artifact fails the stage. A formal run must be a KDA
+   run; the stage scripts enforce `KDA_STAGE`/`KDA_LOG_DIR` and
    the predecessor stage's evidence. Use `run_dev*` for development. Build and
    validate record the same source/binary hashes. Do not time a candidate
    before it passes correctness, and do not bypass `benchmark.sh`'s

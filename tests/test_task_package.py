@@ -71,6 +71,53 @@ def write_package(root: Path) -> dict:
     return {"package": package, "workspace": workspace, "manifest": manifest}
 
 
+def write_v27_package(root: Path) -> dict:
+    package = root / "package"
+    workspace = root / "work"
+    (package / "eval").mkdir(parents=True)
+    workspace.mkdir()
+    task = package / "task.yaml"
+    task.write_text(
+        "kernel:\n"
+        "  workloads:\n"
+        "    - name: main\n"
+        "    - name: guard\n"
+        "benchmark:\n"
+        "  ab_frozen:\n"
+        "    aa_thresholds_pct: {main: 3.0, guard: 3.0}\n"
+        "    abba_groups: 8\n"
+        "    burst_target_ms: 2.5\n"
+        "    window_floor_ms: 2.0\n"
+        "promotion:\n"
+        "  rule: per_shape_floor/1\n"
+        "  regression_floor_pct: -0.5\n"
+        "  win_floor_pct: 0.5\n"
+        "  aa_validity_pct: 1.0\n",
+        encoding="utf-8")
+    evaluator = package / "eval" / "reference.py"
+    evaluator.write_text("pass\n", encoding="utf-8")
+    held = package / "held_out.json"
+    held.write_text(
+        json.dumps({"workloads": [
+            {"name": "held", "aa_threshold_pct": 3.0}]}),
+        encoding="utf-8")
+    manifest = {
+        "package_id": "pkg-test-v27",
+        "task_yaml": "task.yaml",
+        "task_yaml_sha256": sha(task),
+        "evaluator_files": {"eval/reference.py": sha(evaluator)},
+        "held_out": "held_out.json",
+        "held_out_sha256": sha(held),
+        "allowlist": ["src/", "scripts/build.sh", "runs/", "docs/",
+                      "STATUS.md", "KDA_ISSUES.md"],
+    }
+    (package / "package.json").write_text(json.dumps(manifest), encoding="utf-8")
+    (workspace / "task.yaml").write_text("read-only\n", encoding="utf-8")
+    (workspace / "scripts").mkdir()
+    (workspace / "scripts" / "build.sh").write_text("old\n", encoding="utf-8")
+    return {"package": package, "workspace": workspace, "manifest": manifest}
+
+
 class TaskPackageTest(unittest.TestCase):
     def test_load_reads_frozen_contract_and_held_out(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -117,6 +164,34 @@ class TaskPackageTest(unittest.TestCase):
                 paths,
                 "guard_weights: {main: 1.0, guard: 0.5, held: 0.0}",
                 "guard_weights: {main: 1.0, guard: 0.5, nope: 1.0}")
+            with self.assertRaises(task_package.PackageError):
+                task_package.load(paths["package"], paths["workspace"])
+
+    def test_v27_rule_loads_its_fields(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            paths = write_v27_package(Path(tmp))
+            contract = task_package.load(paths["package"], paths["workspace"])
+        self.assertEqual(contract["promotion"]["rule"], "per_shape_floor/1")
+        self.assertEqual(contract["promotion"]["regression_floor_pct"], -0.5)
+        self.assertEqual(contract["promotion"]["win_floor_pct"], 0.5)
+        self.assertEqual(contract["promotion"]["aa_validity_pct"], 1.0)
+        self.assertEqual(
+            contract["expected_workloads"], ["main", "guard", "held"])
+
+    def test_v27_missing_regression_floor_is_rejected(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            paths = write_v27_package(Path(tmp))
+            self._rewrite_task(
+                paths, "  regression_floor_pct: -0.5\n", "")
+            with self.assertRaises(task_package.PackageError):
+                task_package.load(paths["package"], paths["workspace"])
+
+    def test_v27_weakened_regression_floor_is_rejected(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            paths = write_v27_package(Path(tmp))
+            self._rewrite_task(
+                paths, "  regression_floor_pct: -0.5\n",
+                "  regression_floor_pct: -1.0\n")
             with self.assertRaises(task_package.PackageError):
                 task_package.load(paths["package"], paths["workspace"])
 

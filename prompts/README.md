@@ -21,8 +21,8 @@ session in a separate task workspace.
    `device_visibility`.
 4. Ask the agent to read the workspace, query `skills/MetaX-KernelWiki`, and
    probe the environment before changing code.
-5. Require `docs/draft.md` before implementation and `docs/plan.md` before
-   timing.
+5. Require `docs/draft.md` and `docs/plan.md` before the first formal
+   benchmark; exploratory `run_dev*` code may precede them.
 6. Run the loop with correctness before benchmark, bind the declared evidence
    with `--expect-json`, and record every decision.
 

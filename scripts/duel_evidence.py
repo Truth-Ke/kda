@@ -17,6 +17,7 @@ VISIBILITY_RE = re.compile(r"^CUDA_VISIBLE_DEVICES=(\d+)$")
 WINNERS = {"candidate", "incumbent", "tie"}
 AA_METHOD = "arm-median-half-split"
 DELTA_TOLERANCE = 0.05
+PER_SHAPE_FLOOR_RULE = "per_shape_floor/1"
 
 
 def _text(value: Any) -> bool:
@@ -50,6 +51,114 @@ def _policy(document: dict, contract: dict) -> tuple[dict, list[str]]:
         if policy.get(key) != expected.get(key):
             problems.append(f"policy.{key}: does not match the frozen package")
     return policy, problems
+
+
+def _check_per_shape_floor(document: dict, contract: dict) -> list[str]:
+    problems: list[str] = []
+    workloads = document.get("workloads")
+    if not isinstance(workloads, list) or not workloads:
+        return ["workloads: expected a non-empty list"]
+    promotion = contract["promotion"]
+    floor = float(promotion["regression_floor_pct"])
+    win_floor = float(promotion["win_floor_pct"])
+    aa_limit = float(promotion["aa_validity_pct"])
+    expected_names = set(contract.get("expected_workloads") or [])
+    names = set()
+    wins = regressions = 0
+    regressed: list[tuple[str, float]] = []
+    for index, workload in enumerate(workloads):
+        if not isinstance(workload, dict):
+            problems.append(f"workloads[{index}]: expected an object")
+            continue
+        name = workload.get("name")
+        if not _text(name):
+            problems.append(f"workloads[{index}]: name is required")
+            continue
+        names.add(name)
+        label = f"workload[{name}]"
+        incumbent = workload.get("incumbent_median_ms")
+        candidate = workload.get("candidate_median_ms")
+        if not _number(incumbent, positive=True):
+            problems.append(f"{label}.incumbent_median_ms: positive required")
+            continue
+        if not _number(candidate, positive=True):
+            problems.append(f"{label}.candidate_median_ms: positive required")
+            continue
+        expected_delta = (incumbent - candidate) / incumbent * 100.0
+        delta = workload.get("delta_pct")
+        if not _number(delta, signed=True):
+            problems.append(f"{label}.delta_pct: number required")
+        elif abs(float(delta) - expected_delta) > DELTA_TOLERANCE:
+            problems.append(
+                f"{label}.delta_pct: {delta} does not match medians "
+                f"{expected_delta:.4f}")
+        groups = workload.get("group_delta_pct")
+        groups_ok = isinstance(groups, list) and bool(groups) and all(
+            _number(value, signed=True) for value in groups)
+        if not groups_ok:
+            problems.append(
+                f"{label}.group_delta_pct: non-empty number list required")
+            paired_delta = expected_delta
+        else:
+            abba_groups = (contract.get("ab_frozen") or {}).get("abba_groups")
+            if (isinstance(abba_groups, int)
+                    and not isinstance(abba_groups, bool)
+                    and len(groups) != abba_groups):
+                problems.append(
+                    f"{label}.group_delta_pct: {len(groups)} groups != "
+                    f"frozen {abba_groups}")
+            paired_delta = float(median(groups))
+        paired = workload.get("paired_delta_pct")
+        if not _number(paired, signed=True):
+            problems.append(f"{label}.paired_delta_pct: number required")
+            gate_delta = paired_delta
+        else:
+            gate_delta = float(paired)
+            if groups_ok and abs(gate_delta - paired_delta) > DELTA_TOLERANCE:
+                problems.append(
+                    f"{label}.paired_delta_pct: {paired} does not match the "
+                    f"group median {paired_delta:.4f}")
+        aa = workload.get("aa_measured_pct")
+        if workload.get("aa_method") != AA_METHOD:
+            problems.append(
+                f"{label}.aa_method: expected {AA_METHOD!r}")
+        if not _number(aa):
+            problems.append(f"{label}.aa_measured_pct: non-negative required")
+            aa_value = 0.0
+        else:
+            aa_value = float(aa)
+            if aa_value > aa_limit:
+                problems.append(
+                    f"{label}.aa_measured_pct: {aa_value} exceeds the "
+                    f"{aa_limit:g} A/A validity limit")
+        if gate_delta < floor:
+            regressions += 1
+            regressed.append((name, gate_delta))
+        elif gate_delta > max(win_floor, aa_value):
+            wins += 1
+    if expected_names and names != expected_names:
+        missing = sorted(expected_names - names)
+        extra = sorted(names - expected_names)
+        if missing:
+            problems.append("workloads: missing " + ", ".join(missing))
+        if extra:
+            problems.append("workloads: unexpected " + ", ".join(extra))
+    summary = document.get("summary")
+    if not isinstance(summary, dict):
+        problems.append("summary: expected an object")
+        summary = {}
+    if summary.get("decision") == "candidate":
+        for name, delta in regressed:
+            problems.append(
+                f"workload[{name}].paired_delta_pct: {delta} is below the "
+                f"{floor:g} regression floor")
+    expected_decision = ("candidate" if wins > 0 and regressions == 0
+                         else "incumbent")
+    actual = summary.get("decision")
+    if actual != expected_decision:
+        problems.append(
+            f"summary.decision: {actual!r} != {expected_decision!r}")
+    return problems
 
 
 def check_duel(document: Any, contract: dict,
@@ -133,6 +242,11 @@ def check_duel(document: Any, contract: dict,
     for key in ("clock_before_mhz", "clock_after_mhz"):
         if not _number(document.get(key), positive=True):
             problems.append(f"{key}: expected a positive number")
+    promotion = contract.get("promotion")
+    if (isinstance(promotion, dict)
+            and promotion.get("rule") == PER_SHAPE_FLOOR_RULE):
+        problems.extend(_check_per_shape_floor(document, contract))
+        return problems
     policy, policy_problems = _policy(document, contract)
     problems.extend(policy_problems)
     weights = policy.get("guard_weights")
