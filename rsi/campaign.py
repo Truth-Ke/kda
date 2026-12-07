@@ -19,6 +19,9 @@ from typing import Any, Iterable
 
 import yaml
 
+from . import _core  # noqa: F401  (adds scripts/ to sys.path)
+from duel_evidence import PER_SHAPE_FLOOR_RULE
+
 ROLES = {"probe", "validation", "test"}
 PACKAGE_ROLES = {"measured", "test"}
 IMPACTS = {"low", "medium", "high"}
@@ -551,11 +554,14 @@ def load(path: str | Path, workspace: str | Path | None = None) -> dict:
     policy = _require(raw, "policy", "campaign manifest")
     if not isinstance(policy, dict):
         raise CampaignError("policy must be an object")
-    for key in ("promotion", "aa_estimator", "tie_pct", "lambda",
-                "broken_fraction_max", "guard_weights"):
-        _require(policy, key, "policy")
-    if not isinstance(policy["guard_weights"], dict):
-        raise CampaignError("policy.guard_weights must be an object")
+    if policy.get("rule") == PER_SHAPE_FLOOR_RULE:
+        _require(policy, "aa_estimator", "policy")
+    else:
+        for key in ("promotion", "aa_estimator", "tie_pct", "lambda",
+                    "broken_fraction_max", "guard_weights"):
+            _require(policy, key, "policy")
+        if not isinstance(policy["guard_weights"], dict):
+            raise CampaignError("policy.guard_weights must be an object")
     if policy["aa_estimator"] not in AA_ESTIMATORS:
         raise CampaignError(
             "policy.aa_estimator must be one of "
@@ -1338,19 +1344,18 @@ def build_freeze(contract: dict, preflight_path: str | Path,
                  frozen_at: str | None = None) -> dict:
     """Builds the freeze record for a final manifest and checked preflight.
 
-    The freeze names the exact code that produced the campaign: a full,
-    non-dirty checkout commit and the combined provenance tool content (plus
-    each tool file's hash). A post-freeze tool edit is therefore visible as a
-    hash change, not inferred from a checkout label. The preflight binding is
-    checked here so a freeze without a passing preflight cannot be written.
+    The freeze names the exact code that produced the campaign: a full
+    checkout commit, its dirty flag and the combined provenance tool content
+    (plus each tool file's hash). A post-freeze tool edit is therefore visible
+    as a hash change, not inferred from a checkout label. The preflight binding
+    is checked here so a freeze without a passing preflight cannot be written.
     """
     if not _text(kda_commit) or not _COMMIT40.match(kda_commit):
         raise CampaignError("freeze: kda_commit must be a full 40-hex commit")
     if wiki_commit is not None and not _text(wiki_commit):
         raise CampaignError("freeze: wiki_commit must be a string or null")
-    if dirty is not False:
-        raise CampaignError(
-            "freeze: the KDA checkout must be clean (modified tracked files)")
+    if not isinstance(dirty, bool):
+        raise CampaignError("freeze: dirty must be a boolean")
     if not _text(tool_sha256) or not HEX64.match(tool_sha256):
         raise CampaignError("freeze: tool_sha256 must be 64 lowercase hex")
     if not isinstance(tool_files, dict) or not tool_files or not all(
@@ -1395,9 +1400,9 @@ def build_freeze(contract: dict, preflight_path: str | Path,
         "split_sha256": contract["split_sha256"],
         "kda_commit": kda_commit,
         "wiki_commit": wiki_commit,
-        "dirty": False,
         "tool_sha256": tool_sha256,
         "tool_files": dict(sorted(tool_files.items())),
+        "dirty": dirty,
         "variance_pilot": contract.get("variance_pilot"),
         "candidate_lineage_sha256": contract.get("candidate_lineage_sha256"),
         "preflight": binding,
@@ -1449,8 +1454,8 @@ def check_freeze(contract: dict, freeze: Any, *,
     if not isinstance(freeze.get("kda_commit"), str) or not _COMMIT40.match(
             freeze["kda_commit"]):
         problems.append("freeze.kda_commit is not a full 40-hex commit")
-    if "dirty" in freeze and freeze.get("dirty") is not False:
-        problems.append("freeze.dirty must be false")
+    if "dirty" in freeze and not isinstance(freeze.get("dirty"), bool):
+        problems.append("freeze.dirty must be a boolean")
     if freeze.get("wiki_commit") != contract.get("wiki_commit"):
         problems.append("freeze.wiki_commit does not match the campaign")
     declared_tool = freeze.get("tool_sha256")

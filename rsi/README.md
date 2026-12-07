@@ -23,7 +23,7 @@ rsi/
   campaign_evidence.py # live directory self-check (stage log, ledgers, freeze records)
   paired_stats.py      # A/A-adjusted paired log-speedup CI
   run_campaign.py      # campaign hooks for the operator `run`
-  docs/                # rsi-v8..v24 cycle records and reviews
+  docs/                # rsi-v8..v27 cycle records and reviews
   evidence/            # per-cycle evidence collected from the campaigns
   tests/               # harness tests
 ```

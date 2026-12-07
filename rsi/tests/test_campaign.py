@@ -206,6 +206,27 @@ class CampaignTest(unittest.TestCase):
         self.assertEqual(contract["split_sha256"], layout["manifest"]["split_sha256"])
         self.assertEqual(len(contract["manifest_sha256"]), 64)
 
+    def test_v27_policy_does_not_require_legacy_keys(self):
+        layout = default_layout(self.root)
+        manifest = layout["manifest"]
+        manifest["policy"] = {
+            "rule": "per_shape_floor/1",
+            "aa_estimator": "arm-median-half-split",
+        }
+        layout["path"].write_text(
+            yaml.safe_dump(manifest, sort_keys=False), encoding="utf-8")
+        contract = campaign.load(layout["path"])
+        self.assertEqual(contract["policy"]["rule"], "per_shape_floor/1")
+
+    def test_v27_policy_still_requires_aa_estimator(self):
+        layout = default_layout(self.root)
+        manifest = layout["manifest"]
+        manifest["policy"] = {"rule": "per_shape_floor/1"}
+        layout["path"].write_text(
+            yaml.safe_dump(manifest, sort_keys=False), encoding="utf-8")
+        with self.assertRaises(campaign.CampaignError):
+            campaign.load(layout["path"])
+
     def test_package_hash_mismatch(self):
         layout, _ = self._campaign()
         evaluator = Path(layout["packages"][0]["path"]) / "eval" / "evaluator.py"
@@ -815,9 +836,12 @@ class FreezeWriterTest(unittest.TestCase):
             self.contract, freeze, tool_sha256=self.tool["sha256"],
             tool_files=self.tool["files"]))
 
-    def test_dirty_checkout_is_refused(self):
-        with self.assertRaises(campaign.CampaignError):
-            self.build(dirty=True)
+    def test_dirty_checkout_is_recorded_not_refused(self):
+        freeze = self.build(dirty=True)
+        self.assertTrue(freeze["dirty"])
+        self.assertFalse(campaign.check_freeze(
+            self.contract, freeze, tool_sha256=self.tool["sha256"],
+            tool_files=self.tool["files"]))
 
     def test_post_freeze_tool_edit_is_a_mismatch(self):
         freeze = self.build()

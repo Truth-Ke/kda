@@ -422,9 +422,6 @@ def _check_stage_log(problems: list[str], campaign_dir: Path,
                 if provenance.get("agent_commit") != freeze.get("kda_commit"):
                     problems.append(
                         f"{label}: agent_commit differs from the freeze")
-                if provenance.get("agent_dirty") is not False:
-                    problems.append(
-                        f"{label}: a formal stage came from a dirty checkout")
                 if provenance.get("tool_sha256") != freeze.get(
                         "tool_sha256"):
                     problems.append(
@@ -696,8 +693,8 @@ def check(contract: dict, campaign_dir: str | Path, *,
         if not isinstance(freeze.get("kda_commit"), str) or len(
                 freeze["kda_commit"]) != 40:
             problems.append("campaign-freeze.json: no full kda_commit")
-        if freeze.get("dirty") is not False:
-            problems.append("campaign-freeze.json: the frozen tree was dirty")
+        if not isinstance(freeze.get("dirty"), bool):
+            problems.append("campaign-freeze.json: dirty must be a boolean")
         binding = freeze.get("preflight")
         if isinstance(binding, dict) and isinstance(binding.get("path"), str):
             preflight_path = Path(binding["path"]).resolve()

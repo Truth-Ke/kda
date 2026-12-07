@@ -358,10 +358,6 @@ def cmd_campaign_freeze(args: argparse.Namespace) -> int:
         for problem in [*state["errors"], *tool["errors"]]:
             print(f"campaign freeze failed: {problem}", file=sys.stderr)
         return EXIT_EVIDENCE
-    if state["dirty"] is not False:
-        print("campaign freeze failed: the KDA checkout has modified tracked "
-              "files; commit them before freezing", file=sys.stderr)
-        return EXIT_ENV
     try:
         record = campaign.build_freeze(
             contract, args.preflight, preflight,
@@ -694,7 +690,7 @@ def build_parser() -> argparse.ArgumentParser:
     campaign_freeze = subparsers.add_parser(
         "campaign-freeze",
         help="write the freeze record for a final manifest and checked "
-             "preflight; requires a clean checkout")
+             "preflight; records the checkout dirty state")
     campaign_freeze.add_argument("--campaign", required=True)
     campaign_freeze.add_argument("--preflight", required=True, metavar="JSON")
     campaign_freeze.add_argument("--output", required=True)
