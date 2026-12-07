@@ -1,0 +1,10 @@
+{
+  "files": {
+    "AGENT_TASK.md": "dfd4c5f8f82c72fd73613ffa829d4e8598247ba11cc9dfc10ab742f8eccd00f6",
+    "README.template.md": "39b8477ae869077da8d41c3c5d29b6aac6767d74d74306f816eea09335af489c",
+    "build.sh": "bbeacc64676cfaf3dd447fe6ca09cfb15acaefecf768a5090989ddbccae90349",
+    "scripts/kda_guard.sh": "2292dfd13641d03750dc1187648fed5f5a430f84dc18ca6357b0769129991d83",
+    "task.yaml": "353e47f1d994f683d3d6c6d589c6cbb624dd11337a93fcb610a2bff416cb61a2"
+  },
+  "workspace": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v14/mcflashinfer-batch-decode"
+}

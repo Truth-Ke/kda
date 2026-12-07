@@ -1,0 +1,31 @@
+RSI v12 C500 negative controls (check-only; no GPU compute)
+
+Package: metax-eval/round-cont-opt/packages/mctlass-dense-gemm-v12
+Workspace: metax-tasks/cont-opt-mctlass/dense-gemm-v12
+Device: 2 (GPU 0 untouched)
+
+Command (all cases): python3 /tmp/kda-v12/scripts/kda.py check-duel
+  --duel <tampered.json> --task-package <package>
+  --workspace <workspace> --device 2
+
+Result: every tampered document exits 5; both formal duel documents exit 0.
+
+case                          exit  problem
+same_process=false              5   same_process: must be true
+missing_guard_weight            5   workload[main].guard_weight missing; official minimum
+aa_above_threshold              5   workload[main].aa_measured_pct 10.0 > frozen 3.0
+policy_lambda_mismatch          5   policy.lambda does not match the frozen package
+package_id_mismatch             5   task_package.package_id does not match package
+broken_fraction_over_cap        5   summary.decision 'candidate' != 'incumbent'
+workspace_added_file            5   workspace file added outside allowlist: reference.py
+
+check-workspace on the formal workspace: exit 0, 0 violations.
+check-benchmark --task-package on runs/run_002/benchmark.json: exit 0.
+check-duel on runs/run_004/duel.json and runs/run_005/duel.json: exit 0.
+
+The only failed formal stage was the first run_004 duel attempt (exit 6):
+the fixture guard used the default log name `duel` while the log directory is
+`duel_log`. The attempt is preserved at
+runs/run_004/duel_log/attempts/attempt_001/ and in the external ledger; the
+driver was fixed to pass `duel_log`, and attempt 2 passed. The failed attempt
+is not cited as positive evidence.

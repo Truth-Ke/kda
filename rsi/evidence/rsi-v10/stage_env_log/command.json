@@ -1,0 +1,15 @@
+{
+  "stage": "validate",
+  "attempt": 1,
+  "command": [
+    "bash",
+    "-c",
+    "printf \"KDA_ROOT=%s\\nKDA_STAGE=%s\\nKDA_LOG_DIR=%s\\nKDA_PLATFORM=%s\\nKDA_DEVICE=%s\\n\" \"$KDA_ROOT\" \"$KDA_STAGE\" \"$KDA_LOG_DIR\" \"$KDA_PLATFORM\" \"$KDA_DEVICE\" > docs/evidence/rsi-v10/stage_env.txt; python3 \"$KDA_ROOT/scripts/kda.py\" clock --help > docs/evidence/rsi-v10/clock_help.txt"
+  ],
+  "cwd": "/tmp/kda-v10",
+  "exit_code": 0,
+  "duration_s": 0.07,
+  "timed_out": false,
+  "started_at": 1796477859.159,
+  "ended_at": 1796477859.229
+}

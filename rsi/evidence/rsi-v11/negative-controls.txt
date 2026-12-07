@@ -1,0 +1,18 @@
+$ kda.py check-benchmark --benchmark bad_groups.json --window-floor-ms 2.0 --device 2 --task-package PACKAGE
+{
+  "benchmark": "/tmp/tmp.xG9QOldGl0/bad_groups.json",
+  "passed": false,
+  "window_floor_ms": 2.0,
+  "expected_device": 2,
+  "task_package": "mctlass-dense-gemm-v11",
+  "problems": [
+    "abba_groups: 4 != frozen 8"
+  ]
+}
+exit=5
+$ kda.py run --stage benchmark --log-dir logs --require-correctness bad_correctness.json -- bash -c true
+correctness gate failed: pass is not true
+exit=5
+$ kda.py check-benchmark --task-package BAD_PACKAGE (evaluator hash mutated)
+task package failed: package file changed: eval/validate.sh: f2815c8425160f8873eb2d8563cff402f9068afd24e0a19d96b24a941161d395 != fd1cf6d8aab8122f33efadc0e1b31e3a676cf2f2a84897dcad46d5aa6d3b5406
+exit=2

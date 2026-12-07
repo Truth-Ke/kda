@@ -1,0 +1,10 @@
+{
+  "benchmark": "/tmp/v9-neg/benchmark_nominima.json",
+  "passed": false,
+  "window_floor_ms": 2.0,
+  "expected_device": null,
+  "problems": [
+    "workload[main].burst_candidate_min: required positive integer (per-arm calibration minimum)",
+    "workload[main].burst_baseline_min: required positive integer (per-arm calibration minimum)"
+  ]
+}

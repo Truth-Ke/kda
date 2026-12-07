@@ -1,0 +1,86 @@
+{
+  "family": "mcoplib",
+  "stages": [
+    {
+      "family": "mcoplib",
+      "run_id": "run_001",
+      "stage": "build",
+      "exit_code": 0,
+      "duration_s": 254.293,
+      "stdout_tail": "{\"stage\": \"build\", \"attempt\": 4, \"run_id\": \"run_001\", \"formal\": true, \"exit_code\": 0, \"duration_s\": 253.894, \"log_dir\": \"runs/run_001/build\", \"artifacts\": \"runs/run_001/build/artifacts.json\", \"attempts_log\": \"runs/run_001/build/attempts.jsonl\", \"external_ledger\": \"/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/campaign-v13/ledgers/mcoplib.jsonl\", \"task_package\": \"mcoplib-moe-gate-v13\", \"device\": 1, \"campaign_check\": {\"campaign_id\": \"rsi-v13-generalization\", \"role\": \"validation\", \"passed\": true, \"workloads\": []}}\n",
+      "stderr_tail": ""
+    },
+    {
+      "family": "mcoplib",
+      "run_id": "run_001",
+      "stage": "validate",
+      "exit_code": 0,
+      "duration_s": 21.285,
+      "stdout_tail": "{\"stage\": \"validate\", \"attempt\": 4, \"run_id\": \"run_001\", \"formal\": true, \"exit_code\": 0, \"duration_s\": 20.936, \"log_dir\": \"runs/run_001/validate\", \"artifacts\": \"runs/run_001/validate/artifacts.json\", \"attempts_log\": \"runs/run_001/validate/attempts.jsonl\", \"external_ledger\": \"/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/campaign-v13/ledgers/mcoplib.jsonl\", \"task_package\": \"mcoplib-moe-gate-v13\", \"device\": 1, \"campaign_check\": {\"campaign_id\": \"rsi-v13-generalization\", \"role\": \"validation\", \"passed\": true, \"workloads\": [\"edge_tokens_1\", \"edge_tokens_1023\", \"edge_tokens_7\", \"edge_tokens_8192\", \"guard_e256_fp16\", \"guard_e320\", \"guard_e384\", \"guard_e448\", \"main\"]}}\n",
+      "stderr_tail": ""
+    },
+    {
+      "family": "mcoplib",
+      "run_id": "run_001",
+      "stage": "benchmark",
+      "exit_code": 0,
+      "duration_s": 32.209,
+      "stdout_tail": "{\"stage\": \"benchmark\", \"attempt\": 3, \"run_id\": \"run_001\", \"formal\": true, \"exit_code\": 0, \"duration_s\": 31.484, \"log_dir\": \"runs/run_001/benchmark_log\", \"artifacts\": \"runs/run_001/benchmark_log/artifacts.json\", \"attempts_log\": \"runs/run_001/benchmark_log/attempts.jsonl\", \"external_ledger\": \"/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/campaign-v13/ledgers/mcoplib.jsonl\", \"task_package\": \"mcoplib-moe-gate-v13\", \"device\": 1, \"benchmark_check\": {\"passed\": true, \"paths\": [\"/mnt2/kezengxiang/inference/kerenl/metax-tasks/v13/mcoplib-moe-gate/runs/run_001/benchmark.json\"], \"window_floor_ms\": 2.0, \"expected_device\": 1}, \"campaign_check\": {\"campaign_id\": \"rsi-v13-generalization\", \"role\": \"validation\", \"passed\": true, \"workloads\": [\"guard_e256_fp16\", \"guard_e320\", \"guard_e384\", \"guard_e448\", \"main\"]}}\n",
+      "stderr_tail": ""
+    },
+    {
+      "family": "mcoplib",
+      "run_id": "run_002",
+      "stage": "build",
+      "exit_code": 0,
+      "duration_s": 252.851,
+      "stdout_tail": "{\"stage\": \"build\", \"attempt\": 3, \"run_id\": \"run_002\", \"formal\": true, \"exit_code\": 0, \"duration_s\": 252.448, \"log_dir\": \"runs/run_002/build\", \"artifacts\": \"runs/run_002/build/artifacts.json\", \"attempts_log\": \"runs/run_002/build/attempts.jsonl\", \"external_ledger\": \"/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/campaign-v13/ledgers/mcoplib.jsonl\", \"task_package\": \"mcoplib-moe-gate-v13\", \"device\": 1, \"campaign_check\": {\"campaign_id\": \"rsi-v13-generalization\", \"role\": \"validation\", \"passed\": true, \"workloads\": []}}\n",
+      "stderr_tail": ""
+    },
+    {
+      "family": "mcoplib",
+      "run_id": "run_002",
+      "stage": "validate",
+      "exit_code": 0,
+      "duration_s": 22.079,
+      "stdout_tail": "{\"stage\": \"validate\", \"attempt\": 2, \"run_id\": \"run_002\", \"formal\": true, \"exit_code\": 0, \"duration_s\": 21.324, \"log_dir\": \"runs/run_002/validate\", \"artifacts\": \"runs/run_002/validate/artifacts.json\", \"attempts_log\": \"runs/run_002/validate/attempts.jsonl\", \"external_ledger\": \"/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/campaign-v13/ledgers/mcoplib.jsonl\", \"task_package\": \"mcoplib-moe-gate-v13\", \"device\": 1, \"campaign_check\": {\"campaign_id\": \"rsi-v13-generalization\", \"role\": \"validation\", \"passed\": true, \"workloads\": [\"edge_tokens_1\", \"edge_tokens_1023\", \"edge_tokens_7\", \"edge_tokens_8192\", \"guard_e256_fp16\", \"guard_e320\", \"guard_e384\", \"guard_e448\", \"main\"]}}\n",
+      "stderr_tail": ""
+    },
+    {
+      "family": "mcoplib",
+      "run_id": "run_002",
+      "stage": "benchmark",
+      "exit_code": 0,
+      "duration_s": 31.374,
+      "stdout_tail": "{\"stage\": \"benchmark\", \"attempt\": 2, \"run_id\": \"run_002\", \"formal\": true, \"exit_code\": 0, \"duration_s\": 30.755, \"log_dir\": \"runs/run_002/benchmark_log\", \"artifacts\": \"runs/run_002/benchmark_log/artifacts.json\", \"attempts_log\": \"runs/run_002/benchmark_log/attempts.jsonl\", \"external_ledger\": \"/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/campaign-v13/ledgers/mcoplib.jsonl\", \"task_package\": \"mcoplib-moe-gate-v13\", \"device\": 1, \"benchmark_check\": {\"passed\": true, \"paths\": [\"/mnt2/kezengxiang/inference/kerenl/metax-tasks/v13/mcoplib-moe-gate/runs/run_002/benchmark.json\"], \"window_floor_ms\": 2.0, \"expected_device\": 1}, \"campaign_check\": {\"campaign_id\": \"rsi-v13-generalization\", \"role\": \"validation\", \"passed\": true, \"workloads\": [\"guard_e256_fp16\", \"guard_e320\", \"guard_e384\", \"guard_e448\", \"main\"]}}\n",
+      "stderr_tail": ""
+    },
+    {
+      "family": "mcoplib",
+      "run_id": "run_003",
+      "stage": "build",
+      "exit_code": 0,
+      "duration_s": 250.721,
+      "stdout_tail": "{\"stage\": \"build\", \"attempt\": 2, \"run_id\": \"run_003\", \"formal\": true, \"exit_code\": 0, \"duration_s\": 250.363, \"log_dir\": \"runs/run_003/build\", \"artifacts\": \"runs/run_003/build/artifacts.json\", \"attempts_log\": \"runs/run_003/build/attempts.jsonl\", \"external_ledger\": \"/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/campaign-v13/ledgers/mcoplib.jsonl\", \"task_package\": \"mcoplib-moe-gate-v13\", \"device\": 1, \"campaign_check\": {\"campaign_id\": \"rsi-v13-generalization\", \"role\": \"validation\", \"passed\": true, \"workloads\": []}}\n",
+      "stderr_tail": ""
+    },
+    {
+      "family": "mcoplib",
+      "run_id": "run_003",
+      "stage": "validate",
+      "exit_code": 0,
+      "duration_s": 22.239,
+      "stdout_tail": "{\"stage\": \"validate\", \"attempt\": 2, \"run_id\": \"run_003\", \"formal\": true, \"exit_code\": 0, \"duration_s\": 21.261, \"log_dir\": \"runs/run_003/validate\", \"artifacts\": \"runs/run_003/validate/artifacts.json\", \"attempts_log\": \"runs/run_003/validate/attempts.jsonl\", \"external_ledger\": \"/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/campaign-v13/ledgers/mcoplib.jsonl\", \"task_package\": \"mcoplib-moe-gate-v13\", \"device\": 1, \"campaign_check\": {\"campaign_id\": \"rsi-v13-generalization\", \"role\": \"validation\", \"passed\": true, \"workloads\": [\"edge_tokens_1\", \"edge_tokens_1023\", \"edge_tokens_7\", \"edge_tokens_8192\", \"guard_e256_fp16\", \"guard_e320\", \"guard_e384\", \"guard_e448\", \"main\"]}}\n",
+      "stderr_tail": ""
+    },
+    {
+      "family": "mcoplib",
+      "run_id": "run_003",
+      "stage": "benchmark",
+      "exit_code": 0,
+      "duration_s": 31.649,
+      "stdout_tail": "{\"stage\": \"benchmark\", \"attempt\": 2, \"run_id\": \"run_003\", \"formal\": true, \"exit_code\": 0, \"duration_s\": 31.342, \"log_dir\": \"runs/run_003/benchmark_log\", \"artifacts\": \"runs/run_003/benchmark_log/artifacts.json\", \"attempts_log\": \"runs/run_003/benchmark_log/attempts.jsonl\", \"external_ledger\": \"/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/campaign-v13/ledgers/mcoplib.jsonl\", \"task_package\": \"mcoplib-moe-gate-v13\", \"device\": 1, \"benchmark_check\": {\"passed\": true, \"paths\": [\"/mnt2/kezengxiang/inference/kerenl/metax-tasks/v13/mcoplib-moe-gate/runs/run_003/benchmark.json\"], \"window_floor_ms\": 2.0, \"expected_device\": 1}, \"campaign_check\": {\"campaign_id\": \"rsi-v13-generalization\", \"role\": \"validation\", \"passed\": true, \"workloads\": [\"guard_e256_fp16\", \"guard_e320\", \"guard_e384\", \"guard_e448\", \"main\"]}}\n",
+      "stderr_tail": ""
+    }
+  ]
+}

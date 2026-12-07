@@ -1,0 +1,5 @@
+KDA_ROOT=/tmp/kda-v10
+KDA_STAGE=validate
+KDA_LOG_DIR=/tmp/kda-v10/docs/evidence/rsi-v10/stage_env_log
+KDA_PLATFORM=metax
+KDA_DEVICE=0

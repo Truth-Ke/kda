@@ -1,0 +1,88 @@
+task:
+  name: mcflashinfer-batch-decode-v14
+  suite: RSI v14 held-out operator family
+  objective: Evaluate the pinned McFlashInfer paged batch-decode template as an unseen held-out operator family. This is a test-role observation after the measured-family selection, not a candidate selection task.
+  run_id_convention: run_000 probe; run_001 held-out test
+target:
+  platform: metax
+  chip: C500
+  device_visibility: CUDA_VISIBLE_DEVICES=1
+  sdk_version: detect
+  compiler_version: detect
+kernel:
+  operator: paged_batch_decode
+  library: mcflashinfer
+  language: cuda_cpp_jit
+  dtype: bf16
+  template_id: template-mcflashinfer-batch-decode
+  template_path: /mnt2/kezengxiang/inference/kerenl/kda/skills/MetaX-KernelWiki/artifacts/templates/mcflashinfer-batch-decode
+  source_repo: /mnt2/kezengxiang/inference/kerenl/McFlashInfer
+  source_commit: 4d23f89fab846c48f40dc096a90fcb2b3ea3e006
+  workloads:
+  - name: batch_decode
+    batch: 4
+    num_qo_heads: 8
+    num_kv_heads: 2
+    head_dim: 128
+    page_size: 16
+    seq_lens: [1, 17, 33, 64]
+    dtype: bf16
+io:
+  inputs: q [B, Hq, D] bf16; paged K/V cache [pages, page_size, Hkv, D] NHD bf16; kv_indptr/kv_indices/kv_last_page_len int32; sm_scale 1/sqrt(128)
+  outputs: o [B, Hq, D] bf16; optional lse [B, Hq] fp32 (base-2)
+  constraints: NHD layout; GQA group 4; page size 16; fixed batch/heads/head_dim/seq_lens; no positional encoding, sliding window or logits cap
+semantics: 'o[b,h] = softmax(q[b,h] @ K_b^T * sm_scale) @ V_b; K_b/V_b are gathered from the page table and truncated to the request length; query head h maps to KV head h // 4.'
+baseline:
+  class: template-self
+  source: pinned McFlashInfer JIT-generated fixed-config batch-decode template, source unchanged
+  command: bash scripts/build.sh $RUN_ID
+  notes: The held-out family has no candidate arm; the template kernel is measured against itself (A/A). The speedup field is the A/A ratio, not a promotion claim.
+correctness:
+  reference: package reference.py; torch paged-decode reference with FP32 softmax and bf16 output
+  comparison: full output, abs; lse after ln(2) conversion; non-finite count; positive and host-negative case
+  tolerance_basis: bf16 output near 1.0 has one ulp 0.0078125; freeze max_abs 0.01 for output rounding plus FP32 accumulation order; lse max_abs 0.01.
+  tolerances:
+    atol: 0.01
+    rtol: 0.0
+    lse_atol: 0.01
+  negatives:
+  - K/V caches with different physical strides must be rejected by the host binding
+  - optional invalid-page-id GPU fault is not part of the default formal run
+  invariants:
+  - no NaN or Inf in the output
+  - positive and host-negative cases pass
+benchmark:
+  method: template event timing; warm-up 10; 20 repetitions of a 32-run burst; each repetition times A and A/A; plan is outside timing
+  unit: ms
+  windows: template A/AA pairs; not the KDA ABBA protocol
+  aa_noise: 3.0% per workload, recorded; the test family is descriptive and does not gate a candidate
+  comparison: template kernel against its own A/A; no candidate speedup claim; held-out observation only
+  notes: ab_frozen values describe the template protocol for the campaign document; the test stage does not run the KDA benchmark gate.
+  ab_frozen:
+    aa_thresholds_pct:
+      batch_decode: 3.0
+    abba_groups: 20
+    burst_target_ms: 0.5
+    window_floor_ms: 0.2
+kda_path: /tmp/kda-v14
+commands:
+  build: python3 "$KDA/scripts/kda.py" run --platform metax --stage build --run-id "$RUN_ID" --formal --device "$DEVICE" --log-dir runs/$RUN_ID/build --timeout 1800 --task-package "$TASK_PACKAGE" --workspace-manifest "$WORKSPACE_MANIFEST" --ledger "$LEDGER" --campaign "$CAMPAIGN" --campaign-role test --selection "$SELECTION" --campaign-ledger "$CAMPAIGN_LEDGER" --expect-json runs/$RUN_ID/build/manifest.json --artifact runs/$RUN_ID/build/source.sha256 --artifact runs/$RUN_ID/build/binary.sha256 --artifact runs/$RUN_ID/build/runner -- bash scripts/build.sh $RUN_ID
+  validate: python3 "$KDA/scripts/kda.py" run --platform metax --stage validate --run-id "$RUN_ID" --formal --device "$DEVICE" --log-dir runs/$RUN_ID/validate --timeout 1800 --task-package "$TASK_PACKAGE" --workspace-manifest "$WORKSPACE_MANIFEST" --ledger "$LEDGER" --campaign "$CAMPAIGN" --campaign-role test --selection "$SELECTION" --campaign-ledger "$CAMPAIGN_LEDGER" --expect-json runs/$RUN_ID/correctness.json -- bash "$TASK_PACKAGE/eval/validate.sh" $RUN_ID
+  benchmark: python3 "$KDA/scripts/kda.py" run --platform metax --stage benchmark --run-id "$RUN_ID" --formal --device "$DEVICE" --log-dir runs/$RUN_ID/benchmark_log --timeout 1800 --task-package "$TASK_PACKAGE" --workspace-manifest "$WORKSPACE_MANIFEST" --ledger "$LEDGER" --campaign "$CAMPAIGN" --campaign-role test --selection "$SELECTION" --campaign-ledger "$CAMPAIGN_LEDGER" --expect-json runs/$RUN_ID/benchmark.json -- bash "$TASK_PACKAGE/eval/benchmark.sh" $RUN_ID
+evidence:
+  environment: runs/$RUN_ID/environment.json
+  candidate: runs/$RUN_ID/candidate.txt
+  build_hashes: runs/$RUN_ID/build/{source.sha256,binary.sha256,manifest.json,runner}
+  stage_logs: runs/$RUN_ID/{build,validate,benchmark_log}/
+  correctness: runs/$RUN_ID/correctness.json
+  benchmark: runs/$RUN_ID/benchmark.json
+  test_role: true
+acceptance:
+  correctness: required for the held-out run
+  benchmark: descriptive template A/A; no candidate promotion
+  selection: the measured-family selection must exist before this run
+  test_role: this package is test-only and is never used for selection
+stop_conditions:
+  time_budget_min: 60
+  blocker_min: 20
+  on_blocker: record in STATUS.md, keep the evidence, stop; do not fabricate

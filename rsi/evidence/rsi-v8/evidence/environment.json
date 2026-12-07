@@ -1,0 +1,103 @@
+{
+  "platform": "metax",
+  "chip": "C500",
+  "chip_raw": "MXC500",
+  "device_count": 8,
+  "sdk_version": "3.8.2.6",
+  "compiler_version": "1.0.0",
+  "versions": {
+    "maca": "3.8.2.6",
+    "kmd": "2.15.9",
+    "bios": "1.25.1.0",
+    "torch": "2.10.0+metax3.8.2.2",
+    "python": "3.12.11",
+    "gcc": "gcc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0"
+  },
+  "tools": {
+    "cucc": "1.0.0",
+    "mxcc": "1.0.0",
+    "mcTracer": "3.8.2",
+    "mcProfiler": null,
+    "mcSanitizer": "/opt/maca/tools/mcSanitizer/bin/mcSanitizer",
+    "mx-smi": "2.3.4"
+  },
+  "ambient_env": {
+    "MACA_PATH": "/opt/maca",
+    "CUCC_PATH": "/opt/maca/tools/cu-bridge",
+    "CUDA_PATH": "/opt/maca/tools/cu-bridge",
+    "PATH": "/root/.vscode-server/data/User/globalStorage/github.copilot-chat/debugCommand:/root/.vscode-server/data/User/globalStorage/github.copilot-chat/copilotCli:/root/.vscode-server/bin/08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/bin/remote-cli:/root/.nvm/versions/node/v26.13.0/bin:/opt/conda/bin:/opt/conda/condabin:/opt/conda/bin:/opt/conda/condabin:/opt/maca/bin:/opt/maca/mxgpu_llvm/bin:/opt/maca/ompi/bin:/opt/maca/ucx/bin:/opt/mxdriver/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+    "LD_LIBRARY_PATH": "/opt/maca/mxshmem/lib:/opt/maca/mxshmem/lib:/opt/maca/mxshmem/lib:/opt/maca/lib:/opt/maca/mxshmem/lib:/opt/maca/ompi/lib:/opt/maca/ucx/lib:/opt/mxdriver/lib",
+    "CUDA_VISIBLE_DEVICES": "6",
+    "MACA_VISIBLE_DEVICES": "6"
+  },
+  "selected_env": {
+    "MACA_PATH": "/opt/maca",
+    "CUCC_PATH": "/opt/maca/tools/cu-bridge",
+    "CUDA_PATH": "/opt/maca/tools/cu-bridge",
+    "PATH": "/opt/maca/tools/cu-bridge/bin:/opt/maca/tools/cu-bridge/tools:/root/.vscode-server/data/User/globalStorage/github.copilot-chat/debugCommand:/root/.vscode-server/data/User/globalStorage/github.copilot-chat/copilotCli:/root/.vscode-server/bin/08d4889f9ec4a1685d257b9b95de036c8e1ce1e5/bin/remote-cli:/root/.nvm/versions/node/v26.13.0/bin:/opt/conda/bin:/opt/conda/condabin:/opt/conda/bin:/opt/conda/condabin:/opt/maca/bin:/opt/maca/mxgpu_llvm/bin:/opt/maca/ompi/bin:/opt/maca/ucx/bin:/opt/mxdriver/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+    "LD_LIBRARY_PATH": "/opt/maca/mxgpu_llvm/lib:/opt/maca/mxshmem/lib:/opt/maca/mxshmem/lib:/opt/maca/mxshmem/lib:/opt/maca/lib:/opt/maca/mxshmem/lib:/opt/maca/ompi/lib:/opt/maca/ucx/lib:/opt/mxdriver/lib",
+    "CUDA_VISIBLE_DEVICES": "6",
+    "MACA_VISIBLE_DEVICES": "6"
+  },
+  "devices": [
+    {
+      "index": "0",
+      "model": "MXC500",
+      "pci_bus_id": "0000:08:00.0",
+      "uuid": "GPU-f0e27b94-4b2e-7e7e-90b6-151cc582f2f2"
+    },
+    {
+      "index": "1",
+      "model": "MXC500",
+      "pci_bus_id": "0000:09:00.0",
+      "uuid": "GPU-9b13893a-3fb2-9c9f-35ed-131ef9c64419"
+    },
+    {
+      "index": "2",
+      "model": "MXC500",
+      "pci_bus_id": "0000:0e:00.0",
+      "uuid": "GPU-b83fd396-e736-61bd-08f9-ad8a516a6bef"
+    },
+    {
+      "index": "3",
+      "model": "MXC500",
+      "pci_bus_id": "0000:11:00.0",
+      "uuid": "GPU-9d44201c-bb58-27b5-8fec-60c4552811b7"
+    },
+    {
+      "index": "4",
+      "model": "MXC500",
+      "pci_bus_id": "0000:32:00.0",
+      "uuid": "GPU-8bcb839d-6098-69f7-8545-dd8fa06833e1"
+    },
+    {
+      "index": "5",
+      "model": "MXC500",
+      "pci_bus_id": "0000:38:00.0",
+      "uuid": "GPU-70ba8e4c-4a89-6389-109e-62b40e13fd13"
+    },
+    {
+      "index": "6",
+      "model": "MXC500",
+      "pci_bus_id": "0000:3b:00.0",
+      "uuid": "GPU-e10795df-ae93-e389-eb71-d7d9026d7d13"
+    },
+    {
+      "index": "7",
+      "model": "MXC500",
+      "pci_bus_id": "0000:3c:00.0",
+      "uuid": "GPU-ac5d20bd-6443-f1fe-94cf-60ef8c9d5b72"
+    }
+  ],
+  "selected_device": {
+    "index": "6",
+    "model": "MXC500",
+    "pci_bus_id": "0000:3b:00.0",
+    "uuid": "GPU-e10795df-ae93-e389-eb71-d7d9026d7d13",
+    "visibility": "CUDA_VISIBLE_DEVICES=6",
+    "visibility_vars": {
+      "CUDA_VISIBLE_DEVICES": "6",
+      "MACA_VISIBLE_DEVICES": "6"
+    }
+  }
+}

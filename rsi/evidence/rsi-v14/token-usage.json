@@ -1,0 +1,16 @@
+{
+  "source": "claude-code session transcript",
+  "transcript": "/root/.claude/projects/-mnt2-kezengxiang-inference-kerenl-kda/5cb2ca09-6622-461d-92e9-038f02916730.jsonl",
+  "window_start": "2026-12-05T17:52:39.556Z",
+  "window_end": "2026-12-05T19:03:18.602Z",
+  "messages": 227,
+  "components": {
+    "input_tokens": 58910190,
+    "output_tokens": 215099,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0
+  },
+  "tokens": 59125289,
+  "note": "Campaign-level agent token accounting after the v14 user message; per-stage token counts were not instrumented. The count includes repeated context reads reported in input_tokens.",
+  "measured_at": "2026-12-05T19:03:41.492115+00:00"
+}

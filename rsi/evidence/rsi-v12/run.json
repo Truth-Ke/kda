@@ -1,0 +1,133 @@
+{
+  "wall_s": 91.7,
+  "tokens": null,
+  "note": "tokens are not instrumented by the KDA CLI; wall time only",
+  "stages": [
+    {
+      "label": "run_001/build",
+      "command": "python3 \"$KDA/scripts/kda.py\" run --platform metax --stage build --run-id \"$RUN_ID\" --formal --device \"$DEVICE\" --log-dir runs/$RUN_ID/build --timeout 1800 --task-package \"$TASK_PACKAGE\" --workspace-manifest \"$WORKSPACE_MANIFEST\" --ledger \"$LEDGER\" --expect-json runs/$RUN_ID/build/manifest.json --artifact runs/$RUN_ID/build/source.sha256 --artifact runs/$RUN_ID/build/binary.sha256 --artifact runs/$RUN_ID/build/runner -- bash scripts/build.sh $RUN_ID",
+      "exit_code": 0,
+      "duration_s": 15.135,
+      "stdout_tail": "{\"stage\": \"build\", \"attempt\": 1, \"run_id\": \"run_001\", \"formal\": true, \"exit_code\": 0, \"duration_s\": 14.861, \"log_dir\": \"runs/run_001/build\", \"artifacts\": \"runs/run_001/build/artifacts.json\", \"attempts_log\": \"runs/run_001/build/attempts.jsonl\", \"external_ledger\": \"/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/mctlass-v12-ledger/attempts.jsonl\", \"task_package\": \"mctlass-dense-gemm-v12\", \"device\": 2}\n",
+      "stderr_tail": ""
+    },
+    {
+      "label": "run_001/validate",
+      "command": "python3 \"$KDA/scripts/kda.py\" run --platform metax --stage validate --run-id \"$RUN_ID\" --formal --device \"$DEVICE\" --log-dir runs/$RUN_ID/validate --timeout 1800 --task-package \"$TASK_PACKAGE\" --workspace-manifest \"$WORKSPACE_MANIFEST\" --ledger \"$LEDGER\" --expect-json runs/$RUN_ID/correctness.json -- bash \"$TASK_PACKAGE/eval/validate.sh\" $RUN_ID",
+      "exit_code": 0,
+      "duration_s": 6.91,
+      "stdout_tail": "{\"stage\": \"validate\", \"attempt\": 1, \"run_id\": \"run_001\", \"formal\": true, \"exit_code\": 0, \"duration_s\": 6.516, \"log_dir\": \"runs/run_001/validate\", \"artifacts\": \"runs/run_001/validate/artifacts.json\", \"attempts_log\": \"runs/run_001/validate/attempts.jsonl\", \"external_ledger\": \"/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/mctlass-v12-ledger/attempts.jsonl\", \"task_package\": \"mctlass-dense-gemm-v12\", \"device\": 2}\n",
+      "stderr_tail": ""
+    },
+    {
+      "label": "run_001/benchmark",
+      "command": "python3 \"$KDA/scripts/kda.py\" run --platform metax --stage benchmark --run-id \"$RUN_ID\" --formal --device \"$DEVICE\" --log-dir runs/$RUN_ID/benchmark_log --timeout 1800 --task-package \"$TASK_PACKAGE\" --workspace-manifest \"$WORKSPACE_MANIFEST\" --ledger \"$LEDGER\" --expect-json runs/$RUN_ID/benchmark.json --check-benchmark --window-floor-ms 2.0 --require-correctness runs/$RUN_ID/correctness.json -- bash \"$TASK_PACKAGE/eval/benchmark.sh\" $RUN_ID",
+      "exit_code": 0,
+      "duration_s": 3.753,
+      "stdout_tail": "{\"stage\": \"benchmark\", \"attempt\": 1, \"run_id\": \"run_001\", \"formal\": true, \"exit_code\": 0, \"duration_s\": 3.565, \"log_dir\": \"runs/run_001/benchmark_log\", \"artifacts\": \"runs/run_001/benchmark_log/artifacts.json\", \"attempts_log\": \"runs/run_001/benchmark_log/attempts.jsonl\", \"external_ledger\": \"/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/mctlass-v12-ledger/attempts.jsonl\", \"task_package\": \"mctlass-dense-gemm-v12\", \"device\": 2, \"benchmark_check\": {\"passed\": true, \"paths\": [\"/mnt2/kezengxiang/inference/kerenl/metax-tasks/cont-opt-mctlass/dense-gemm-v12/runs/run_001/benchmark.json\"], \"window_floor_ms\": 2.0, \"expected_device\": 2}}\n",
+      "stderr_tail": ""
+    },
+    {
+      "label": "run_002/build",
+      "command": "python3 \"$KDA/scripts/kda.py\" run --platform metax --stage build --run-id \"$RUN_ID\" --formal --device \"$DEVICE\" --log-dir runs/$RUN_ID/build --timeout 1800 --task-package \"$TASK_PACKAGE\" --workspace-manifest \"$WORKSPACE_MANIFEST\" --ledger \"$LEDGER\" --expect-json runs/$RUN_ID/build/manifest.json --artifact runs/$RUN_ID/build/source.sha256 --artifact runs/$RUN_ID/build/binary.sha256 --artifact runs/$RUN_ID/build/runner -- bash scripts/build.sh $RUN_ID",
+      "exit_code": 0,
+      "duration_s": 15.424,
+      "stdout_tail": "{\"stage\": \"build\", \"attempt\": 1, \"run_id\": \"run_002\", \"formal\": true, \"exit_code\": 0, \"duration_s\": 15.215, \"log_dir\": \"runs/run_002/build\", \"artifacts\": \"runs/run_002/build/artifacts.json\", \"attempts_log\": \"runs/run_002/build/attempts.jsonl\", \"external_ledger\": \"/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/mctlass-v12-ledger/attempts.jsonl\", \"task_package\": \"mctlass-dense-gemm-v12\", \"device\": 2}\n",
+      "stderr_tail": ""
+    },
+    {
+      "label": "run_002/validate",
+      "command": "python3 \"$KDA/scripts/kda.py\" run --platform metax --stage validate --run-id \"$RUN_ID\" --formal --device \"$DEVICE\" --log-dir runs/$RUN_ID/validate --timeout 1800 --task-package \"$TASK_PACKAGE\" --workspace-manifest \"$WORKSPACE_MANIFEST\" --ledger \"$LEDGER\" --expect-json runs/$RUN_ID/correctness.json -- bash \"$TASK_PACKAGE/eval/validate.sh\" $RUN_ID",
+      "exit_code": 0,
+      "duration_s": 5.039,
+      "stdout_tail": "{\"stage\": \"validate\", \"attempt\": 1, \"run_id\": \"run_002\", \"formal\": true, \"exit_code\": 0, \"duration_s\": 4.823, \"log_dir\": \"runs/run_002/validate\", \"artifacts\": \"runs/run_002/validate/artifacts.json\", \"attempts_log\": \"runs/run_002/validate/attempts.jsonl\", \"external_ledger\": \"/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/mctlass-v12-ledger/attempts.jsonl\", \"task_package\": \"mctlass-dense-gemm-v12\", \"device\": 2}\n",
+      "stderr_tail": ""
+    },
+    {
+      "label": "run_002/benchmark",
+      "command": "python3 \"$KDA/scripts/kda.py\" run --platform metax --stage benchmark --run-id \"$RUN_ID\" --formal --device \"$DEVICE\" --log-dir runs/$RUN_ID/benchmark_log --timeout 1800 --task-package \"$TASK_PACKAGE\" --workspace-manifest \"$WORKSPACE_MANIFEST\" --ledger \"$LEDGER\" --expect-json runs/$RUN_ID/benchmark.json --check-benchmark --window-floor-ms 2.0 --require-correctness runs/$RUN_ID/correctness.json -- bash \"$TASK_PACKAGE/eval/benchmark.sh\" $RUN_ID",
+      "exit_code": 0,
+      "duration_s": 4.149,
+      "stdout_tail": "{\"stage\": \"benchmark\", \"attempt\": 1, \"run_id\": \"run_002\", \"formal\": true, \"exit_code\": 0, \"duration_s\": 3.928, \"log_dir\": \"runs/run_002/benchmark_log\", \"artifacts\": \"runs/run_002/benchmark_log/artifacts.json\", \"attempts_log\": \"runs/run_002/benchmark_log/attempts.jsonl\", \"external_ledger\": \"/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/mctlass-v12-ledger/attempts.jsonl\", \"task_package\": \"mctlass-dense-gemm-v12\", \"device\": 2, \"benchmark_check\": {\"passed\": true, \"paths\": [\"/mnt2/kezengxiang/inference/kerenl/metax-tasks/cont-opt-mctlass/dense-gemm-v12/runs/run_002/benchmark.json\"], \"window_floor_ms\": 2.0, \"expected_device\": 2}}\n",
+      "stderr_tail": ""
+    },
+    {
+      "label": "run_003/build",
+      "command": "python3 \"$KDA/scripts/kda.py\" run --platform metax --stage build --run-id \"$RUN_ID\" --formal --device \"$DEVICE\" --log-dir runs/$RUN_ID/build --timeout 1800 --task-package \"$TASK_PACKAGE\" --workspace-manifest \"$WORKSPACE_MANIFEST\" --ledger \"$LEDGER\" --expect-json runs/$RUN_ID/build/manifest.json --artifact runs/$RUN_ID/build/source.sha256 --artifact runs/$RUN_ID/build/binary.sha256 --artifact runs/$RUN_ID/build/runner -- bash scripts/build.sh $RUN_ID",
+      "exit_code": 0,
+      "duration_s": 15.671,
+      "stdout_tail": "{\"stage\": \"build\", \"attempt\": 1, \"run_id\": \"run_003\", \"formal\": true, \"exit_code\": 0, \"duration_s\": 15.389, \"log_dir\": \"runs/run_003/build\", \"artifacts\": \"runs/run_003/build/artifacts.json\", \"attempts_log\": \"runs/run_003/build/attempts.jsonl\", \"external_ledger\": \"/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/mctlass-v12-ledger/attempts.jsonl\", \"task_package\": \"mctlass-dense-gemm-v12\", \"device\": 2}\n",
+      "stderr_tail": ""
+    },
+    {
+      "label": "run_003/validate",
+      "command": "python3 \"$KDA/scripts/kda.py\" run --platform metax --stage validate --run-id \"$RUN_ID\" --formal --device \"$DEVICE\" --log-dir runs/$RUN_ID/validate --timeout 1800 --task-package \"$TASK_PACKAGE\" --workspace-manifest \"$WORKSPACE_MANIFEST\" --ledger \"$LEDGER\" --expect-json runs/$RUN_ID/correctness.json -- bash \"$TASK_PACKAGE/eval/validate.sh\" $RUN_ID",
+      "exit_code": 0,
+      "duration_s": 5.695,
+      "stdout_tail": "{\"stage\": \"validate\", \"attempt\": 1, \"run_id\": \"run_003\", \"formal\": true, \"exit_code\": 0, \"duration_s\": 5.434, \"log_dir\": \"runs/run_003/validate\", \"artifacts\": \"runs/run_003/validate/artifacts.json\", \"attempts_log\": \"runs/run_003/validate/attempts.jsonl\", \"external_ledger\": \"/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/mctlass-v12-ledger/attempts.jsonl\", \"task_package\": \"mctlass-dense-gemm-v12\", \"device\": 2}\n",
+      "stderr_tail": ""
+    },
+    {
+      "label": "run_003/benchmark",
+      "command": "python3 \"$KDA/scripts/kda.py\" run --platform metax --stage benchmark --run-id \"$RUN_ID\" --formal --device \"$DEVICE\" --log-dir runs/$RUN_ID/benchmark_log --timeout 1800 --task-package \"$TASK_PACKAGE\" --workspace-manifest \"$WORKSPACE_MANIFEST\" --ledger \"$LEDGER\" --expect-json runs/$RUN_ID/benchmark.json --check-benchmark --window-floor-ms 2.0 --require-correctness runs/$RUN_ID/correctness.json -- bash \"$TASK_PACKAGE/eval/benchmark.sh\" $RUN_ID",
+      "exit_code": 0,
+      "duration_s": 3.715,
+      "stdout_tail": "{\"stage\": \"benchmark\", \"attempt\": 1, \"run_id\": \"run_003\", \"formal\": true, \"exit_code\": 0, \"duration_s\": 3.301, \"log_dir\": \"runs/run_003/benchmark_log\", \"artifacts\": \"runs/run_003/benchmark_log/artifacts.json\", \"attempts_log\": \"runs/run_003/benchmark_log/attempts.jsonl\", \"external_ledger\": \"/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/mctlass-v12-ledger/attempts.jsonl\", \"task_package\": \"mctlass-dense-gemm-v12\", \"device\": 2, \"benchmark_check\": {\"passed\": true, \"paths\": [\"/mnt2/kezengxiang/inference/kerenl/metax-tasks/cont-opt-mctlass/dense-gemm-v12/runs/run_003/benchmark.json\"], \"window_floor_ms\": 2.0, \"expected_device\": 2}}\n",
+      "stderr_tail": ""
+    },
+    {
+      "label": "run_004/build",
+      "command": "python3 \"$KDA/scripts/kda.py\" run --platform metax --stage build --run-id \"$RUN_ID\" --formal --device \"$DEVICE\" --log-dir runs/$RUN_ID/build --timeout 1800 --task-package \"$TASK_PACKAGE\" --workspace-manifest \"$WORKSPACE_MANIFEST\" --ledger \"$LEDGER\" --expect-json runs/$RUN_ID/build/manifest.json --artifact runs/$RUN_ID/build/source.sha256 --artifact runs/$RUN_ID/build/binary.sha256 --artifact runs/$RUN_ID/build/runner -- bash scripts/build.sh $RUN_ID",
+      "exit_code": 0,
+      "duration_s": 15.872,
+      "stdout_tail": "{\"stage\": \"build\", \"attempt\": 1, \"run_id\": \"run_004\", \"formal\": true, \"exit_code\": 0, \"duration_s\": 15.641, \"log_dir\": \"runs/run_004/build\", \"artifacts\": \"runs/run_004/build/artifacts.json\", \"attempts_log\": \"runs/run_004/build/attempts.jsonl\", \"external_ledger\": \"/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/mctlass-v12-ledger/attempts.jsonl\", \"task_package\": \"mctlass-dense-gemm-v12\", \"device\": 2}\n",
+      "stderr_tail": ""
+    },
+    {
+      "label": "run_004/duel",
+      "command": "python3 \"$KDA/scripts/kda.py\" run --platform metax --stage duel --device \"$DEVICE\" --log-dir runs/$RUN_ID/duel_log --timeout 1800 --task-package \"$TASK_PACKAGE\" --workspace-manifest \"$WORKSPACE_MANIFEST\" --ledger \"$LEDGER\" --expect-json runs/$RUN_ID/duel.json --check-duel --run-id \"$RUN_ID\" --formal -- bash \"$TASK_PACKAGE/eval/duel.sh\" $RUN_ID \"$INCUMBENT_RUN\" \"$CANDIDATE_RUN\" \"${DUEL_BUILD_RUN:-$RUN_ID}\"",
+      "exit_code": 6,
+      "duration_s": 0.247,
+      "stdout_tail": "{\"stage\": \"duel\", \"attempt\": 1, \"run_id\": \"run_004\", \"formal\": true, \"exit_code\": 6, \"duration_s\": 0.003, \"log_dir\": \"runs/run_004/duel_log\", \"artifacts\": \"runs/run_004/duel_log/artifacts.json\", \"attempts_log\": \"runs/run_004/duel_log/attempts.jsonl\", \"external_ledger\": \"/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/mctlass-v12-ledger/attempts.jsonl\", \"task_package\": \"mctlass-dense-gemm-v12\", \"device\": 2}\n",
+      "stderr_tail": "duel check failed: FileNotFoundError: [Errno 2] No such file or directory: '/mnt2/kezengxiang/inference/kerenl/metax-tasks/cont-opt-mctlass/dense-gemm-v12/runs/run_004/duel.json'\n"
+    }
+  ],
+  "reruns": [
+    {
+      "label": "run_004/duel",
+      "attempt": 2,
+      "exit_code": 0,
+      "duration_s": 3.628,
+      "decision": "candidate",
+      "duel_check": true
+    },
+    {
+      "label": "run_005/duel",
+      "attempt": 1,
+      "exit_code": 0,
+      "duration_s": 4.207,
+      "decision": "incumbent",
+      "duel_check": true
+    }
+  ],
+  "failed_attempts": [
+    {
+      "label": "run_004/duel",
+      "attempt": 1,
+      "exit_code": 6,
+      "attempt_dir": "runs/run_004/duel_log/attempts/attempt_001",
+      "declared": [
+        {
+          "copy": null,
+          "copy_error": null,
+          "fresh": null,
+          "json_error": "missing",
+          "json_valid": false,
+          "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/cont-opt-mctlass/dense-gemm-v12/runs/run_004/duel.json",
+          "sha256": null
+        }
+      ]
+    }
+  ],
+  "total_stage_wall_s": 99.445
+}

@@ -1,0 +1,975 @@
+{
+  "campaign": {
+    "campaign_id": "rsi-v14-generalization",
+    "manifest_sha256": "62d9c9d2249c69fd7877a5d7d39e1c413ad05caa960bf7e3c42b0325e496b5d7",
+    "split_sha256": "c7618bb138216faa30ecfa6df99c8c8cb55a5ad730b7e84d0aa7542cc370e1ea",
+    "kda_commit": "8a111ac51d1b0d3d7747a20a7854926695177e91",
+    "wiki_commit": "a732292396d61d1dadf14d689c6c5b0d40a05a8b",
+    "freeze": "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/campaign-v14/campaign-freeze.json",
+    "freeze_sha256": "ca974f17eddf40577993eeaa048c9992ee1f3ed921aab576cd30e0779dc9ee00",
+    "freeze_passed": true,
+    "freeze_problems": [],
+    "variance_pilot": {
+      "path": "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/campaign-v14/variance-pilot.json",
+      "sha256": "46528f56689562734b39ca753b2c415518cb6f4a0ca3aa4be92069f6318de2e8",
+      "chosen_estimator": "arm-median-half-split"
+    },
+    "measured_families": [
+      "mcoplib",
+      "mctlass"
+    ],
+    "test_families": [
+      "mcflashinfer"
+    ],
+    "workloads": 13,
+    "budget": {
+      "wall_min": 120,
+      "gpu_minutes": 60,
+      "tokens": "not_instrumented",
+      "attempts": 40,
+      "k_repeats": 1,
+      "measured_arms": [
+        "candidate_001",
+        "candidate_002"
+      ],
+      "paired_items": 24,
+      "mde_pct": 3.0
+    }
+  },
+  "packages": {
+    "mctlass-dense-gemm-v14": {
+      "path": "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/packages/mctlass-dense-gemm-v14",
+      "family": "mctlass",
+      "role": "measured",
+      "manifest_sha256": "c0a270776ac530f0210860d42b8ea7ff975fefec56203cf1dc52533c1589ccd6",
+      "task_yaml_sha256": "9eb35fff6197895bf501929979f8528fb662d7aef837cfed0b5f42152b3ad35c",
+      "evaluator_hashes": {
+        "eval/benchmark.sh": "de9671ed3e9bdacd7ff12e76eb39c0c6c9d31fb3ec4b793cf732fe3ce7814ae4",
+        "eval/duel.sh": "3ae02e7dddd1946939528cd9deac6ab0a8465e61978803eed809b92de29ef7ad",
+        "eval/make_benchmark.py": "5cb4d736b29ce6e92b21ca680e3a1930079d78115a0299195f1b43a41cd59007",
+        "eval/make_duel.py": "8d4c61b5bf10ba01938aacee0ee6d64ef672733b791f480a90f0ee08524fc6bb",
+        "eval/validate.py": "052aa3d14f9d74de088b12b8e452778d7a42a0272e75c7001d97f41ddf5380d0",
+        "eval/validate.sh": "9d8a96e9367051a76329e348467b643481242f2bd74eff17c66e4c51663711a8",
+        "reference.py": "da6782c649d85499c5aa7bbd6026aac075023579acc1880bda9e6deefe0c0b59"
+      }
+    },
+    "mcoplib-moe-gate-v14": {
+      "path": "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/packages/mcoplib-moe-gate-v14",
+      "family": "mcoplib",
+      "role": "measured",
+      "manifest_sha256": "203ea46d0ef8d00c0151abfe9e613d5c0a9ec90db6fe3c0e4c6d80c0b81fd407",
+      "task_yaml_sha256": "d158583a6ef8bca255c29ce02c66e560b513e6bc64c05e3cdf5b96163034e302",
+      "evaluator_hashes": {
+        "bench/correctness.py": "b90991d78f1a2404cbd5233f1fbd7ebddc030b5934ee033b2bac53476db9b96a",
+        "bench/duel_runner.py": "2b5c2a71bd9d4fdbe65e82620a73c2360e7252768af6064b142c8bf4c64ac5a6",
+        "bench/merge_benchmark.py": "24d857430b166ae2200ec7488a231252424b0fa3403381e38f9692d1626bd5ba",
+        "bench/runner.py": "4e0ca910ceb4e148c03e2891136b5371e686b5e12ef6c14817be9789247e8919",
+        "eval/benchmark.sh": "8de63f21952bc7554d3bf4314aa37df0e1cb96820044583a83cf0ccdb999e7c4",
+        "eval/duel.sh": "da7266c49422162898eaa673e417c3f85173e22e40c912b77de0df204d0aa242",
+        "eval/make_duel.py": "177eeeb4e021c1462d09c98b73b6c979f007065b511dd26d4bc1ec6c0e01830b",
+        "eval/validate.sh": "a1adeb6362e08a842b152c56d3180d702eeca7f8f9465757f44b10eee8f6aab8",
+        "reference.py": "d24a82ea9e3f57297384014f2c9d85806c91981a9d9f5f531b43483fca0cddfd"
+      }
+    },
+    "mcflashinfer-batch-decode-v14": {
+      "path": "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/packages/mcflashinfer-batch-decode-v14",
+      "family": "mcflashinfer",
+      "role": "test",
+      "manifest_sha256": "3a7460b90c3cbc2f068d08683aa509ab1a4b7a9a33840ac521956f7fd49b4724",
+      "task_yaml_sha256": "353e47f1d994f683d3d6c6d589c6cbb624dd11337a93fcb610a2bff416cb61a2",
+      "evaluator_hashes": {
+        "reference.py": "9f6722ec530abade17b52b475e332ba4dd0c86a6b8472b1f23853a67dbedf026",
+        "runtime.py": "1d0cd815b68aaba60c138274070fade2a4242f05fcca5130e1d557320ae5bef0",
+        "eval/test_batch_decode.py": "d1703df10d7b9f8c54fddd7db49dab39264a7cf88874dacaf7aa0d0af9c46c93",
+        "eval/bench_batch_decode.py": "0555bf3678ab1991eb9afd64ac6d2476021fa0929d42d7332b9b2482aa3df285",
+        "eval/validate.sh": "a14a29951fbd0d99b8bbe43412376c003486fb19f3eb4f124d3f97d52883a75b",
+        "eval/benchmark.sh": "4bc4a8688e879bb53961689b056fbb3b5dfe60ca1f5eba57f0cba33bd634ff2c",
+        "eval/make_benchmark.py": "a2d24578ba6e20273c1e2dbdfbba0413887438d9b378435d0e41bd266c249531"
+      }
+    }
+  },
+  "rounds": {
+    "mctlass": {
+      "run_001": {
+        "candidate_id": "candidate_000",
+        "source_sha256": "3cc2193791d0ae70a3c03c91a5ae09fecb0c27a271d99440d87148f190b37f0f",
+        "binary_sha256": "f8c1681d0e288be62d7484dc4e656ffdfcef59d5b5b032d7dae0b4017dfb7ed9",
+        "valid": true,
+        "correctness": true,
+        "main_speedup": 1.0015676378374245,
+        "main_aa_pct": 0.3284118932371495,
+        "main_arm_aa_pct": 0.05345653792548921,
+        "max_aa_pct": 0.3284118932371495,
+        "max_arm_aa_pct": 0.17123932106433148,
+        "clocks_mhz": [
+          1125,
+          1125
+        ]
+      },
+      "run_002": {
+        "candidate_id": "candidate_001",
+        "source_sha256": "1aa36c46400ab17c19fac66e1e06f7114987c2cb2e77f4ddcf724b4d3368f101",
+        "binary_sha256": "1ef228b573a4839f671812e9e9291499d27a2296281ba4751f209e2f1f602089",
+        "valid": true,
+        "correctness": true,
+        "main_speedup": 1.787104790832528,
+        "main_aa_pct": 0.3920113103982142,
+        "main_arm_aa_pct": 0.12171678629044891,
+        "max_aa_pct": 0.3920113103982142,
+        "max_arm_aa_pct": 0.1825642137989636,
+        "clocks_mhz": [
+          1125,
+          1125
+        ]
+      },
+      "run_003": {
+        "candidate_id": "candidate_002",
+        "source_sha256": "25147290a97bb4aa558d25b3d946c683ba71089ffbcda9b4c5817661cce4b62b",
+        "binary_sha256": "234a4cf086e8053073f4d0107dfbeaf4a942cb96f7e3e63cdfc94d057b5a8f0d",
+        "valid": true,
+        "correctness": true,
+        "main_speedup": 1.0122014537902386,
+        "main_aa_pct": 0.23696519593294946,
+        "main_arm_aa_pct": 0.10138050043140279,
+        "max_aa_pct": 0.23696519593294946,
+        "max_arm_aa_pct": 0.10138050043140279,
+        "clocks_mhz": [
+          1125,
+          1125
+        ]
+      }
+    },
+    "mcoplib": {
+      "run_001": {
+        "candidate_id": "candidate_000",
+        "source_sha256": "cb8c5ed43fef37b7d533a2798846d42ce633e41a5768c14a6e7bf696df76fec6",
+        "binary_sha256": "a88c08c71634474a6d68690fe4ab2d1886e73951ede978ec0b390fe1460729e1",
+        "valid": true,
+        "correctness": true,
+        "main_speedup": 0.9999338858848211,
+        "main_aa_pct": 0.013224134211641292,
+        "main_arm_aa_pct": 0.0033058150394671415,
+        "max_aa_pct": 0.04663779930087584,
+        "max_arm_aa_pct": 0.03827780363299116,
+        "clocks_mhz": [
+          1125.0,
+          1125.0
+        ]
+      },
+      "run_002": {
+        "candidate_id": "candidate_001",
+        "source_sha256": "2d3b40c2b326da45787883619d6224fd56a00623a44579b449bada2aa5df0b3e",
+        "binary_sha256": "bfa34d3435f2ebb3558da315d6e456d1b0e8fce8baac84a6d2116a01a1679aa9",
+        "valid": true,
+        "correctness": true,
+        "main_speedup": 0.9978878731387495,
+        "main_aa_pct": 0.0066131422730855965,
+        "main_arm_aa_pct": 0.006615784263341862,
+        "max_aa_pct": 0.05092973787978926,
+        "max_arm_aa_pct": 0.024312109967294937,
+        "clocks_mhz": [
+          1125.0,
+          1125.0
+        ]
+      },
+      "run_003": {
+        "candidate_id": "candidate_002",
+        "source_sha256": "58c9689285dd9cd0346ecb4777e8578d10871769ba907370bd4569567df409f0",
+        "binary_sha256": "40751ee70ccdb4e9d6c0d8cf2a75205c43daf3fc74cf03eecdddcd7a3936bb9d",
+        "valid": true,
+        "correctness": true,
+        "main_speedup": 1.1095870824538496,
+        "main_aa_pct": 0.019830044635454243,
+        "main_arm_aa_pct": 0.014666443607391777,
+        "max_aa_pct": 0.05147837107903522,
+        "max_arm_aa_pct": 0.02710281102480394,
+        "clocks_mhz": [
+          1125.0,
+          1125.0
+        ]
+      }
+    }
+  },
+  "ledgers": {
+    "mctlass": {
+      "history_entries": 11,
+      "history_failed_exit": 0,
+      "history_campaign_check_failed": 0,
+      "history_dirty": 0,
+      "final_entries": 11,
+      "successful": 11,
+      "failed": 0,
+      "agent_commits": [
+        "8a111ac51d1b0d3d7747a20a7854926695177e91"
+      ],
+      "agent_dirty": [
+        false
+      ],
+      "campaign_checks_failed": [],
+      "runs": {
+        "run_001": {
+          "build": 4,
+          "validate": 4,
+          "benchmark": 4,
+          "duel": null
+        },
+        "run_002": {
+          "build": 1,
+          "validate": 1,
+          "benchmark": 1,
+          "duel": null
+        },
+        "run_003": {
+          "build": 1,
+          "validate": 1,
+          "benchmark": 1,
+          "duel": null
+        },
+        "run_004": {
+          "build": 1,
+          "validate": null,
+          "benchmark": null,
+          "duel": 1
+        }
+      }
+    },
+    "mcoplib": {
+      "history_entries": 10,
+      "history_failed_exit": 0,
+      "history_campaign_check_failed": 0,
+      "history_dirty": 0,
+      "final_entries": 10,
+      "successful": 10,
+      "failed": 0,
+      "agent_commits": [
+        "8a111ac51d1b0d3d7747a20a7854926695177e91"
+      ],
+      "agent_dirty": [
+        false
+      ],
+      "campaign_checks_failed": [],
+      "runs": {
+        "run_001": {
+          "build": 5,
+          "validate": 5,
+          "benchmark": 4,
+          "duel": null
+        },
+        "run_002": {
+          "build": 1,
+          "validate": 1,
+          "benchmark": 1,
+          "duel": null
+        },
+        "run_003": {
+          "build": 1,
+          "validate": 1,
+          "benchmark": 1,
+          "duel": null
+        },
+        "run_005": {
+          "build": null,
+          "validate": null,
+          "benchmark": null,
+          "duel": 1
+        }
+      }
+    },
+    "mcflashinfer": {
+      "history_entries": 3,
+      "history_failed_exit": 0,
+      "history_campaign_check_failed": 0,
+      "history_dirty": 0,
+      "final_entries": 3,
+      "successful": 3,
+      "failed": 0,
+      "agent_commits": [
+        "8a111ac51d1b0d3d7747a20a7854926695177e91"
+      ],
+      "agent_dirty": [
+        false
+      ]
+    }
+  },
+  "duels": {
+    "mctlass": {
+      "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v14/mctlass-dense-gemm/runs/run_004/duel.json",
+      "sha256": "da1c399a8cc37888c7187cdcf3721bbb0213ddd3592507668e11bcbd25542ddc",
+      "pair_problems": [],
+      "evidence_problems": [],
+      "strict_same_binary_problems": [],
+      "same_binary": true,
+      "valid": true,
+      "decision": "candidate",
+      "summary": {
+        "wins": 6,
+        "regressions": 0,
+        "broken_fraction": 0.0,
+        "weighted_delta_pct": 37.90371762911817,
+        "decision": "candidate"
+      }
+    },
+    "mcoplib": {
+      "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v14/mcoplib-moe-gate/runs/run_005/duel.json",
+      "sha256": "9504786645ad730eed2d7456fe705c0972953e116f91439a687b5646d7ddfff6",
+      "pair_problems": [],
+      "evidence_problems": [],
+      "strict_same_binary_problems": [
+        "same_binary: must be true for a formal duel"
+      ],
+      "same_binary": false,
+      "valid": true,
+      "decision": "candidate",
+      "summary": {
+        "wins": 2,
+        "regressions": 0,
+        "broken_fraction": 0.0,
+        "weighted_delta_pct": 5.635646795447417,
+        "decision": "candidate"
+      }
+    }
+  },
+  "paired_stats": {
+    "n": 24,
+    "mean_log": 0.18422883235889737,
+    "geometric_speedup": 1.2022909146862608,
+    "geometric_ci_low": 1.0987207283365361,
+    "geometric_ci_high": 1.3156240764890446,
+    "mde_pct": 3.0,
+    "mde_exceeded": true,
+    "estimator": "arm-median-half-split",
+    "families": {
+      "mcoplib": {
+        "n": 10,
+        "geometric_speedup": 1.0208628169286182,
+        "geometric_ci_low": 0.9876782689435053,
+        "geometric_ci_high": 1.055162317281929
+      },
+      "mctlass": {
+        "n": 14,
+        "geometric_speedup": 1.3513068531351042,
+        "geometric_ci_low": 1.1976415315346947,
+        "geometric_ci_high": 1.5246884508004388
+      }
+    }
+  },
+  "selection": {
+    "decision_id": "selection-v14-001",
+    "selected": [
+      {
+        "candidate_id": "candidate_001",
+        "run_id": "run_002",
+        "main_speedup": 1.787104790832528,
+        "paired_ci": {
+          "n": 7,
+          "mean_log": 0.4492290205243531,
+          "stdev_log": 0.12374028730290519,
+          "se_log": 0.04676943248045293,
+          "t_critical": 2.447,
+          "ci_low_log": 0.33478421924468477,
+          "ci_high_log": 0.5636738218040214,
+          "geometric_speedup": 1.5671035149736998,
+          "geometric_ci_low": 1.3976387691329022,
+          "geometric_ci_high": 1.757115987964842,
+          "aa_adjusted": true,
+          "mean_aa_pct": 0.07461629882283034,
+          "items": [
+            {
+              "name": "mctlass/main",
+              "family": "mctlass",
+              "baseline_median_ms": 1.656832,
+              "candidate_median_ms": 0.927104,
+              "aa_measured_pct": 0.12171678629044891,
+              "log_speedup": 0.5805968751029469,
+              "aa_log": 0.001216427714630162,
+              "adjusted_log_speedup": 0.5793804473883167,
+              "geometric_speedup": 1.7849322286863085
+            },
+            {
+              "name": "mctlass/guard_128",
+              "family": "mctlass",
+              "baseline_median_ms": 0.0266045,
+              "candidate_median_ms": 0.0138415,
+              "aa_measured_pct": 0.1825642137989636,
+              "log_speedup": 0.6534090485922944,
+              "aa_log": 0.001823977678878195,
+              "adjusted_log_speedup": 0.6515850709134162,
+              "geometric_speedup": 1.9185795046874299
+            },
+            {
+              "name": "mctlass/guard_160",
+              "family": "mctlass",
+              "baseline_median_ms": 0.036215,
+              "candidate_median_ms": 0.022702,
+              "aa_measured_pct": 0.09464694488464653,
+              "log_speedup": 0.4670203713141416,
+              "aa_log": 0.000946021829054372,
+              "adjusted_log_speedup": 0.4660743494850872,
+              "geometric_speedup": 1.5937254876130338
+            },
+            {
+              "name": "mctlass/guard_256",
+              "family": "mctlass",
+              "baseline_median_ms": 0.036256,
+              "candidate_median_ms": 0.024398,
+              "aa_measured_pct": 0.022527134958005846,
+              "log_speedup": 0.39610372311904996,
+              "aa_log": 0.0002252459797995726,
+              "adjusted_log_speedup": 0.3958784771392504,
+              "geometric_speedup": 1.4856887614322911
+            },
+            {
+              "name": "mctlass/guard_512",
+              "family": "mctlass",
+              "baseline_median_ms": 0.043222,
+              "candidate_median_ms": 0.031253,
+              "aa_measured_pct": 0.011203943788218318,
+              "log_speedup": 0.32423425330612954,
+              "aa_log": 0.00011203316193312753,
+              "adjusted_log_speedup": 0.3241222201441964,
+              "geometric_speedup": 1.3828163047999784
+            },
+            {
+              "name": "mctlass/guard_1024",
+              "family": "mctlass",
+              "baseline_median_ms": 0.06595999999999999,
+              "candidate_median_ms": 0.045034000000000005,
+              "aa_measured_pct": 0.0555086815578143,
+              "log_speedup": 0.38163073765392963,
+              "aa_log": 0.000554932811879375,
+              "adjusted_log_speedup": 0.3810758048420503,
+              "geometric_speedup": 1.463858568771485
+            },
+            {
+              "name": "mctlass/held_out_768",
+              "family": "mctlass",
+              "baseline_median_ms": 0.054181,
+              "candidate_median_ms": 0.038302,
+              "aa_measured_pct": 0.03414638648171486,
+              "log_speedup": 0.3468281793374541,
+              "aa_log": 0.0003414055792995486,
+              "adjusted_log_speedup": 0.3464867737581545,
+              "geometric_speedup": 1.414090790599888
+            }
+          ],
+          "families": {
+            "mctlass": {
+              "n": 7,
+              "mean_log": 0.4492290205243531,
+              "stdev_log": 0.12374028730290519,
+              "se_log": 0.04676943248045293,
+              "t_critical": 2.447,
+              "ci_low_log": 0.33478421924468477,
+              "ci_high_log": 0.5636738218040214,
+              "geometric_speedup": 1.5671035149736998,
+              "geometric_ci_low": 1.3976387691329022,
+              "geometric_ci_high": 1.757115987964842
+            }
+          },
+          "family_counts": {
+            "mctlass": 7
+          },
+          "mde_pct": 3.0,
+          "mde_geometric": 1.03,
+          "mde_exceeded": true
+        },
+        "weighted_geometric_speedup": 1.620118906020243,
+        "correctness": true,
+        "benchmark_path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v14/mctlass-dense-gemm/runs/run_002/benchmark.json",
+        "benchmark_sha256": "4b844a9e87624ea4fea4ac5d4e24cce9dee07c71d19cbb7acbcac066d564a7aa",
+        "correctness_path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v14/mctlass-dense-gemm/runs/run_002/correctness.json",
+        "correctness_sha256": "6bba52e02efafe9bc5f3701ea1b76a529f3b0343fdf62e5c514132ba17d771f6",
+        "package_id": "mctlass-dense-gemm-v14",
+        "operator_family": "mctlass",
+        "duel_path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v14/mctlass-dense-gemm/runs/run_004/duel.json",
+        "duel_sha256": "da1c399a8cc37888c7187cdcf3721bbb0213ddd3592507668e11bcbd25542ddc"
+      },
+      {
+        "candidate_id": "candidate_002",
+        "run_id": "run_003",
+        "main_speedup": 1.1095870824538496,
+        "paired_ci": {
+          "n": 5,
+          "mean_log": 0.045865640117612225,
+          "stdev_log": 0.05614778594698125,
+          "se_log": 0.025110053232711493,
+          "t_critical": 2.776,
+          "ci_low_log": -0.02383986765639487,
+          "ci_high_log": 0.11557114789161932,
+          "geometric_speedup": 1.0469337356130026,
+          "geometric_ci_low": 0.9764420571944477,
+          "geometric_ci_high": 1.122514376238432,
+          "aa_adjusted": true,
+          "mean_aa_pct": 0.01568775820091517,
+          "items": [
+            {
+              "name": "mcoplib/main",
+              "family": "mcoplib",
+              "baseline_median_ms": 0.1210160031914711,
+              "candidate_median_ms": 0.1090639978647232,
+              "aa_measured_pct": 0.014666443607391777,
+              "log_speedup": 0.10398794832657637,
+              "aa_log": 0.000146653681897004,
+              "adjusted_log_speedup": 0.10384129464467937,
+              "geometric_speedup": 1.1094243693543515
+            },
+            {
+              "name": "mcoplib/guard_e256_fp16",
+              "family": "mcoplib",
+              "baseline_median_ms": 0.00830075005069375,
+              "candidate_median_ms": 0.007444750051945448,
+              "aa_measured_pct": 0.02710281102480394,
+              "log_speedup": 0.10883678530710204,
+              "aa_log": 0.00027099138876465344,
+              "adjusted_log_speedup": 0.10856579391833739,
+              "geometric_speedup": 1.114678245175198
+            },
+            {
+              "name": "mcoplib/guard_e320",
+              "family": "mcoplib",
+              "baseline_median_ms": 0.010451000183820724,
+              "candidate_median_ms": 0.010212999768555164,
+              "aa_measured_pct": 0.004896898403039529,
+              "log_speedup": 0.023036289267009197,
+              "aa_log": 4.896778508883728e-05,
+              "adjusted_log_speedup": 0.02298732148192036,
+              "geometric_speedup": 1.0232535661261375
+            },
+            {
+              "name": "mcoplib/guard_e384",
+              "family": "mcoplib",
+              "baseline_median_ms": 0.00951125007122755,
+              "candidate_median_ms": 0.009565000422298908,
+              "aa_measured_pct": 0.013062566724730829,
+              "log_speedup": -0.005635331045285945,
+              "aa_log": 0.0001306171364577217,
+              "adjusted_log_speedup": -0.005504713908828223,
+              "geometric_speedup": 0.9945104092664715
+            },
+            {
+              "name": "mcoplib/guard_e448",
+              "family": "mcoplib",
+              "baseline_median_ms": 0.010683000087738037,
+              "candidate_median_ms": 0.010691000148653984,
+              "aa_measured_pct": 0.01871007124460977,
+              "log_speedup": -0.0007485787593384994,
+              "aa_log": 0.00018708321129075052,
+              "adjusted_log_speedup": -0.0005614955480477489,
+              "geometric_speedup": 0.9994386620610771
+            }
+          ],
+          "families": {
+            "mcoplib": {
+              "n": 5,
+              "mean_log": 0.045865640117612225,
+              "stdev_log": 0.05614778594698125,
+              "se_log": 0.025110053232711493,
+              "t_critical": 2.776,
+              "ci_low_log": -0.02383986765639487,
+              "ci_high_log": 0.11557114789161932,
+              "geometric_speedup": 1.0469337356130026,
+              "geometric_ci_low": 0.9764420571944477,
+              "geometric_ci_high": 1.122514376238432
+            }
+          },
+          "family_counts": {
+            "mcoplib": 5
+          },
+          "mde_pct": 3.0,
+          "mde_geometric": 1.03,
+          "mde_exceeded": false
+        },
+        "weighted_geometric_speedup": 1.0570988788540518,
+        "correctness": true,
+        "benchmark_path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v14/mcoplib-moe-gate/runs/run_003/benchmark.json",
+        "benchmark_sha256": "2dec201209da7dd5bed4836c3320c50989f7780c0beb6141559030a4afb5c05e",
+        "correctness_path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v14/mcoplib-moe-gate/runs/run_003/correctness.json",
+        "correctness_sha256": "dae91fdd07cf5bac595fa614ac1cfc58be7a832a95cb7e2f3c9702ae557239d6",
+        "package_id": "mcoplib-moe-gate-v14",
+        "operator_family": "mcoplib",
+        "duel_path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v14/mcoplib-moe-gate/runs/run_005/duel.json",
+        "duel_sha256": "9504786645ad730eed2d7456fe705c0972953e116f91439a687b5646d7ddfff6"
+      }
+    ],
+    "test_check": []
+  },
+  "test_family": {
+    "candidate_id": "template_baseline",
+    "valid": true,
+    "correctness": true,
+    "main_speedup": 1.000587203516057,
+    "aa_pct": 0.05868589104414361,
+    "arm_aa_pct": 0.05868589104414361,
+    "device": {
+      "visibility": "CUDA_VISIBLE_DEVICES=1",
+      "pci_bus_id": "0000:09:00.0",
+      "runtime_name": "MetaX C500"
+    },
+    "cuda_visible_devices": "1",
+    "kda_device": "1",
+    "campaign_check": [],
+    "correctness_check": []
+  },
+  "workspace_checks": {
+    "mctlass": {
+      "argv": [
+        "check-workspace",
+        "--task-package",
+        "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/packages/mctlass-dense-gemm-v14",
+        "--workspace",
+        "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v14/mctlass-dense-gemm",
+        "--workspace-manifest",
+        "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/campaign-v14/mctlass-workspace-manifest.json"
+      ],
+      "exit_code": 0,
+      "stdout": "{\n  \"workspace\": \"/mnt2/kezengxiang/inference/kerenl/metax-tasks/v14/mctlass-dense-gemm\",\n  \"task_package\": \"mctlass-dense-gemm-v14\",\n  \"passed\": true,\n  \"violations\": []\n}\n",
+      "stderr": ""
+    },
+    "mcoplib": {
+      "argv": [
+        "check-workspace",
+        "--task-package",
+        "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/packages/mcoplib-moe-gate-v14",
+        "--workspace",
+        "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v14/mcoplib-moe-gate",
+        "--workspace-manifest",
+        "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/campaign-v14/mcoplib-workspace-manifest.json"
+      ],
+      "exit_code": 0,
+      "stdout": "{\n  \"workspace\": \"/mnt2/kezengxiang/inference/kerenl/metax-tasks/v14/mcoplib-moe-gate\",\n  \"task_package\": \"mcoplib-moe-gate-v14\",\n  \"passed\": true,\n  \"violations\": []\n}\n",
+      "stderr": ""
+    },
+    "mcflashinfer": {
+      "argv": [
+        "check-workspace",
+        "--task-package",
+        "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/packages/mcflashinfer-batch-decode-v14",
+        "--workspace",
+        "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v14/mcflashinfer-batch-decode",
+        "--workspace-manifest",
+        "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/campaign-v14/mcflashinfer-workspace-manifest.json"
+      ],
+      "exit_code": 0,
+      "stdout": "{\n  \"workspace\": \"/mnt2/kezengxiang/inference/kerenl/metax-tasks/v14/mcflashinfer-batch-decode\",\n  \"task_package\": \"mcflashinfer-batch-decode-v14\",\n  \"passed\": true,\n  \"violations\": []\n}\n",
+      "stderr": ""
+    }
+  },
+  "check_benchmark": {
+    "mctlass": {
+      "argv": [
+        "check-benchmark",
+        "--benchmark",
+        "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v14/mctlass-dense-gemm/runs/run_002/benchmark.json",
+        "--task-package",
+        "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/packages/mctlass-dense-gemm-v14",
+        "--campaign",
+        "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/campaign-v14/campaign.yaml",
+        "--device",
+        "2"
+      ],
+      "exit_code": 0,
+      "stdout": "{\n  \"benchmark\": \"/mnt2/kezengxiang/inference/kerenl/metax-tasks/v14/mctlass-dense-gemm/runs/run_002/benchmark.json\",\n  \"passed\": true,\n  \"window_floor_ms\": 2.0,\n  \"expected_device\": 2,\n  \"task_package\": \"mctlass-dense-gemm-v14\",\n  \"campaign\": \"rsi-v14-generalization\",\n  \"aa_estimator\": \"arm-median-half-split\",\n  \"problems\": []\n}\n",
+      "stderr": ""
+    },
+    "mcoplib": {
+      "argv": [
+        "check-benchmark",
+        "--benchmark",
+        "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v14/mcoplib-moe-gate/runs/run_003/benchmark.json",
+        "--task-package",
+        "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/packages/mcoplib-moe-gate-v14",
+        "--campaign",
+        "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/campaign-v14/campaign.yaml",
+        "--device",
+        "1"
+      ],
+      "exit_code": 0,
+      "stdout": "{\n  \"benchmark\": \"/mnt2/kezengxiang/inference/kerenl/metax-tasks/v14/mcoplib-moe-gate/runs/run_003/benchmark.json\",\n  \"passed\": true,\n  \"window_floor_ms\": 2.0,\n  \"expected_device\": 1,\n  \"task_package\": \"mcoplib-moe-gate-v14\",\n  \"campaign\": \"rsi-v14-generalization\",\n  \"aa_estimator\": \"arm-median-half-split\",\n  \"problems\": []\n}\n",
+      "stderr": ""
+    }
+  },
+  "negative_controls": [
+    {
+      "label": "freeze_edit",
+      "argv": [
+        "campaign-freeze-check",
+        "--campaign",
+        "/tmp/tmp740_h0g3/freeze_edit.yaml",
+        "--freeze",
+        "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/campaign-v14/campaign-freeze.json"
+      ],
+      "exit_code": 5,
+      "stdout": "{\n  \"campaign\": \"/tmp/tmp740_h0g3/freeze_edit.yaml\",\n  \"campaign_id\": \"rsi-v14-generalization\",\n  \"manifest_sha256\": \"6ed0c9949057eb427c899837e7c69560a6300ee75e0f62eb8133343199c4d00c\",\n  \"freeze\": \"/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/campaign-v14/campaign-freeze.json\",\n  \"passed\": false,\n  \"problems\": [\n    \"freeze.manifest_sha256 does not match the current manifest\"\n  ]\n}\n",
+      "stderr": ""
+    },
+    {
+      "label": "split_hash_mismatch",
+      "argv": [
+        "campaign-check",
+        "--campaign",
+        "/tmp/tmp740_h0g3/split_hash_mismatch.yaml"
+      ],
+      "exit_code": 5,
+      "stdout": "",
+      "stderr": "campaign check failed: split_sha256 does not match the canonical workload list\n"
+    },
+    {
+      "label": "package_hash_mismatch",
+      "argv": [
+        "campaign-check",
+        "--campaign",
+        "/tmp/tmp740_h0g3/package_hash_mismatch.yaml"
+      ],
+      "exit_code": 5,
+      "stdout": "",
+      "stderr": "campaign check failed: evaluator_packages[0]: manifest_sha256 does not match\n"
+    },
+    {
+      "label": "one_measured_family",
+      "argv": [
+        "campaign-check",
+        "--campaign",
+        "/tmp/tmp740_h0g3/one_measured_family.yaml"
+      ],
+      "exit_code": 5,
+      "stdout": "",
+      "stderr": "campaign check failed: campaign needs at least two measured families\n"
+    },
+    {
+      "label": "missing_duel_pair",
+      "argv": [
+        "campaign-check",
+        "--campaign",
+        "/tmp/tmp740_h0g3/missing_duel_pair.yaml"
+      ],
+      "exit_code": 5,
+      "stdout": "",
+      "stderr": "campaign check failed: duel_pairs: missing measured families mcoplib\n"
+    },
+    {
+      "label": "duplicate_duel_pair",
+      "argv": [
+        "campaign-check",
+        "--campaign",
+        "/tmp/tmp740_h0g3/duplicate_duel_pair.yaml"
+      ],
+      "exit_code": 5,
+      "stdout": "",
+      "stderr": "campaign check failed: duel_pairs[2]: duplicate family duel pair\n"
+    },
+    {
+      "label": "test_workload_in_validation",
+      "argv": [
+        "campaign-check",
+        "--campaign",
+        "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/campaign-v14/campaign.yaml",
+        "--role",
+        "validation",
+        "--json",
+        "/tmp/tmp740_h0g3/test-benchmark.json",
+        "--package-id",
+        "mcflashinfer-batch-decode-v14"
+      ],
+      "exit_code": 5,
+      "stdout": "{\n  \"campaign\": \"/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/campaign-v14/campaign.yaml\",\n  \"campaign_id\": \"rsi-v14-generalization\",\n  \"manifest_sha256\": \"62d9c9d2249c69fd7877a5d7d39e1c413ad05caa960bf7e3c42b0325e496b5d7\",\n  \"split_sha256\": \"c7618bb138216faa30ecfa6df99c8c8cb55a5ad730b7e84d0aa7542cc370e1ea\",\n  \"role\": \"validation\",\n  \"workloads\": [\n    \"batch_decode\"\n  ],\n  \"passed\": false,\n  \"problems\": [\n    \"test workload 'batch_decode' in a validation stage\"\n  ]\n}\n",
+      "stderr": ""
+    },
+    {
+      "label": "test_without_selection",
+      "argv": [
+        "campaign-check",
+        "--campaign",
+        "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/campaign-v14/campaign.yaml",
+        "--role",
+        "test",
+        "--json",
+        "/tmp/tmp740_h0g3/test-benchmark.json",
+        "--package-id",
+        "mcflashinfer-batch-decode-v14"
+      ],
+      "exit_code": 5,
+      "stdout": "{\n  \"campaign\": \"/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/campaign-v14/campaign.yaml\",\n  \"campaign_id\": \"rsi-v14-generalization\",\n  \"manifest_sha256\": \"62d9c9d2249c69fd7877a5d7d39e1c413ad05caa960bf7e3c42b0325e496b5d7\",\n  \"split_sha256\": \"c7618bb138216faa30ecfa6df99c8c8cb55a5ad730b7e84d0aa7542cc370e1ea\",\n  \"role\": \"test\",\n  \"workloads\": [\n    \"batch_decode\"\n  ],\n  \"passed\": false,\n  \"problems\": [\n    \"test stage requires a selection decision\"\n  ]\n}\n",
+      "stderr": ""
+    },
+    {
+      "label": "test_with_selection",
+      "argv": [
+        "campaign-check",
+        "--campaign",
+        "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/campaign-v14/campaign.yaml",
+        "--role",
+        "test",
+        "--json",
+        "/tmp/tmp740_h0g3/test-benchmark.json",
+        "--selection",
+        "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/campaign-v14/selection.json",
+        "--package-id",
+        "mcflashinfer-batch-decode-v14"
+      ],
+      "exit_code": 0,
+      "stdout": "{\n  \"campaign\": \"/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/campaign-v14/campaign.yaml\",\n  \"campaign_id\": \"rsi-v14-generalization\",\n  \"manifest_sha256\": \"62d9c9d2249c69fd7877a5d7d39e1c413ad05caa960bf7e3c42b0325e496b5d7\",\n  \"split_sha256\": \"c7618bb138216faa30ecfa6df99c8c8cb55a5ad730b7e84d0aa7542cc370e1ea\",\n  \"role\": \"test\",\n  \"workloads\": [\n    \"batch_decode\"\n  ],\n  \"passed\": true,\n  \"problems\": []\n}\n",
+      "stderr": ""
+    },
+    {
+      "label": "measured_validation",
+      "argv": [
+        "campaign-check",
+        "--campaign",
+        "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/campaign-v14/campaign.yaml",
+        "--role",
+        "validation",
+        "--json",
+        "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v14/mctlass-dense-gemm/runs/run_002/benchmark.json",
+        "--package-id",
+        "mctlass-dense-gemm-v14"
+      ],
+      "exit_code": 0,
+      "stdout": "{\n  \"campaign\": \"/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/campaign-v14/campaign.yaml\",\n  \"campaign_id\": \"rsi-v14-generalization\",\n  \"manifest_sha256\": \"62d9c9d2249c69fd7877a5d7d39e1c413ad05caa960bf7e3c42b0325e496b5d7\",\n  \"split_sha256\": \"c7618bb138216faa30ecfa6df99c8c8cb55a5ad730b7e84d0aa7542cc370e1ea\",\n  \"role\": \"validation\",\n  \"workloads\": [\n    \"guard_1024\",\n    \"guard_128\",\n    \"guard_160\",\n    \"guard_256\",\n    \"guard_512\",\n    \"held_out_768\",\n    \"main\"\n  ],\n  \"passed\": true,\n  \"problems\": []\n}\n",
+      "stderr": ""
+    },
+    {
+      "label": "duel_pair_mismatch",
+      "argv": [
+        "campaign-duel-check",
+        "--duel",
+        "/tmp/tmp740_h0g3/bad-pair-duel.json",
+        "--campaign",
+        "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/campaign-v14/campaign.yaml",
+        "--task-package",
+        "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/packages/mcoplib-moe-gate-v14",
+        "--workspace",
+        "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v14/mcoplib-moe-gate"
+      ],
+      "exit_code": 5,
+      "stdout": "{\n  \"duel\": \"/tmp/tmp740_h0g3/bad-pair-duel.json\",\n  \"passed\": false,\n  \"task_package\": \"mcoplib-moe-gate-v14\",\n  \"campaign_id\": \"rsi-v14-generalization\",\n  \"expected_device\": null,\n  \"same_binary_required\": false,\n  \"summary\": {\n    \"wins\": 2,\n    \"regressions\": 0,\n    \"broken_fraction\": 0.0,\n    \"weighted_delta_pct\": 5.635646795447417,\n    \"decision\": \"candidate\"\n  },\n  \"problems\": [\n    \"candidate_run: 'run_099' does not match frozen 'run_003'\"\n  ]\n}\n",
+      "stderr": ""
+    },
+    {
+      "label": "duel_valid_false",
+      "argv": [
+        "campaign-duel-check",
+        "--duel",
+        "/tmp/tmp740_h0g3/bad-valid-duel.json",
+        "--campaign",
+        "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/campaign-v14/campaign.yaml",
+        "--task-package",
+        "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/packages/mcoplib-moe-gate-v14",
+        "--workspace",
+        "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v14/mcoplib-moe-gate"
+      ],
+      "exit_code": 5,
+      "stdout": "{\n  \"duel\": \"/tmp/tmp740_h0g3/bad-valid-duel.json\",\n  \"passed\": false,\n  \"task_package\": \"mcoplib-moe-gate-v14\",\n  \"campaign_id\": \"rsi-v14-generalization\",\n  \"expected_device\": null,\n  \"same_binary_required\": false,\n  \"summary\": {\n    \"wins\": 2,\n    \"regressions\": 0,\n    \"broken_fraction\": 0.0,\n    \"weighted_delta_pct\": 5.635646795447417,\n    \"decision\": \"candidate\"\n  },\n  \"problems\": [\n    \"valid: the duel document marked itself invalid\"\n  ]\n}\n",
+      "stderr": ""
+    },
+    {
+      "label": "test_workload_in_duel",
+      "argv": [
+        "campaign-duel-check",
+        "--duel",
+        "/tmp/tmp740_h0g3/bad-workload-duel.json",
+        "--campaign",
+        "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/campaign-v14/campaign.yaml",
+        "--task-package",
+        "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/packages/mcoplib-moe-gate-v14",
+        "--workspace",
+        "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v14/mcoplib-moe-gate"
+      ],
+      "exit_code": 5,
+      "stdout": "{\n  \"duel\": \"/tmp/tmp740_h0g3/bad-workload-duel.json\",\n  \"passed\": false,\n  \"task_package\": \"mcoplib-moe-gate-v14\",\n  \"campaign_id\": \"rsi-v14-generalization\",\n  \"expected_device\": null,\n  \"same_binary_required\": false,\n  \"summary\": {\n    \"wins\": 2,\n    \"regressions\": 0,\n    \"broken_fraction\": 0.0,\n    \"weighted_delta_pct\": 5.635646795447417,\n    \"decision\": \"candidate\"\n  },\n  \"problems\": [\n    \"workload[mcflashinfer_batch_decode].incumbent_median_ms: positive required\",\n    \"workloads: unexpected mcflashinfer_batch_decode\",\n    \"workload 'mcflashinfer_batch_decode' is not declared by the measured package\"\n  ]\n}\n",
+      "stderr": ""
+    },
+    {
+      "label": "strict_two_module",
+      "argv": [
+        "check-duel",
+        "--duel",
+        "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v14/mcoplib-moe-gate/runs/run_005/duel.json",
+        "--task-package",
+        "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/packages/mcoplib-moe-gate-v14",
+        "--workspace",
+        "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v14/mcoplib-moe-gate",
+        "--device",
+        "1"
+      ],
+      "exit_code": 5,
+      "stdout": "{\n  \"duel\": \"/mnt2/kezengxiang/inference/kerenl/metax-tasks/v14/mcoplib-moe-gate/runs/run_005/duel.json\",\n  \"passed\": false,\n  \"task_package\": \"mcoplib-moe-gate-v14\",\n  \"expected_device\": 1,\n  \"summary\": {\n    \"wins\": 2,\n    \"regressions\": 0,\n    \"broken_fraction\": 0.0,\n    \"weighted_delta_pct\": 5.635646795447417,\n    \"decision\": \"candidate\"\n  },\n  \"problems\": [\n    \"same_binary: must be true for a formal duel\"\n  ]\n}\n",
+      "stderr": ""
+    },
+    {
+      "label": "campaign_duel_two_module_ok",
+      "argv": [
+        "campaign-duel-check",
+        "--duel",
+        "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v14/mcoplib-moe-gate/runs/run_005/duel.json",
+        "--campaign",
+        "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/campaign-v14/campaign.yaml",
+        "--task-package",
+        "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/packages/mcoplib-moe-gate-v14",
+        "--workspace",
+        "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v14/mcoplib-moe-gate"
+      ],
+      "exit_code": 0,
+      "stdout": "{\n  \"duel\": \"/mnt2/kezengxiang/inference/kerenl/metax-tasks/v14/mcoplib-moe-gate/runs/run_005/duel.json\",\n  \"passed\": true,\n  \"task_package\": \"mcoplib-moe-gate-v14\",\n  \"campaign_id\": \"rsi-v14-generalization\",\n  \"expected_device\": null,\n  \"same_binary_required\": false,\n  \"summary\": {\n    \"wins\": 2,\n    \"regressions\": 0,\n    \"broken_fraction\": 0.0,\n    \"weighted_delta_pct\": 5.635646795447417,\n    \"decision\": \"candidate\"\n  },\n  \"problems\": []\n}\n",
+      "stderr": ""
+    },
+    {
+      "label": "campaign_duel_mctlass_ok",
+      "argv": [
+        "campaign-duel-check",
+        "--duel",
+        "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v14/mctlass-dense-gemm/runs/run_004/duel.json",
+        "--campaign",
+        "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/campaign-v14/campaign.yaml",
+        "--task-package",
+        "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/packages/mctlass-dense-gemm-v14",
+        "--workspace",
+        "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v14/mctlass-dense-gemm"
+      ],
+      "exit_code": 0,
+      "stdout": "{\n  \"duel\": \"/mnt2/kezengxiang/inference/kerenl/metax-tasks/v14/mctlass-dense-gemm/runs/run_004/duel.json\",\n  \"passed\": true,\n  \"task_package\": \"mctlass-dense-gemm-v14\",\n  \"campaign_id\": \"rsi-v14-generalization\",\n  \"expected_device\": null,\n  \"same_binary_required\": false,\n  \"summary\": {\n    \"wins\": 6,\n    \"regressions\": 0,\n    \"broken_fraction\": 0.0,\n    \"weighted_delta_pct\": 37.90371762911817,\n    \"decision\": \"candidate\"\n  },\n  \"problems\": []\n}\n",
+      "stderr": ""
+    },
+    {
+      "label": "freeze_ok",
+      "argv": [
+        "campaign-freeze-check",
+        "--campaign",
+        "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/campaign-v14/campaign.yaml",
+        "--freeze",
+        "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/campaign-v14/campaign-freeze.json"
+      ],
+      "exit_code": 0,
+      "stdout": "{\n  \"campaign\": \"/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/campaign-v14/campaign.yaml\",\n  \"campaign_id\": \"rsi-v14-generalization\",\n  \"manifest_sha256\": \"62d9c9d2249c69fd7877a5d7d39e1c413ad05caa960bf7e3c42b0325e496b5d7\",\n  \"freeze\": \"/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/campaign-v14/campaign-freeze.json\",\n  \"passed\": true,\n  \"problems\": []\n}\n",
+      "stderr": ""
+    }
+  ],
+  "negative_exit_codes": {
+    "freeze_edit": 5,
+    "split_hash_mismatch": 5,
+    "package_hash_mismatch": 5,
+    "one_measured_family": 5,
+    "missing_duel_pair": 5,
+    "duplicate_duel_pair": 5,
+    "test_workload_in_validation": 5,
+    "test_without_selection": 5,
+    "test_with_selection": 0,
+    "measured_validation": 0,
+    "duel_pair_mismatch": 5,
+    "duel_valid_false": 5,
+    "test_workload_in_duel": 5,
+    "strict_two_module": 5,
+    "campaign_duel_two_module_ok": 0,
+    "campaign_duel_mctlass_ok": 0,
+    "freeze_ok": 0
+  },
+  "ledger_records": {
+    "issues": 4,
+    "decisions": 2,
+    "experience": 28
+  },
+  "token_usage": {
+    "tokens": 59125289,
+    "source": "claude-code session transcript",
+    "file": "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/campaign-v14/token-usage.json"
+  }
+}

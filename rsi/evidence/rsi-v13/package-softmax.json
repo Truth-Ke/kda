@@ -1,0 +1,21 @@
+{
+  "allowlist": [
+    "src/",
+    "scripts/build.sh",
+    "scripts/diagnose.sh",
+    "runs/",
+    "docs/",
+    "candidates.jsonl",
+    "benchmark.csv",
+    "STATUS.md",
+    "KDA_ISSUES.md"
+  ],
+  "evaluator_files": {
+    "eval/benchmark.sh": "8c549a5d38b53cbc315493909e61b3ed285b83d437d04d083ce93abfaf284c66",
+    "eval/validate.sh": "825a7f9b66a5dc40cec38486914a2376165871783165f5a7b74bbb5acae15505",
+    "reference.py": "fb89398748b4fad8b3c4cf94047a20f927cec8e362748f965c15fb07f22af2b2"
+  },
+  "package_id": "softmax-masked-fp32-v13",
+  "task_yaml": "task.yaml",
+  "task_yaml_sha256": "ee433bc6922123a5d9d7928c43fa8f8d646ea317fef85dfc7a91290423c707a7"
+}

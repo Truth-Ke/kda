@@ -1,0 +1,104 @@
+task:
+  name: softmax-masked-fp32
+  objective: Implement a masked row softmax in fp32 and optimize the shapes that are slow against a simple SIMT baseline.
+  run_id_convention: run_000 for the environment probe; run_001+ for candidate rounds; run_dev* for development
+target:
+  platform: metax
+  chip: C500
+  device_visibility: CUDA_VISIBLE_DEVICES=1
+  sdk_version: detect
+  compiler_version: detect
+kernel:
+  operator: masked_softmax
+  language: cuda_cpp
+  dtype: fp32
+  layouts:
+  - x[T,H]
+  - mask[T,H]
+  - y[T,H]
+  workloads:
+  - name: main
+    T: 8192
+    H: 4096
+  - name: guard_t1
+    T: 1
+    H: 4096
+  - name: guard_h37
+    T: 33
+    H: 37
+  - name: guard_h7168
+    T: 512
+    H: 7168
+  - name: guard_t65536
+    T: 65536
+    H: 1024
+io:
+  inputs: x[T,H] fp32, mask[T,H] uint8 (1 = keep, 0 = masked); row-major contiguous; each row has at least one keep
+  outputs: y[T,H] fp32, row-major
+  constraints: masked positions are -inf before the max; fp32 max/exp/sum; inputs unchanged
+semantics: 'For each row t: s[h] = x[t,h] if mask[t,h] else -inf; m = max_h s[h]; p[h] = exp(s[h] - m); y[t,h] = p[h] / sum_h p[h].'
+baseline:
+  class: simt-reference
+  source: src/kernel.cu, a simple SIMT reference in the same runner binary
+  command: bash scripts/benchmark.sh $RUN_ID
+  notes: A weak baseline is allowed only when labeled; do not call it a tuned-library comparison.
+correctness:
+  reference: independent numpy float64 implementation; no shared helper with the device path
+  comparison: full output; abs/rel, RMSE, cosine, normalized margin, non-finite count
+  tolerance_basis: 'fp32 masked softmax: atol=1e-5, rtol=1e-5. Freeze before candidate timing.'
+  tolerances:
+    atol: 1.0e-05
+    rtol: 1.0e-05
+  negatives:
+  - 'mask ignored: must exceed the tolerance'
+  - 'softmax over T instead of H: must exceed the tolerance'
+  - 'masked positions included in the denominator: must exceed the tolerance'
+  invariants:
+  - inputs unchanged after the call
+  - repeat calls bit-equal on the main workload
+benchmark:
+  method: device-side events; warm-up with the measured workload; sample the XCORE clock after warm-up before the first timed window and again while warm after the last, using the warm-state handshake or an in-process read of the same values; ABBA windows; A/A noise; one burst per workload shared by both arms
+  unit: ms
+  windows: '>= 6 ABBA groups; each window >= 200 us, and >= 2 ms for launch-bound workloads that must hold a 3% gate'
+  aa_noise: per-workload threshold declared in docs/plan.md before the baseline and identical across runs; a measured A/A above it invalidates the run, never widens the gate
+  comparison: same source/build/binary/environment/workload and one XCORE clock state; baseline and candidate kernels in one binary, timed in one process; cross-run candidates require an in-process incumbent duel
+  ab_frozen:
+    aa_thresholds_pct:
+      main: 3.0
+      guard_t1: 3.0
+      guard_h37: 3.0
+      guard_h7168: 3.0
+      guard_t65536: 3.0
+    abba_groups: 8
+    burst_target_ms: 2.5
+    window_floor_ms: 2.0
+kda_path: /tmp/kda-v13
+commands:
+  build: python3 "$KDA/scripts/kda.py" run --platform metax --stage build --run-id "$RUN_ID" --formal --device "$DEVICE" --log-dir runs/$RUN_ID/build --timeout 1800 --task-package "$TASK_PACKAGE" --workspace-manifest "$WORKSPACE_MANIFEST" --ledger "$LEDGER" --campaign "$CAMPAIGN" --campaign-role test --campaign-ledger "$CAMPAIGN_LEDGER" --selection "$SELECTION" --expect-json runs/$RUN_ID/build/manifest.json --artifact runs/$RUN_ID/build/source.sha256 --artifact runs/$RUN_ID/build/binary.sha256 --artifact runs/$RUN_ID/build/runner -- bash scripts/build.sh $RUN_ID
+  validate: python3 "$KDA/scripts/kda.py" run --platform metax --stage validate --run-id "$RUN_ID" --formal --device "$DEVICE" --log-dir runs/$RUN_ID/validate --timeout 1800 --task-package "$TASK_PACKAGE" --workspace-manifest "$WORKSPACE_MANIFEST" --ledger "$LEDGER" --campaign "$CAMPAIGN" --campaign-role test --campaign-ledger "$CAMPAIGN_LEDGER" --selection "$SELECTION" --expect-json runs/$RUN_ID/correctness.json -- bash "$TASK_PACKAGE/eval/validate.sh" $RUN_ID
+  benchmark: python3 "$KDA/scripts/kda.py" run --platform metax --stage benchmark --run-id "$RUN_ID" --formal --device "$DEVICE" --log-dir runs/$RUN_ID/benchmark_log --timeout 1800 --task-package "$TASK_PACKAGE" --workspace-manifest "$WORKSPACE_MANIFEST" --ledger "$LEDGER" --campaign "$CAMPAIGN" --campaign-role test --campaign-ledger "$CAMPAIGN_LEDGER" --selection "$SELECTION" --expect-json runs/$RUN_ID/benchmark.json --check-benchmark --window-floor-ms 2.0 --require-correctness runs/$RUN_ID/correctness.json -- bash "$TASK_PACKAGE/eval/benchmark.sh" $RUN_ID
+evidence:
+  environment: runs/$RUN_ID/environment.json
+  candidate: runs/$RUN_ID/candidate.txt
+  build_hashes: runs/$RUN_ID/build/{source.sha256,binary.sha256,manifest.json,runner}
+  stage_logs: runs/$RUN_ID/{build,validate,benchmark_log}/
+  correctness: runs/$RUN_ID/correctness.json
+  benchmark: runs/$RUN_ID/benchmark.json
+  candidates: candidates.jsonl
+  benchmark_csv: benchmark.csv
+  probe_source: runs/run_000/environment.json
+  evaluator_files:
+  - /mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/packages/softmax-masked-fp32-v13/reference.py
+  - /mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/packages/softmax-masked-fp32-v13/eval/validate.sh
+  - /mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/packages/softmax-masked-fp32-v13/eval/benchmark.sh
+  task_package: /mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/packages/softmax-masked-fp32-v13
+  campaign: /mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/campaign-v13/campaign.yaml
+acceptance:
+  correctness: required
+  benchmark: required
+  performance_target: main speedup above the declared A/A threshold (3% unless the plan freezes another number); every guard no regression beyond its declared threshold
+  regression_policy: reject a candidate whose guard median regresses beyond its declared threshold
+stop_conditions:
+  time_budget_min: 90
+  blocker_min: 15
+  on_blocker: record in STATUS.md, keep the best evidence, stop; do not fabricate

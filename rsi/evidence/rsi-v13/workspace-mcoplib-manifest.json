@@ -1,0 +1,23 @@
+{
+  "files": {
+    ".gitignore": "6ce903376f570ef102736af183b21050fa74bde3388c3b09fc6573a42b248244",
+    "AGENT_TASK.md": "37bdf146ac04ee907e025a4069a859939638d4dcee023fece634b5abda83e9ad",
+    "scripts/build.sh": "c27a2d69cc4e356fa7e3cb5b5c72d67037d58ac0c8bfc22e2e7eee8aebc8c336",
+    "scripts/diagnose.sh": "69b40903a98884b7f078a8a71a491c229191bced239f193f978917da4c1dc71f",
+    "scripts/kda_guard.sh": "254f4cb74f876306189a7575b45b51662b880de8fd20f5e2322276871b45de2c",
+    "src/baseline/fused_moe_gate.cu": "fe806c3c0ac1a6a241584bcccb02efb9dfef4d98a6ca11c86e5d054f35db13d6",
+    "src/baseline/fused_moe_gate.h": "ca3590969cd4be72a81bd6679d157757aaeeb83ce131ee4cd5621734807a2de3",
+    "src/baseline/fused_moe_gate_kernel.cuh": "2cbd4be35a42853a0c2f7e29f32bb509c4afde00baa755aedc9df495b81929a3",
+    "src/candidate_000/fused_moe_gate.cu": "fe806c3c0ac1a6a241584bcccb02efb9dfef4d98a6ca11c86e5d054f35db13d6",
+    "src/candidate_000/fused_moe_gate.h": "ca3590969cd4be72a81bd6679d157757aaeeb83ce131ee4cd5621734807a2de3",
+    "src/candidate_000/fused_moe_gate_kernel.cuh": "2cbd4be35a42853a0c2f7e29f32bb509c4afde00baa755aedc9df495b81929a3",
+    "src/candidate_001/fused_moe_gate.cu": "fe806c3c0ac1a6a241584bcccb02efb9dfef4d98a6ca11c86e5d054f35db13d6",
+    "src/candidate_001/fused_moe_gate.h": "ca3590969cd4be72a81bd6679d157757aaeeb83ce131ee4cd5621734807a2de3",
+    "src/candidate_001/fused_moe_gate_kernel.cuh": "e180f57eb44247f69853fca1082f380aec80a567b52b598be559ec39bc061d4b",
+    "src/candidate_002/fused_moe_gate.cu": "fe806c3c0ac1a6a241584bcccb02efb9dfef4d98a6ca11c86e5d054f35db13d6",
+    "src/candidate_002/fused_moe_gate.h": "ca3590969cd4be72a81bd6679d157757aaeeb83ce131ee4cd5621734807a2de3",
+    "src/candidate_002/fused_moe_gate_kernel.cuh": "1e6ac2a8bc7837a7e49ed5c21b51e1aa237a6b179d8050dad8cdfda6bf51e875",
+    "src/module/module.cpp": "3571515d7295e269a593b3b1fb27abdacaf66330d525696a5908eca2ccf299b6",
+    "task.yaml": "cbade0699312581c3396a9c049d9bcaa521f48ae3d89184fbe302de283743eca"
+  }
+}

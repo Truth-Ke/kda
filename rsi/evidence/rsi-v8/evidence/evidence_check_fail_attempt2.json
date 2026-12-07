@@ -1,0 +1,13 @@
+{
+  "benchmark": {
+    "/mnt2/kezengxiang/inference/kerenl/metax-eval/rsi-v8-validation/vector-scale/runs/run_001/benchmark.json": {
+      "passed": false,
+      "problems": [
+        "workload[main].burst: 2 is below max(per-arm minima) 20",
+        "workload[main].window_ms: window 0.2030 ms is below the 2.0 ms floor",
+        "workload[main].baseline_window_ms: window 0.2058 ms is below the 2.0 ms floor"
+      ]
+    }
+  },
+  "window_floor_ms": 2.0
+}

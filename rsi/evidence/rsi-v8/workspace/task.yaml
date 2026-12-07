@@ -1,0 +1,101 @@
+task:
+  name: vector-scale-v8-validation
+  objective: >-
+    Validate the KDA v7 clock/device inputs and the v8 attempt and frozen-floor
+    gates with a real C500 workload. This is a harness experiment, not an
+    operator submission.
+  run_id_convention: "run_000 probe; run_001+ candidate rounds; run_dev* development"
+
+target:
+  platform: metax
+  chip: C500
+  device_visibility: "CUDA_VISIBLE_DEVICES=6"
+  sdk_version: detect
+  compiler_version: detect
+
+kernel:
+  operator: vector_scale
+  language: cuda_cpp
+  dtype: fp32
+  layouts: ["in[N]", "out[N]"]
+  workloads:
+    - {name: main, N: 16777216}
+
+io:
+  inputs: "in[N] fp32, row-major contiguous"
+  outputs: "out[N] fp32, row-major"
+  constraints: "N is a multiple of 4"
+
+semantics:
+  "out[i] = a * in[i] with a = 1.25"
+
+baseline:
+  class: simt-reference
+  source: "src/vector_scale.cu: scalar one-element-per-thread kernel"
+  command: "bash scripts/benchmark.sh $RUN_ID"
+  notes: "A weak labeled baseline; the ratio is not a tuned-library comparison."
+
+correctness:
+  reference: "host fp32 reference computed in the runner; no shared device helper"
+  comparison: "full output; max_abs, max_rel, RMSE, cosine, normalized margin, non-finite count"
+  tolerance_basis: "fp32 scale, atol=1e-5, rtol=1e-5; freeze before timing"
+  tolerances: {atol: 1e-5, rtol: 1e-5}
+  negatives:
+    - "wrong_scale: the same kernel with 2*a must exceed the tolerance"
+  invariants:
+    - "inputs unchanged after the call"
+    - "repeat calls bit-equal on the main workload"
+
+benchmark:
+  method: >-
+    device-side events; warm up with the measured workload; sample XCORE after
+    warm-up before the first timed window and again while warm after the last
+    with the kda.py clock --wait-for/--release handshake; ABBA windows; A/A
+    noise; one burst per workload shared by both arms
+  unit: ms
+  windows: ">= 6 ABBA groups; raw window_ms >= 2.0 ms"
+  aa_noise: "3.0% declared before the baseline; never widened"
+  comparison: "same source/build/binary/environment/workload; both arms in one binary and process"
+
+kda_path: /mnt2/kezengxiang/inference/kerenl/kda
+commands:
+  build: >-
+    python3 "$KDA/scripts/kda.py" run --platform metax --stage build
+    --device "$DEVICE" --log-dir runs/$RUN_ID/build --timeout 600
+    --expect-json runs/$RUN_ID/build/manifest.json
+    --artifact runs/$RUN_ID/build/source.sha256
+    --artifact runs/$RUN_ID/build/binary.sha256
+    --artifact runs/$RUN_ID/build/runner
+    -- bash scripts/build.sh $RUN_ID
+  validate: >-
+    python3 "$KDA/scripts/kda.py" run --platform metax --stage validate
+    --device "$DEVICE" --log-dir runs/$RUN_ID/validate --timeout 600
+    --expect-json runs/$RUN_ID/correctness.json
+    -- bash scripts/validate.sh $RUN_ID
+  benchmark: >-
+    python3 "$KDA/scripts/kda.py" run --platform metax --stage benchmark
+    --device "$DEVICE" --log-dir runs/$RUN_ID/benchmark_log --timeout 600
+    --expect-json runs/$RUN_ID/benchmark.json --check-benchmark
+    --window-floor-ms 2.0
+    -- bash scripts/benchmark.sh $RUN_ID
+  diagnose: "bash scripts/diagnose.sh"
+
+evidence:
+  environment: runs/run_000/environment.json
+  candidate: runs/$RUN_ID/candidate.txt
+  build_hashes: runs/$RUN_ID/build/{source.sha256,binary.sha256,manifest.json,runner}
+  stage_logs: runs/$RUN_ID/{build,validate,benchmark_log}/
+  stage_attempts: runs/$RUN_ID/{build,validate,benchmark_log}/attempts.jsonl
+  correctness: runs/$RUN_ID/correctness.json
+  benchmark: runs/$RUN_ID/benchmark.json
+
+acceptance:
+  correctness: required
+  benchmark: required
+  performance_target: "improve above A/A noise"
+  regression_policy: "reject a guard regression beyond the declared threshold"
+
+stop_conditions:
+  time_budget_min: 30
+  blocker_min: 15
+  on_blocker: "record the blocker and stop; do not fabricate"

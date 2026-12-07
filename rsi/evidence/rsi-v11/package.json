@@ -1,0 +1,25 @@
+{
+  "allowlist": [
+    "src/",
+    "scripts/build.sh",
+    "scripts/diagnose.sh",
+    "runs/",
+    "docs/",
+    "candidates.jsonl",
+    "benchmark.csv",
+    "STATUS.md",
+    "KDA_ISSUES.md"
+  ],
+  "evaluator_files": {
+    "eval/benchmark.sh": "5624380e703984f7a87de736b8e6c8b4286bff89132c943c8d9d4ed2a7e134f8",
+    "eval/make_benchmark.py": "2e383159f92f40304f7a3501d917238392c67f78339f8e187cb4f96f090598d8",
+    "eval/validate.py": "052aa3d14f9d74de088b12b8e452778d7a42a0272e75c7001d97f41ddf5380d0",
+    "eval/validate.sh": "fd1cf6d8aab8122f33efadc0e1b31e3a676cf2f2a84897dcad46d5aa6d3b5406",
+    "reference.py": "da6782c649d85499c5aa7bbd6026aac075023579acc1880bda9e6deefe0c0b59"
+  },
+  "held_out": "held_out.json",
+  "held_out_sha256": "3f647f6dc23977199fbfe25ee1a57dc0edc7ba683d6770171145fcfc34ac32b1",
+  "package_id": "mctlass-dense-gemm-v11",
+  "task_yaml": "task.yaml",
+  "task_yaml_sha256": "61551879d4d8a7ad5aee92045592b5c59feeb1ee9282268e5f897df3ae5e93eb"
+}

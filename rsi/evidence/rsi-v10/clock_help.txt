@@ -1,0 +1,15 @@
+usage: kda.py clock [-h] [--platform {metax}] [--device DEVICE]
+                    [--wait-for PATH] [--release PATH] [--timeout TIMEOUT]
+                    [--fresh-after EPOCH] [--output OUTPUT]
+
+options:
+  -h, --help           show this help message and exit
+  --platform {metax}
+  --device DEVICE      pin both visibility variables to this device
+  --wait-for PATH      wait for this marker before sampling (warm handshake)
+  --release PATH       touch this marker after a successful sample
+  --timeout TIMEOUT    seconds to wait for --wait-for
+  --fresh-after EPOCH  only a wait/release marker older than this epoch is
+                       stale; record it after removing the markers and before
+                       starting the runner
+  --output OUTPUT      write the clock snapshot here instead of stdout

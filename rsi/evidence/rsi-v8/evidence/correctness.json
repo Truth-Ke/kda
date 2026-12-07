@@ -1,0 +1,16 @@
+{
+  "run_id": "run_001",
+  "candidate_id": "candidate_001",
+  "source_sha256": "ea28321ff08ee237422365a87665e4c13ec28363edc36d38c1dc55af586695a9",
+  "binary_sha256": "f411959dd21072d59494badc03adf1a81039aec8a502e0d0fcdcdf3b7fe860e8",
+  "correctness_run": "run_001",
+  "correctness_binary_sha256": "f411959dd21072d59494badc03adf1a81039aec8a502e0d0fcdcdf3b7fe860e8",
+  "device": {"visibility": "CUDA_VISIBLE_DEVICES=6", "pci_bus_id": "0000:3b:00.0"},
+  "tolerance_basis": "fp32 scale, atol=1e-5, rtol=1e-5",
+  "pass": true,
+  "workloads": [
+    {"name": "main", "pass": true, "max_abs": 0, "max_rel": 0, "rmse": 0, "cosine": 1, "normalized_margin": 0, "non_finite": 0}
+  ],
+  "negatives": [{"name": "wrong_scale", "rejected": true, "evidence": "max_abs=4.98046875 margin=498046.87499999994"}],
+  "invariants": [{"name": "inputs_unchanged", "pass": true}, {"name": "repeat_calls_bit_equal", "pass": true}]
+}

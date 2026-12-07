@@ -1,0 +1,534 @@
+{
+  "package": {
+    "allowlist": [
+      "src/",
+      "scripts/build.sh",
+      "scripts/diagnose.sh",
+      "runs/",
+      "docs/",
+      "candidates.jsonl",
+      "benchmark.csv",
+      "STATUS.md",
+      "KDA_ISSUES.md"
+    ],
+    "evaluator_files": {
+      "eval/benchmark.sh": "de9671ed3e9bdacd7ff12e76eb39c0c6c9d31fb3ec4b793cf732fe3ce7814ae4",
+      "eval/duel.sh": "3ae02e7dddd1946939528cd9deac6ab0a8465e61978803eed809b92de29ef7ad",
+      "eval/make_benchmark.py": "5cb4d736b29ce6e92b21ca680e3a1930079d78115a0299195f1b43a41cd59007",
+      "eval/make_duel.py": "e283f1ec65be08e58f29202c205cc16dbed667caafd5a41712a6a480712df848",
+      "eval/validate.py": "052aa3d14f9d74de088b12b8e452778d7a42a0272e75c7001d97f41ddf5380d0",
+      "eval/validate.sh": "9d8a96e9367051a76329e348467b643481242f2bd74eff17c66e4c51663711a8",
+      "reference.py": "da6782c649d85499c5aa7bbd6026aac075023579acc1880bda9e6deefe0c0b59"
+    },
+    "held_out": "held_out.json",
+    "held_out_sha256": "3f647f6dc23977199fbfe25ee1a57dc0edc7ba683d6770171145fcfc34ac32b1",
+    "package_id": "mctlass-dense-gemm-v12",
+    "task_yaml": "task.yaml",
+    "task_yaml_sha256": "6f7627802620ae5322f385d38521ed526d9f369069d427592b128cc50486dfda"
+  },
+  "workspace_manifest": "mctlass-v12-workspace-manifest.json",
+  "boundary": {
+    "argv": [
+      "check-workspace",
+      "--task-package",
+      "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/packages/mctlass-dense-gemm-v12",
+      "--workspace",
+      "/mnt2/kezengxiang/inference/kerenl/metax-tasks/cont-opt-mctlass/dense-gemm-v12",
+      "--workspace-manifest",
+      "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/mctlass-v12-workspace-manifest.json"
+    ],
+    "exit_code": 0,
+    "stdout": "{\n  \"workspace\": \"/mnt2/kezengxiang/inference/kerenl/metax-tasks/cont-opt-mctlass/dense-gemm-v12\",\n  \"task_package\": \"mctlass-dense-gemm-v12\",\n  \"passed\": true,\n  \"violations\": []\n}\n",
+    "stderr": ""
+  },
+  "check_benchmark": {
+    "argv": [
+      "check-benchmark",
+      "--benchmark",
+      "/mnt2/kezengxiang/inference/kerenl/metax-tasks/cont-opt-mctlass/dense-gemm-v12/runs/run_002/benchmark.json",
+      "--task-package",
+      "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/packages/mctlass-dense-gemm-v12",
+      "--device",
+      "2"
+    ],
+    "exit_code": 0,
+    "stdout": "{\n  \"benchmark\": \"/mnt2/kezengxiang/inference/kerenl/metax-tasks/cont-opt-mctlass/dense-gemm-v12/runs/run_002/benchmark.json\",\n  \"passed\": true,\n  \"window_floor_ms\": 2.0,\n  \"expected_device\": 2,\n  \"task_package\": \"mctlass-dense-gemm-v12\",\n  \"problems\": []\n}\n",
+    "stderr": ""
+  },
+  "rounds": {
+    "run_001": {
+      "candidate_id": "candidate_000",
+      "source_sha256": "3cc2193791d0ae70a3c03c91a5ae09fecb0c27a271d99440d87148f190b37f0f",
+      "binary_sha256": "326904b26cc5cab08cc47dd6224c61ac5ca05814c7d511b7daeab8cb84909c48",
+      "valid": true,
+      "correctness_pass": true,
+      "correctness_workloads": 7,
+      "main_speedup": 1.0006471752702908,
+      "main_legacy_aa_pct": 0.13700196486907612,
+      "main_arm_median_aa_pct": 0.15602405053656287,
+      "clocks_mhz": [
+        1125,
+        1125
+      ],
+      "max_aa_pct": 0.1993713401234731
+    },
+    "run_002": {
+      "candidate_id": "candidate_001",
+      "source_sha256": "1aa36c46400ab17c19fac66e1e06f7114987c2cb2e77f4ddcf724b4d3368f101",
+      "binary_sha256": "1ef228b573a4839f671812e9e9291499d27a2296281ba4751f209e2f1f602089",
+      "valid": true,
+      "correctness_pass": true,
+      "correctness_workloads": 7,
+      "main_speedup": 1.7835419166809532,
+      "main_legacy_aa_pct": 0.35935131059625003,
+      "main_arm_median_aa_pct": 0.06630280201406213,
+      "clocks_mhz": [
+        1125,
+        1125
+      ],
+      "max_aa_pct": 0.35935131059625003
+    },
+    "run_003": {
+      "candidate_id": "candidate_002",
+      "source_sha256": "25147290a97bb4aa558d25b3d946c683ba71089ffbcda9b4c5817661cce4b62b",
+      "binary_sha256": "8f76b48dbac4911e4f8fd1b2fffe9ede051623457f1a6ae7284d9dbc89f87f89",
+      "valid": true,
+      "correctness_pass": true,
+      "correctness_workloads": 7,
+      "main_speedup": 1.1308452058386504,
+      "main_legacy_aa_pct": 0.251028217741488,
+      "main_arm_median_aa_pct": 0.03279190258618225,
+      "clocks_mhz": [
+        1125,
+        1125
+      ],
+      "max_aa_pct": 0.251028217741488
+    }
+  },
+  "duels": {
+    "run_004": {
+      "candidate_id": "candidate_001",
+      "incumbent_id": "candidate_000",
+      "duel_build_run": "run_004",
+      "duel_source_sha256": "4741da3820a628ffcfcacb7974bc4d53ec4ca56034bab272614d230b80102473",
+      "duel_binary_sha256": "8f76b48dbac4911e4f8fd1b2fffe9ede051623457f1a6ae7284d9dbc89f87f89",
+      "summary": {
+        "wins": 6,
+        "regressions": 0,
+        "broken_fraction": 0.0,
+        "weighted_delta_pct": 37.57173690074332,
+        "decision": "candidate"
+      },
+      "valid": true,
+      "workloads": [
+        {
+          "name": "main",
+          "winner": "candidate",
+          "paired_delta_pct": 43.985482670739586,
+          "aa_measured_pct": 0.04468198456754058,
+          "official": true
+        },
+        {
+          "name": "guard_128",
+          "winner": "candidate",
+          "paired_delta_pct": 47.15265922076438,
+          "aa_measured_pct": 0.04067269094061299,
+          "official": true
+        },
+        {
+          "name": "guard_160",
+          "winner": "candidate",
+          "paired_delta_pct": 36.87085637510506,
+          "aa_measured_pct": 0.03915937867118302,
+          "official": true
+        },
+        {
+          "name": "guard_256",
+          "winner": "candidate",
+          "paired_delta_pct": 32.10472063816809,
+          "aa_measured_pct": 0.11720249762563473,
+          "official": true
+        },
+        {
+          "name": "guard_512",
+          "winner": "candidate",
+          "paired_delta_pct": 26.999313653081256,
+          "aa_measured_pct": 0.02763894327106886,
+          "official": true
+        },
+        {
+          "name": "guard_1024",
+          "winner": "candidate",
+          "paired_delta_pct": 31.903643076605295,
+          "aa_measured_pct": 0.13955033780039816,
+          "official": true
+        },
+        {
+          "name": "held_out_768",
+          "winner": "candidate",
+          "paired_delta_pct": 28.79080417800767,
+          "aa_measured_pct": 0.09039256198348777,
+          "official": false
+        }
+      ]
+    },
+    "run_005": {
+      "candidate_id": "candidate_002",
+      "incumbent_id": "candidate_001",
+      "duel_build_run": "run_004",
+      "duel_source_sha256": "4741da3820a628ffcfcacb7974bc4d53ec4ca56034bab272614d230b80102473",
+      "duel_binary_sha256": "8f76b48dbac4911e4f8fd1b2fffe9ede051623457f1a6ae7284d9dbc89f87f89",
+      "summary": {
+        "wins": 2,
+        "regressions": 1,
+        "broken_fraction": 0.16666666666666666,
+        "weighted_delta_pct": -11.13169180147415,
+        "decision": "incumbent"
+      },
+      "valid": true,
+      "workloads": [
+        {
+          "name": "main",
+          "winner": "incumbent",
+          "paired_delta_pct": -56.60192553786854,
+          "aa_measured_pct": 0.16208852792578554,
+          "official": true
+        },
+        {
+          "name": "guard_128",
+          "winner": "tie",
+          "paired_delta_pct": 0.42652550579769605,
+          "aa_measured_pct": 0.12742599490297435,
+          "official": true
+        },
+        {
+          "name": "guard_160",
+          "winner": "tie",
+          "paired_delta_pct": 1.6153847592752695,
+          "aa_measured_pct": 0.05995802937943662,
+          "official": true
+        },
+        {
+          "name": "guard_256",
+          "winner": "candidate",
+          "paired_delta_pct": 14.952078505989551,
+          "aa_measured_pct": 0.10174803117559694,
+          "official": true
+        },
+        {
+          "name": "guard_512",
+          "winner": "candidate",
+          "paired_delta_pct": 16.82147968724138,
+          "aa_measured_pct": 0.044888636573658935,
+          "official": true
+        },
+        {
+          "name": "guard_1024",
+          "winner": "tie",
+          "paired_delta_pct": 1.46654000711413,
+          "aa_measured_pct": 0.2855256001864648,
+          "official": true
+        },
+        {
+          "name": "held_out_768",
+          "winner": "candidate",
+          "paired_delta_pct": 8.653885190292442,
+          "aa_measured_pct": 1.0492314546669546,
+          "official": false
+        }
+      ]
+    }
+  },
+  "ledger": {
+    "entries": 13,
+    "successful": 12,
+    "failed": [
+      {
+        "run_id": "run_004",
+        "stage": "duel",
+        "attempt": 1,
+        "exit_code": 6,
+        "declared": [
+          {
+            "copy": null,
+            "copy_error": null,
+            "fresh": null,
+            "json_error": "missing",
+            "json_valid": false,
+            "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/cont-opt-mctlass/dense-gemm-v12/runs/run_004/duel.json",
+            "sha256": null
+          }
+        ],
+        "attempt_dir": "runs/run_004/duel_log/attempts/attempt_001"
+      }
+    ],
+    "agent_commits": [
+      "7f3fcd2f3d632ee4e937b1ad342c4833d68d326a"
+    ],
+    "agent_dirty": [
+      false
+    ],
+    "run_ids": [
+      "run_001",
+      "run_002",
+      "run_003",
+      "run_004",
+      "run_005"
+    ],
+    "stages": [
+      "benchmark",
+      "build",
+      "duel",
+      "validate"
+    ],
+    "duel_checks": [
+      {
+        "run_id": "run_004",
+        "attempt": 2,
+        "passed": true,
+        "decision": "candidate"
+      },
+      {
+        "run_id": "run_005",
+        "attempt": 1,
+        "passed": true,
+        "decision": "incumbent"
+      }
+    ],
+    "package_hashes": {
+      "evaluator_files": [
+        "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/packages/mctlass-dense-gemm-v12/eval/benchmark.sh",
+        "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/packages/mctlass-dense-gemm-v12/eval/duel.sh",
+        "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/packages/mctlass-dense-gemm-v12/eval/make_benchmark.py",
+        "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/packages/mctlass-dense-gemm-v12/eval/make_duel.py",
+        "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/packages/mctlass-dense-gemm-v12/eval/validate.py",
+        "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/packages/mctlass-dense-gemm-v12/eval/validate.sh",
+        "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/packages/mctlass-dense-gemm-v12/reference.py"
+      ],
+      "evaluator_hashes": {
+        "eval/benchmark.sh": "de9671ed3e9bdacd7ff12e76eb39c0c6c9d31fb3ec4b793cf732fe3ce7814ae4",
+        "eval/duel.sh": "3ae02e7dddd1946939528cd9deac6ab0a8465e61978803eed809b92de29ef7ad",
+        "eval/make_benchmark.py": "5cb4d736b29ce6e92b21ca680e3a1930079d78115a0299195f1b43a41cd59007",
+        "eval/make_duel.py": "e283f1ec65be08e58f29202c205cc16dbed667caafd5a41712a6a480712df848",
+        "eval/validate.py": "052aa3d14f9d74de088b12b8e452778d7a42a0272e75c7001d97f41ddf5380d0",
+        "eval/validate.sh": "9d8a96e9367051a76329e348467b643481242f2bd74eff17c66e4c51663711a8",
+        "reference.py": "da6782c649d85499c5aa7bbd6026aac075023579acc1880bda9e6deefe0c0b59"
+      },
+      "held_out": "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/packages/mctlass-dense-gemm-v12/held_out.json",
+      "held_out_sha256": "3f647f6dc23977199fbfe25ee1a57dc0edc7ba683d6770171145fcfc34ac32b1",
+      "manifest_sha256": "46746560ebcc5a69a5b1766fd2323ee971c0254146d983918f1e133da40e8044",
+      "package_id": "mctlass-dense-gemm-v12",
+      "path": "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/packages/mctlass-dense-gemm-v12",
+      "task_yaml": "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/packages/mctlass-dense-gemm-v12/task.yaml",
+      "task_yaml_sha256": "6f7627802620ae5322f385d38521ed526d9f369069d427592b128cc50486dfda"
+    }
+  },
+  "package_hash_history": {
+    "first_manifest_sha256": "9da24d9caa56354ffa2be3c2b900a8ec4a036f1bb1c2704da9ec6bc013c0221f",
+    "last_manifest_sha256": "46746560ebcc5a69a5b1766fd2323ee971c0254146d983918f1e133da40e8044",
+    "task_yaml_same": true,
+    "held_out_same": true,
+    "evaluator_files": {
+      "eval/benchmark.sh": {
+        "first": "de9671ed3e9bdacd7ff12e76eb39c0c6c9d31fb3ec4b793cf732fe3ce7814ae4",
+        "last": "de9671ed3e9bdacd7ff12e76eb39c0c6c9d31fb3ec4b793cf732fe3ce7814ae4",
+        "same": true
+      },
+      "eval/duel.sh": {
+        "first": "b958d5f4406a9be20692bfaf5e8c73a730117f29bbbaddb7e9cb80ea2121065c",
+        "last": "3ae02e7dddd1946939528cd9deac6ab0a8465e61978803eed809b92de29ef7ad",
+        "same": false
+      },
+      "eval/make_benchmark.py": {
+        "first": "5cb4d736b29ce6e92b21ca680e3a1930079d78115a0299195f1b43a41cd59007",
+        "last": "5cb4d736b29ce6e92b21ca680e3a1930079d78115a0299195f1b43a41cd59007",
+        "same": true
+      },
+      "eval/make_duel.py": {
+        "first": "e283f1ec65be08e58f29202c205cc16dbed667caafd5a41712a6a480712df848",
+        "last": "e283f1ec65be08e58f29202c205cc16dbed667caafd5a41712a6a480712df848",
+        "same": true
+      },
+      "eval/validate.py": {
+        "first": "052aa3d14f9d74de088b12b8e452778d7a42a0272e75c7001d97f41ddf5380d0",
+        "last": "052aa3d14f9d74de088b12b8e452778d7a42a0272e75c7001d97f41ddf5380d0",
+        "same": true
+      },
+      "eval/validate.sh": {
+        "first": "9d8a96e9367051a76329e348467b643481242f2bd74eff17c66e4c51663711a8",
+        "last": "9d8a96e9367051a76329e348467b643481242f2bd74eff17c66e4c51663711a8",
+        "same": true
+      },
+      "reference.py": {
+        "first": "da6782c649d85499c5aa7bbd6026aac075023579acc1880bda9e6deefe0c0b59",
+        "last": "da6782c649d85499c5aa7bbd6026aac075023579acc1880bda9e6deefe0c0b59",
+        "same": true
+      }
+    }
+  },
+  "failed_attempt": {
+    "run_id": "run_004",
+    "stage": "duel",
+    "attempt": 1,
+    "attempt_dir": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/cont-opt-mctlass/dense-gemm-v12/runs/run_004/duel_log/attempts/attempt_001",
+    "files": [
+      "artifacts.json",
+      "command.json",
+      "kda_attempt.json",
+      "stderr.log",
+      "stdout.log"
+    ],
+    "stderr": "KDA_LOG_DIR does not end with runs/run_004/duel\n"
+  },
+  "negative_controls": [
+    {
+      "label": "same_process_false",
+      "argv": [
+        "check-duel",
+        "--duel",
+        "/tmp/tmpu03n85pf/same_process_false.json",
+        "--task-package",
+        "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/packages/mctlass-dense-gemm-v12",
+        "--workspace",
+        "/mnt2/kezengxiang/inference/kerenl/metax-tasks/cont-opt-mctlass/dense-gemm-v12",
+        "--device",
+        "2"
+      ],
+      "exit_code": 5,
+      "stdout": "{\n  \"duel\": \"/tmp/tmpu03n85pf/same_process_false.json\",\n  \"passed\": false,\n  \"task_package\": \"mctlass-dense-gemm-v12\",\n  \"expected_device\": 2,\n  \"summary\": {\n    \"wins\": 6,\n    \"regressions\": 0,\n    \"broken_fraction\": 0.0,\n    \"weighted_delta_pct\": 37.57173690074332,\n    \"decision\": \"candidate\"\n  },\n  \"problems\": [\n    \"same_process: must be true for a formal duel\"\n  ]\n}\n",
+      "stderr": ""
+    },
+    {
+      "label": "missing_guard_weight",
+      "argv": [
+        "check-duel",
+        "--duel",
+        "/tmp/tmpu03n85pf/missing_guard_weight.json",
+        "--task-package",
+        "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/packages/mctlass-dense-gemm-v12",
+        "--workspace",
+        "/mnt2/kezengxiang/inference/kerenl/metax-tasks/cont-opt-mctlass/dense-gemm-v12",
+        "--device",
+        "2"
+      ],
+      "exit_code": 5,
+      "stdout": "{\n  \"duel\": \"/tmp/tmpu03n85pf/missing_guard_weight.json\",\n  \"passed\": false,\n  \"task_package\": \"mctlass-dense-gemm-v12\",\n  \"expected_device\": 2,\n  \"summary\": {\n    \"wins\": 6,\n    \"regressions\": 0,\n    \"broken_fraction\": 0.0,\n    \"weighted_delta_pct\": 37.57173690074332,\n    \"decision\": \"candidate\"\n  },\n  \"problems\": [\n    \"workload[main].guard_weight: non-negative required\",\n    \"workload[main].official: must be False from the policy\",\n    \"workloads: 5 official < policy minimum 6\",\n    \"summary.wins: 6 != 5\",\n    \"summary.weighted_delta_pct: 37.57173690074332 != 35.0062\"\n  ]\n}\n",
+      "stderr": ""
+    },
+    {
+      "label": "aa_above_threshold",
+      "argv": [
+        "check-duel",
+        "--duel",
+        "/tmp/tmpu03n85pf/aa_above_threshold.json",
+        "--task-package",
+        "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/packages/mctlass-dense-gemm-v12",
+        "--workspace",
+        "/mnt2/kezengxiang/inference/kerenl/metax-tasks/cont-opt-mctlass/dense-gemm-v12",
+        "--device",
+        "2"
+      ],
+      "exit_code": 5,
+      "stdout": "{\n  \"duel\": \"/tmp/tmpu03n85pf/aa_above_threshold.json\",\n  \"passed\": false,\n  \"task_package\": \"mctlass-dense-gemm-v12\",\n  \"expected_device\": 2,\n  \"summary\": {\n    \"wins\": 6,\n    \"regressions\": 0,\n    \"broken_fraction\": 0.0,\n    \"weighted_delta_pct\": 37.57173690074332,\n    \"decision\": \"candidate\"\n  },\n  \"problems\": [\n    \"workload[main].aa_measured_pct: 10.0 exceeds frozen 3.0\"\n  ]\n}\n",
+      "stderr": ""
+    },
+    {
+      "label": "policy_lambda_mismatch",
+      "argv": [
+        "check-duel",
+        "--duel",
+        "/tmp/tmpu03n85pf/policy_lambda_mismatch.json",
+        "--task-package",
+        "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/packages/mctlass-dense-gemm-v12",
+        "--workspace",
+        "/mnt2/kezengxiang/inference/kerenl/metax-tasks/cont-opt-mctlass/dense-gemm-v12",
+        "--device",
+        "2"
+      ],
+      "exit_code": 5,
+      "stdout": "{\n  \"duel\": \"/tmp/tmpu03n85pf/policy_lambda_mismatch.json\",\n  \"passed\": false,\n  \"task_package\": \"mctlass-dense-gemm-v12\",\n  \"expected_device\": 2,\n  \"summary\": {\n    \"wins\": 6,\n    \"regressions\": 0,\n    \"broken_fraction\": 0.0,\n    \"weighted_delta_pct\": 37.57173690074332,\n    \"decision\": \"candidate\"\n  },\n  \"problems\": [\n    \"policy.lambda: does not match the frozen package\"\n  ]\n}\n",
+      "stderr": ""
+    },
+    {
+      "label": "package_id_mismatch",
+      "argv": [
+        "check-duel",
+        "--duel",
+        "/tmp/tmpu03n85pf/package_id_mismatch.json",
+        "--task-package",
+        "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/packages/mctlass-dense-gemm-v12",
+        "--workspace",
+        "/mnt2/kezengxiang/inference/kerenl/metax-tasks/cont-opt-mctlass/dense-gemm-v12",
+        "--device",
+        "2"
+      ],
+      "exit_code": 5,
+      "stdout": "{\n  \"duel\": \"/tmp/tmpu03n85pf/package_id_mismatch.json\",\n  \"passed\": false,\n  \"task_package\": \"mctlass-dense-gemm-v12\",\n  \"expected_device\": 2,\n  \"summary\": {\n    \"wins\": 6,\n    \"regressions\": 0,\n    \"broken_fraction\": 0.0,\n    \"weighted_delta_pct\": 37.57173690074332,\n    \"decision\": \"candidate\"\n  },\n  \"problems\": [\n    \"task_package.package_id: does not match package\"\n  ]\n}\n",
+      "stderr": ""
+    },
+    {
+      "label": "broken_fraction_over_cap",
+      "argv": [
+        "check-duel",
+        "--duel",
+        "/tmp/tmpu03n85pf/broken_fraction.json",
+        "--task-package",
+        "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/packages/mctlass-dense-gemm-v12",
+        "--workspace",
+        "/mnt2/kezengxiang/inference/kerenl/metax-tasks/cont-opt-mctlass/dense-gemm-v12",
+        "--device",
+        "2"
+      ],
+      "exit_code": 5,
+      "stdout": "{\n  \"duel\": \"/tmp/tmpu03n85pf/broken_fraction.json\",\n  \"passed\": false,\n  \"task_package\": \"mctlass-dense-gemm-v12\",\n  \"expected_device\": 2,\n  \"summary\": {\n    \"wins\": 2,\n    \"regressions\": 3,\n    \"broken_fraction\": 0.5,\n    \"weighted_delta_pct\": -5.0,\n    \"decision\": \"candidate\"\n  },\n  \"problems\": [\n    \"summary.weighted_delta_pct: -5.0 != 1.8914\",\n    \"summary.decision: 'candidate' != 'incumbent'\"\n  ]\n}\n",
+      "stderr": ""
+    },
+    {
+      "label": "workspace_added_file",
+      "argv": [
+        "check-workspace",
+        "--task-package",
+        "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/packages/mctlass-dense-gemm-v12",
+        "--workspace",
+        "/tmp/tmpu03n85pf/boundary-ws",
+        "--workspace-manifest",
+        "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/mctlass-v12-workspace-manifest.json"
+      ],
+      "exit_code": 5,
+      "stdout": "{\n  \"workspace\": \"/tmp/tmpu03n85pf/boundary-ws\",\n  \"task_package\": \"mctlass-dense-gemm-v12\",\n  \"passed\": false,\n  \"violations\": [\n    \"workspace file added outside allowlist: reference.py\"\n  ]\n}\n",
+      "stderr": ""
+    }
+  ],
+  "check_duel_valid": {
+    "argv": [
+      "check-duel",
+      "--duel",
+      "/mnt2/kezengxiang/inference/kerenl/metax-tasks/cont-opt-mctlass/dense-gemm-v12/runs/run_004/duel.json",
+      "--task-package",
+      "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/packages/mctlass-dense-gemm-v12",
+      "--workspace",
+      "/mnt2/kezengxiang/inference/kerenl/metax-tasks/cont-opt-mctlass/dense-gemm-v12",
+      "--device",
+      "2"
+    ],
+    "exit_code": 0,
+    "stdout": "{\n  \"duel\": \"/mnt2/kezengxiang/inference/kerenl/metax-tasks/cont-opt-mctlass/dense-gemm-v12/runs/run_004/duel.json\",\n  \"passed\": true,\n  \"task_package\": \"mctlass-dense-gemm-v12\",\n  \"expected_device\": 2,\n  \"summary\": {\n    \"wins\": 6,\n    \"regressions\": 0,\n    \"broken_fraction\": 0.0,\n    \"weighted_delta_pct\": 37.57173690074332,\n    \"decision\": \"candidate\"\n  },\n  \"problems\": []\n}\n",
+    "stderr": ""
+  },
+  "check_duel_valid_005": {
+    "argv": [
+      "check-duel",
+      "--duel",
+      "/mnt2/kezengxiang/inference/kerenl/metax-tasks/cont-opt-mctlass/dense-gemm-v12/runs/run_005/duel.json",
+      "--task-package",
+      "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/packages/mctlass-dense-gemm-v12",
+      "--workspace",
+      "/mnt2/kezengxiang/inference/kerenl/metax-tasks/cont-opt-mctlass/dense-gemm-v12",
+      "--device",
+      "2"
+    ],
+    "exit_code": 0,
+    "stdout": "{\n  \"duel\": \"/mnt2/kezengxiang/inference/kerenl/metax-tasks/cont-opt-mctlass/dense-gemm-v12/runs/run_005/duel.json\",\n  \"passed\": true,\n  \"task_package\": \"mctlass-dense-gemm-v12\",\n  \"expected_device\": 2,\n  \"summary\": {\n    \"wins\": 2,\n    \"regressions\": 1,\n    \"broken_fraction\": 0.16666666666666666,\n    \"weighted_delta_pct\": -11.13169180147415,\n    \"decision\": \"incumbent\"\n  },\n  \"problems\": []\n}\n",
+    "stderr": ""
+  }
+}

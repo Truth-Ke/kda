@@ -1,0 +1,32 @@
+{
+  "family": "softmax",
+  "stages": [
+    {
+      "family": "softmax",
+      "run_id": "run_001",
+      "stage": "build",
+      "exit_code": 0,
+      "duration_s": 4.841,
+      "stdout_tail": "{\"stage\": \"build\", \"attempt\": 1, \"run_id\": \"run_001\", \"formal\": true, \"exit_code\": 0, \"duration_s\": 4.575, \"log_dir\": \"runs/run_001/build\", \"artifacts\": \"runs/run_001/build/artifacts.json\", \"attempts_log\": \"runs/run_001/build/attempts.jsonl\", \"external_ledger\": \"/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/campaign-v13/ledgers/softmax.jsonl\", \"task_package\": \"softmax-masked-fp32-v13\", \"device\": 1, \"campaign_check\": {\"campaign_id\": \"rsi-v13-generalization\", \"role\": \"test\", \"passed\": true, \"workloads\": []}}\n",
+      "stderr_tail": ""
+    },
+    {
+      "family": "softmax",
+      "run_id": "run_001",
+      "stage": "validate",
+      "exit_code": 0,
+      "duration_s": 32.905,
+      "stdout_tail": "{\"stage\": \"validate\", \"attempt\": 1, \"run_id\": \"run_001\", \"formal\": true, \"exit_code\": 0, \"duration_s\": 32.451, \"log_dir\": \"runs/run_001/validate\", \"artifacts\": \"runs/run_001/validate/artifacts.json\", \"attempts_log\": \"runs/run_001/validate/attempts.jsonl\", \"external_ledger\": \"/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/campaign-v13/ledgers/softmax.jsonl\", \"task_package\": \"softmax-masked-fp32-v13\", \"device\": 1, \"campaign_check\": {\"campaign_id\": \"rsi-v13-generalization\", \"role\": \"test\", \"passed\": true, \"workloads\": [\"guard_h37\", \"guard_h7168\", \"guard_t1\", \"guard_t65536\", \"main\", \"nonaligned_3x4097\", \"odd_7x13\", \"small_17x257\", \"small_4x3\", \"tail_2x8191\", \"tail_64x4095\", \"tiny_1x1\", \"vec_fallback_5x1000\"]}}\n",
+      "stderr_tail": ""
+    },
+    {
+      "family": "softmax",
+      "run_id": "run_001",
+      "stage": "benchmark",
+      "exit_code": 0,
+      "duration_s": 17.544,
+      "stdout_tail": "{\"stage\": \"benchmark\", \"attempt\": 1, \"run_id\": \"run_001\", \"formal\": true, \"exit_code\": 0, \"duration_s\": 17.113, \"log_dir\": \"runs/run_001/benchmark_log\", \"artifacts\": \"runs/run_001/benchmark_log/artifacts.json\", \"attempts_log\": \"runs/run_001/benchmark_log/attempts.jsonl\", \"external_ledger\": \"/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/campaign-v13/ledgers/softmax.jsonl\", \"task_package\": \"softmax-masked-fp32-v13\", \"device\": 1, \"benchmark_check\": {\"passed\": true, \"paths\": [\"/mnt2/kezengxiang/inference/kerenl/metax-tasks/v13/softmax-masked-fp32/runs/run_001/benchmark.json\"], \"window_floor_ms\": 2.0, \"expected_device\": 1}, \"campaign_check\": {\"campaign_id\": \"rsi-v13-generalization\", \"role\": \"test\", \"passed\": true, \"workloads\": [\"guard_h37\", \"guard_h7168\", \"guard_t1\", \"guard_t65536\", \"main\"]}}\n",
+      "stderr_tail": ""
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "benchmark": "/tmp/v9-neg/benchmark_dev5.json",
+  "passed": false,
+  "window_floor_ms": 2.0,
+  "expected_device": 6,
+  "problems": [
+    "device.visibility: CUDA_VISIBLE_DEVICES=5 does not match --device 6"
+  ]
+}

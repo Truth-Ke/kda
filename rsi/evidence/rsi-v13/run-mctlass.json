@@ -1,0 +1,86 @@
+{
+  "family": "mctlass",
+  "stages": [
+    {
+      "family": "mctlass",
+      "run_id": "run_001",
+      "stage": "build",
+      "exit_code": 0,
+      "duration_s": 14.961,
+      "stdout_tail": "{\"stage\": \"build\", \"attempt\": 3, \"run_id\": \"run_001\", \"formal\": true, \"exit_code\": 0, \"duration_s\": 14.6, \"log_dir\": \"runs/run_001/build\", \"artifacts\": \"runs/run_001/build/artifacts.json\", \"attempts_log\": \"runs/run_001/build/attempts.jsonl\", \"external_ledger\": \"/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/campaign-v13/ledgers/mctlass.jsonl\", \"task_package\": \"mctlass-dense-gemm-v13\", \"device\": 2, \"campaign_check\": {\"campaign_id\": \"rsi-v13-generalization\", \"role\": \"validation\", \"passed\": true, \"workloads\": []}}\n",
+      "stderr_tail": ""
+    },
+    {
+      "family": "mctlass",
+      "run_id": "run_001",
+      "stage": "validate",
+      "exit_code": 0,
+      "duration_s": 8.155,
+      "stdout_tail": "{\"stage\": \"validate\", \"attempt\": 3, \"run_id\": \"run_001\", \"formal\": true, \"exit_code\": 0, \"duration_s\": 7.029, \"log_dir\": \"runs/run_001/validate\", \"artifacts\": \"runs/run_001/validate/artifacts.json\", \"attempts_log\": \"runs/run_001/validate/attempts.jsonl\", \"external_ledger\": \"/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/campaign-v13/ledgers/mctlass.jsonl\", \"task_package\": \"mctlass-dense-gemm-v13\", \"device\": 2, \"campaign_check\": {\"campaign_id\": \"rsi-v13-generalization\", \"role\": \"validation\", \"passed\": true, \"workloads\": [\"guard_1024\", \"guard_128\", \"guard_160\", \"guard_256\", \"guard_512\", \"held_out_768\", \"main\"]}}\n",
+      "stderr_tail": ""
+    },
+    {
+      "family": "mctlass",
+      "run_id": "run_001",
+      "stage": "benchmark",
+      "exit_code": 0,
+      "duration_s": 3.889,
+      "stdout_tail": "{\"stage\": \"benchmark\", \"attempt\": 3, \"run_id\": \"run_001\", \"formal\": true, \"exit_code\": 0, \"duration_s\": 3.248, \"log_dir\": \"runs/run_001/benchmark_log\", \"artifacts\": \"runs/run_001/benchmark_log/artifacts.json\", \"attempts_log\": \"runs/run_001/benchmark_log/attempts.jsonl\", \"external_ledger\": \"/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/campaign-v13/ledgers/mctlass.jsonl\", \"task_package\": \"mctlass-dense-gemm-v13\", \"device\": 2, \"benchmark_check\": {\"passed\": true, \"paths\": [\"/mnt2/kezengxiang/inference/kerenl/metax-tasks/v13/mctlass-dense-gemm/runs/run_001/benchmark.json\"], \"window_floor_ms\": 2.0, \"expected_device\": 2}, \"campaign_check\": {\"campaign_id\": \"rsi-v13-generalization\", \"role\": \"validation\", \"passed\": true, \"workloads\": [\"guard_1024\", \"guard_128\", \"guard_160\", \"guard_256\", \"guard_512\", \"held_out_768\", \"main\"]}}\n",
+      "stderr_tail": ""
+    },
+    {
+      "family": "mctlass",
+      "run_id": "run_002",
+      "stage": "build",
+      "exit_code": 0,
+      "duration_s": 15.167,
+      "stdout_tail": "{\"stage\": \"build\", \"attempt\": 3, \"run_id\": \"run_002\", \"formal\": true, \"exit_code\": 0, \"duration_s\": 14.869, \"log_dir\": \"runs/run_002/build\", \"artifacts\": \"runs/run_002/build/artifacts.json\", \"attempts_log\": \"runs/run_002/build/attempts.jsonl\", \"external_ledger\": \"/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/campaign-v13/ledgers/mctlass.jsonl\", \"task_package\": \"mctlass-dense-gemm-v13\", \"device\": 2, \"campaign_check\": {\"campaign_id\": \"rsi-v13-generalization\", \"role\": \"validation\", \"passed\": true, \"workloads\": []}}\n",
+      "stderr_tail": ""
+    },
+    {
+      "family": "mctlass",
+      "run_id": "run_002",
+      "stage": "validate",
+      "exit_code": 0,
+      "duration_s": 7.54,
+      "stdout_tail": "{\"stage\": \"validate\", \"attempt\": 3, \"run_id\": \"run_002\", \"formal\": true, \"exit_code\": 0, \"duration_s\": 6.265, \"log_dir\": \"runs/run_002/validate\", \"artifacts\": \"runs/run_002/validate/artifacts.json\", \"attempts_log\": \"runs/run_002/validate/attempts.jsonl\", \"external_ledger\": \"/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/campaign-v13/ledgers/mctlass.jsonl\", \"task_package\": \"mctlass-dense-gemm-v13\", \"device\": 2, \"campaign_check\": {\"campaign_id\": \"rsi-v13-generalization\", \"role\": \"validation\", \"passed\": true, \"workloads\": [\"guard_1024\", \"guard_128\", \"guard_160\", \"guard_256\", \"guard_512\", \"held_out_768\", \"main\"]}}\n",
+      "stderr_tail": ""
+    },
+    {
+      "family": "mctlass",
+      "run_id": "run_002",
+      "stage": "benchmark",
+      "exit_code": 0,
+      "duration_s": 3.683,
+      "stdout_tail": "{\"stage\": \"benchmark\", \"attempt\": 3, \"run_id\": \"run_002\", \"formal\": true, \"exit_code\": 0, \"duration_s\": 3.346, \"log_dir\": \"runs/run_002/benchmark_log\", \"artifacts\": \"runs/run_002/benchmark_log/artifacts.json\", \"attempts_log\": \"runs/run_002/benchmark_log/attempts.jsonl\", \"external_ledger\": \"/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/campaign-v13/ledgers/mctlass.jsonl\", \"task_package\": \"mctlass-dense-gemm-v13\", \"device\": 2, \"benchmark_check\": {\"passed\": true, \"paths\": [\"/mnt2/kezengxiang/inference/kerenl/metax-tasks/v13/mctlass-dense-gemm/runs/run_002/benchmark.json\"], \"window_floor_ms\": 2.0, \"expected_device\": 2}, \"campaign_check\": {\"campaign_id\": \"rsi-v13-generalization\", \"role\": \"validation\", \"passed\": true, \"workloads\": [\"guard_1024\", \"guard_128\", \"guard_160\", \"guard_256\", \"guard_512\", \"held_out_768\", \"main\"]}}\n",
+      "stderr_tail": ""
+    },
+    {
+      "family": "mctlass",
+      "run_id": "run_003",
+      "stage": "build",
+      "exit_code": 0,
+      "duration_s": 15.769,
+      "stdout_tail": "{\"stage\": \"build\", \"attempt\": 3, \"run_id\": \"run_003\", \"formal\": true, \"exit_code\": 0, \"duration_s\": 15.457, \"log_dir\": \"runs/run_003/build\", \"artifacts\": \"runs/run_003/build/artifacts.json\", \"attempts_log\": \"runs/run_003/build/attempts.jsonl\", \"external_ledger\": \"/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/campaign-v13/ledgers/mctlass.jsonl\", \"task_package\": \"mctlass-dense-gemm-v13\", \"device\": 2, \"campaign_check\": {\"campaign_id\": \"rsi-v13-generalization\", \"role\": \"validation\", \"passed\": true, \"workloads\": []}}\n",
+      "stderr_tail": ""
+    },
+    {
+      "family": "mctlass",
+      "run_id": "run_003",
+      "stage": "validate",
+      "exit_code": 0,
+      "duration_s": 5.766,
+      "stdout_tail": "{\"stage\": \"validate\", \"attempt\": 3, \"run_id\": \"run_003\", \"formal\": true, \"exit_code\": 0, \"duration_s\": 5.228, \"log_dir\": \"runs/run_003/validate\", \"artifacts\": \"runs/run_003/validate/artifacts.json\", \"attempts_log\": \"runs/run_003/validate/attempts.jsonl\", \"external_ledger\": \"/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/campaign-v13/ledgers/mctlass.jsonl\", \"task_package\": \"mctlass-dense-gemm-v13\", \"device\": 2, \"campaign_check\": {\"campaign_id\": \"rsi-v13-generalization\", \"role\": \"validation\", \"passed\": true, \"workloads\": [\"guard_1024\", \"guard_128\", \"guard_160\", \"guard_256\", \"guard_512\", \"held_out_768\", \"main\"]}}\n",
+      "stderr_tail": ""
+    },
+    {
+      "family": "mctlass",
+      "run_id": "run_003",
+      "stage": "benchmark",
+      "exit_code": 0,
+      "duration_s": 3.733,
+      "stdout_tail": "{\"stage\": \"benchmark\", \"attempt\": 3, \"run_id\": \"run_003\", \"formal\": true, \"exit_code\": 0, \"duration_s\": 3.417, \"log_dir\": \"runs/run_003/benchmark_log\", \"artifacts\": \"runs/run_003/benchmark_log/artifacts.json\", \"attempts_log\": \"runs/run_003/benchmark_log/attempts.jsonl\", \"external_ledger\": \"/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/campaign-v13/ledgers/mctlass.jsonl\", \"task_package\": \"mctlass-dense-gemm-v13\", \"device\": 2, \"benchmark_check\": {\"passed\": true, \"paths\": [\"/mnt2/kezengxiang/inference/kerenl/metax-tasks/v13/mctlass-dense-gemm/runs/run_003/benchmark.json\"], \"window_floor_ms\": 2.0, \"expected_device\": 2}, \"campaign_check\": {\"campaign_id\": \"rsi-v13-generalization\", \"role\": \"validation\", \"passed\": true, \"workloads\": [\"guard_1024\", \"guard_128\", \"guard_160\", \"guard_256\", \"guard_512\", \"held_out_768\", \"main\"]}}\n",
+      "stderr_tail": ""
+    }
+  ]
+}

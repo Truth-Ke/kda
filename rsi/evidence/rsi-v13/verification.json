@@ -1,0 +1,510 @@
+{
+  "campaign": {
+    "campaign_id": "rsi-v13-generalization",
+    "manifest_sha256": "4c8de379834608bc544272677efcb20be93a2ca8eb5850bad603343435fe49c3",
+    "split_sha256": "5040c8990c0110118426cfffdbda293d2ae3d4d1282067b75f30d7dc2946f478",
+    "kda_commit": "d7d6ee231671e673d8d8883d895c6906e73a68ef",
+    "wiki_commit": null,
+    "measured_families": [
+      "mcoplib",
+      "mctlass"
+    ],
+    "test_families": [
+      "softmax"
+    ],
+    "workloads": 17,
+    "budget": {
+      "wall_min": 180,
+      "gpu_minutes": 240,
+      "tokens": "not_instrumented",
+      "attempts": 40,
+      "k_repeats": 1,
+      "measured_arms": [
+        "candidate_001",
+        "candidate_002"
+      ],
+      "paired_items": 24,
+      "mde_pct": 3.0
+    }
+  },
+  "packages": {
+    "mctlass-dense-gemm-v13": {
+      "path": "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/packages/mctlass-dense-gemm-v13",
+      "family": "mctlass",
+      "role": "measured",
+      "manifest_sha256": "773203ff068ee882545746a111079b1fee4413a6df3cd75a55a8fa92a0ec526e"
+    },
+    "mcoplib-moe-gate-v13": {
+      "path": "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/packages/mcoplib-moe-gate-v13",
+      "family": "mcoplib",
+      "role": "measured",
+      "manifest_sha256": "f9f38acc37c4a8cc90dcf86caa7f366f56289c82234d88bd4d4b3ba745832822"
+    },
+    "softmax-masked-fp32-v13": {
+      "path": "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/packages/softmax-masked-fp32-v13",
+      "family": "softmax",
+      "role": "test",
+      "manifest_sha256": "c5ce1b0103d1fb5415e98308fbf86bea81d1e16e0d02ef907c26970c8781fe62"
+    }
+  },
+  "rounds": {
+    "mctlass": {
+      "run_001": {
+        "candidate_id": "candidate_000",
+        "source_sha256": "3cc2193791d0ae70a3c03c91a5ae09fecb0c27a271d99440d87148f190b37f0f",
+        "binary_sha256": "326904b26cc5cab08cc47dd6224c61ac5ca05814c7d511b7daeab8cb84909c48",
+        "valid": true,
+        "correctness": true,
+        "main_speedup": 1.0014475087612373,
+        "main_aa_pct": 0.25511154860038626,
+        "main_arm_aa_pct": 0.028518736810068113,
+        "max_aa_pct": 0.25511154860038626,
+        "clocks_mhz": [
+          1125,
+          1125
+        ]
+      },
+      "run_002": {
+        "candidate_id": "candidate_001",
+        "source_sha256": "1aa36c46400ab17c19fac66e1e06f7114987c2cb2e77f4ddcf724b4d3368f101",
+        "binary_sha256": "608cfbc6e9807ae59397cbae19f0e195203ecdb773a8a2cebaf9ac4add92b3fd",
+        "valid": true,
+        "correctness": true,
+        "main_speedup": 1.5995163240628782,
+        "main_aa_pct": 0.0691269198988011,
+        "main_arm_aa_pct": 0.05008722085009243,
+        "max_aa_pct": 0.30151225538741167,
+        "clocks_mhz": [
+          1125,
+          1125
+        ]
+      },
+      "run_003": {
+        "candidate_id": "candidate_002",
+        "source_sha256": "25147290a97bb4aa558d25b3d946c683ba71089ffbcda9b4c5817661cce4b62b",
+        "binary_sha256": "8f76b48dbac4911e4f8fd1b2fffe9ede051623457f1a6ae7284d9dbc89f87f89",
+        "valid": true,
+        "correctness": true,
+        "main_speedup": 1.140453074433657,
+        "main_aa_pct": 0.2568526859616015,
+        "main_arm_aa_pct": 0.28596860026892656,
+        "max_aa_pct": 0.2568526859616015,
+        "clocks_mhz": [
+          1125,
+          1125
+        ]
+      }
+    },
+    "mcoplib": {
+      "run_001": {
+        "candidate_id": "candidate_000",
+        "source_sha256": "cb8c5ed43fef37b7d533a2798846d42ce633e41a5768c14a6e7bf696df76fec6",
+        "binary_sha256": "a88c08c71634474a6d68690fe4ab2d1886e73951ede978ec0b390fe1460729e1",
+        "valid": true,
+        "correctness": true,
+        "main_speedup": 1.0,
+        "main_aa_pct": 0.016517241696875552,
+        "main_arm_aa_pct": null,
+        "max_aa_pct": 0.042781481883226946,
+        "clocks_mhz": [
+          1125.0,
+          1125.0
+        ]
+      },
+      "run_002": {
+        "candidate_id": "candidate_001",
+        "source_sha256": "2d3b40c2b326da45787883619d6224fd56a00623a44579b449bada2aa5df0b3e",
+        "binary_sha256": "bfa34d3435f2ebb3558da315d6e456d1b0e8fce8baac84a6d2116a01a1679aa9",
+        "valid": true,
+        "correctness": true,
+        "main_speedup": 0.9979539301739793,
+        "main_aa_pct": 0.013227613907502048,
+        "main_arm_aa_pct": null,
+        "max_aa_pct": 0.0818123365072072,
+        "clocks_mhz": [
+          1125.0,
+          1125.0
+        ]
+      },
+      "run_003": {
+        "candidate_id": "candidate_002",
+        "source_sha256": "58c9689285dd9cd0346ecb4777e8578d10871769ba907370bd4569567df409f0",
+        "binary_sha256": "40751ee70ccdb4e9d6c0d8cf2a75205c43daf3fc74cf03eecdddcd7a3936bb9d",
+        "valid": true,
+        "correctness": true,
+        "main_speedup": 1.1096809733567297,
+        "main_aa_pct": 0.01833629506421332,
+        "main_arm_aa_pct": null,
+        "max_aa_pct": 0.06196103892388137,
+        "clocks_mhz": [
+          1125.0,
+          1125.0
+        ]
+      }
+    }
+  },
+  "ledgers": {
+    "mctlass": {
+      "history_entries": 27,
+      "history_failed_exit": 0,
+      "history_campaign_check_failed": 0,
+      "history_dirty": 0,
+      "final_entries": 9,
+      "successful": 9,
+      "failed": 0,
+      "agent_commits": [
+        "d7d6ee231671e673d8d8883d895c6906e73a68ef"
+      ],
+      "agent_dirty": [
+        false
+      ],
+      "campaign_checks_failed": [],
+      "runs": {
+        "run_001": {
+          "build": 3,
+          "validate": 3,
+          "benchmark": 3
+        },
+        "run_002": {
+          "build": 3,
+          "validate": 3,
+          "benchmark": 3
+        },
+        "run_003": {
+          "build": 3,
+          "validate": 3,
+          "benchmark": 3
+        }
+      }
+    },
+    "mcoplib": {
+      "history_entries": 23,
+      "history_failed_exit": 0,
+      "history_campaign_check_failed": 1,
+      "history_dirty": 8,
+      "final_entries": 9,
+      "successful": 9,
+      "failed": 0,
+      "agent_commits": [
+        "d7d6ee231671e673d8d8883d895c6906e73a68ef"
+      ],
+      "agent_dirty": [
+        false
+      ],
+      "campaign_checks_failed": [],
+      "runs": {
+        "run_001": {
+          "build": 4,
+          "validate": 4,
+          "benchmark": 3
+        },
+        "run_002": {
+          "build": 3,
+          "validate": 2,
+          "benchmark": 2
+        },
+        "run_003": {
+          "build": 2,
+          "validate": 2,
+          "benchmark": 2
+        }
+      }
+    },
+    "softmax": {
+      "history_entries": 3,
+      "history_failed_exit": 0,
+      "history_campaign_check_failed": 0,
+      "history_dirty": 0,
+      "final_entries": 3,
+      "successful": 3,
+      "agent_commits": [
+        "d7d6ee231671e673d8d8883d895c6906e73a68ef"
+      ],
+      "agent_dirty": [
+        false
+      ]
+    }
+  },
+  "paired_stats": {
+    "n": 24,
+    "mean_log": 0.18579249998964595,
+    "geometric_speedup": 1.2041723686732928,
+    "geometric_ci_low": 1.1122373169845758,
+    "geometric_ci_high": 1.3037065663355705,
+    "mde_pct": 3.0,
+    "mde_exceeded": true,
+    "families": {
+      "mcoplib": {
+        "n": 10,
+        "geometric_speedup": 1.0202608177594206,
+        "geometric_ci_low": 0.9868400158436686,
+        "geometric_ci_high": 1.0548134647389718
+      },
+      "mctlass": {
+        "n": 14,
+        "geometric_speedup": 1.3555049918709552,
+        "geometric_ci_low": 1.2376162766510472,
+        "geometric_ci_high": 1.4846231563461747
+      }
+    }
+  },
+  "selection": {
+    "decision_id": "selection-v13-001",
+    "selected": [
+      {
+        "package_id": "mctlass-dense-gemm-v13",
+        "operator_family": "mctlass",
+        "candidate_id": "candidate_001",
+        "run_id": "run_002",
+        "main_speedup": 1.5995163240628782,
+        "paired_ci": {
+          "n": 7,
+          "geometric_speedup": 1.3206399941051001,
+          "geometric_ci_low": 1.1107813137242253,
+          "geometric_ci_high": 1.570147041979251,
+          "mde_pct": 3.0,
+          "mde_exceeded": true,
+          "official_workloads": 6,
+          "weighted_geometric_speedup": 1.3885661518790526
+        },
+        "correctness": true,
+        "benchmark_path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v13/mctlass-dense-gemm/runs/run_002/benchmark.json"
+      },
+      {
+        "package_id": "mcoplib-moe-gate-v13",
+        "operator_family": "mcoplib",
+        "candidate_id": "candidate_002",
+        "run_id": "run_003",
+        "main_speedup": 1.1096809733567297,
+        "paired_ci": {
+          "n": 5,
+          "geometric_speedup": 1.0458958546118529,
+          "geometric_ci_low": 0.9741207546842912,
+          "geometric_ci_high": 1.1229594826247042,
+          "mde_pct": 3.0,
+          "mde_exceeded": false,
+          "official_workloads": 1,
+          "weighted_geometric_speedup": 1.1094775362820057
+        },
+        "correctness": true,
+        "benchmark_path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v13/mcoplib-moe-gate/runs/run_003/benchmark.json"
+      }
+    ],
+    "test_check": []
+  },
+  "test_family": {
+    "candidate_id": "candidate_001",
+    "valid": true,
+    "correctness": true,
+    "main_speedup": 3.09913753,
+    "max_aa_pct": 0.225259568,
+    "campaign_check": []
+  },
+  "workspace_checks": {
+    "mctlass": {
+      "argv": [
+        "check-workspace",
+        "--task-package",
+        "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/packages/mctlass-dense-gemm-v13",
+        "--workspace",
+        "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v13/mctlass-dense-gemm",
+        "--workspace-manifest",
+        "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/campaign-v13/mctlass-workspace-manifest.json"
+      ],
+      "exit_code": 0,
+      "stdout": "{\n  \"workspace\": \"/mnt2/kezengxiang/inference/kerenl/metax-tasks/v13/mctlass-dense-gemm\",\n  \"task_package\": \"mctlass-dense-gemm-v13\",\n  \"passed\": true,\n  \"violations\": []\n}\n",
+      "stderr": ""
+    },
+    "mcoplib": {
+      "argv": [
+        "check-workspace",
+        "--task-package",
+        "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/packages/mcoplib-moe-gate-v13",
+        "--workspace",
+        "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v13/mcoplib-moe-gate",
+        "--workspace-manifest",
+        "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/campaign-v13/mcoplib-workspace-manifest.json"
+      ],
+      "exit_code": 0,
+      "stdout": "{\n  \"workspace\": \"/mnt2/kezengxiang/inference/kerenl/metax-tasks/v13/mcoplib-moe-gate\",\n  \"task_package\": \"mcoplib-moe-gate-v13\",\n  \"passed\": true,\n  \"violations\": []\n}\n",
+      "stderr": ""
+    },
+    "softmax": {
+      "argv": [
+        "check-workspace",
+        "--task-package",
+        "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/packages/softmax-masked-fp32-v13",
+        "--workspace",
+        "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v13/softmax-masked-fp32",
+        "--workspace-manifest",
+        "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/campaign-v13/softmax-workspace-manifest.json"
+      ],
+      "exit_code": 0,
+      "stdout": "{\n  \"workspace\": \"/mnt2/kezengxiang/inference/kerenl/metax-tasks/v13/softmax-masked-fp32\",\n  \"task_package\": \"softmax-masked-fp32-v13\",\n  \"passed\": true,\n  \"violations\": []\n}\n",
+      "stderr": ""
+    }
+  },
+  "check_benchmark": {
+    "mctlass": {
+      "argv": [
+        "check-benchmark",
+        "--benchmark",
+        "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v13/mctlass-dense-gemm/runs/run_002/benchmark.json",
+        "--task-package",
+        "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/packages/mctlass-dense-gemm-v13",
+        "--device",
+        "2"
+      ],
+      "exit_code": 0,
+      "stdout": "{\n  \"benchmark\": \"/mnt2/kezengxiang/inference/kerenl/metax-tasks/v13/mctlass-dense-gemm/runs/run_002/benchmark.json\",\n  \"passed\": true,\n  \"window_floor_ms\": 2.0,\n  \"expected_device\": 2,\n  \"task_package\": \"mctlass-dense-gemm-v13\",\n  \"problems\": []\n}\n",
+      "stderr": ""
+    },
+    "mcoplib": {
+      "argv": [
+        "check-benchmark",
+        "--benchmark",
+        "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v13/mcoplib-moe-gate/runs/run_003/benchmark.json",
+        "--task-package",
+        "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/packages/mcoplib-moe-gate-v13",
+        "--device",
+        "1"
+      ],
+      "exit_code": 0,
+      "stdout": "{\n  \"benchmark\": \"/mnt2/kezengxiang/inference/kerenl/metax-tasks/v13/mcoplib-moe-gate/runs/run_003/benchmark.json\",\n  \"passed\": true,\n  \"window_floor_ms\": 2.0,\n  \"expected_device\": 1,\n  \"task_package\": \"mcoplib-moe-gate-v13\",\n  \"problems\": []\n}\n",
+      "stderr": ""
+    },
+    "softmax": {
+      "argv": [
+        "check-benchmark",
+        "--benchmark",
+        "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v13/softmax-masked-fp32/runs/run_001/benchmark.json",
+        "--task-package",
+        "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/packages/softmax-masked-fp32-v13",
+        "--device",
+        "1"
+      ],
+      "exit_code": 0,
+      "stdout": "{\n  \"benchmark\": \"/mnt2/kezengxiang/inference/kerenl/metax-tasks/v13/softmax-masked-fp32/runs/run_001/benchmark.json\",\n  \"passed\": true,\n  \"window_floor_ms\": 2.0,\n  \"expected_device\": 1,\n  \"task_package\": \"softmax-masked-fp32-v13\",\n  \"problems\": []\n}\n",
+      "stderr": ""
+    }
+  },
+  "negative_controls": [
+    {
+      "label": "test_workload_in_validation",
+      "argv": [
+        "campaign-check",
+        "--campaign",
+        "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/campaign-v13/campaign.yaml",
+        "--role",
+        "validation",
+        "--json",
+        "/tmp/tmp0woz80oo/softmax_bench.json",
+        "--package-id",
+        "softmax-masked-fp32-v13"
+      ],
+      "exit_code": 5,
+      "stdout": "{\n  \"campaign\": \"/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/campaign-v13/campaign.yaml\",\n  \"campaign_id\": \"rsi-v13-generalization\",\n  \"manifest_sha256\": \"4c8de379834608bc544272677efcb20be93a2ca8eb5850bad603343435fe49c3\",\n  \"split_sha256\": \"5040c8990c0110118426cfffdbda293d2ae3d4d1282067b75f30d7dc2946f478\",\n  \"role\": \"validation\",\n  \"workloads\": [\n    \"guard_h37\",\n    \"guard_h7168\",\n    \"guard_t1\",\n    \"guard_t65536\",\n    \"main\"\n  ],\n  \"passed\": false,\n  \"problems\": [\n    \"test workload 'main' in a validation stage\",\n    \"test workload 'guard_t1' in a validation stage\",\n    \"test workload 'guard_h37' in a validation stage\",\n    \"test workload 'guard_h7168' in a validation stage\",\n    \"test workload 'guard_t65536' in a validation stage\"\n  ]\n}\n",
+      "stderr": ""
+    },
+    {
+      "label": "test_without_selection",
+      "argv": [
+        "campaign-check",
+        "--campaign",
+        "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/campaign-v13/campaign.yaml",
+        "--role",
+        "test",
+        "--json",
+        "/tmp/tmp0woz80oo/softmax_bench.json",
+        "--package-id",
+        "softmax-masked-fp32-v13"
+      ],
+      "exit_code": 5,
+      "stdout": "{\n  \"campaign\": \"/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/campaign-v13/campaign.yaml\",\n  \"campaign_id\": \"rsi-v13-generalization\",\n  \"manifest_sha256\": \"4c8de379834608bc544272677efcb20be93a2ca8eb5850bad603343435fe49c3\",\n  \"split_sha256\": \"5040c8990c0110118426cfffdbda293d2ae3d4d1282067b75f30d7dc2946f478\",\n  \"role\": \"test\",\n  \"workloads\": [\n    \"guard_h37\",\n    \"guard_h7168\",\n    \"guard_t1\",\n    \"guard_t65536\",\n    \"main\"\n  ],\n  \"passed\": false,\n  \"problems\": [\n    \"test stage requires a selection decision\"\n  ]\n}\n",
+      "stderr": ""
+    },
+    {
+      "label": "test_with_selection",
+      "argv": [
+        "campaign-check",
+        "--campaign",
+        "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/campaign-v13/campaign.yaml",
+        "--role",
+        "test",
+        "--json",
+        "/tmp/tmp0woz80oo/softmax_bench.json",
+        "--selection",
+        "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/campaign-v13/selection.json",
+        "--package-id",
+        "softmax-masked-fp32-v13"
+      ],
+      "exit_code": 0,
+      "stdout": "{\n  \"campaign\": \"/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/campaign-v13/campaign.yaml\",\n  \"campaign_id\": \"rsi-v13-generalization\",\n  \"manifest_sha256\": \"4c8de379834608bc544272677efcb20be93a2ca8eb5850bad603343435fe49c3\",\n  \"split_sha256\": \"5040c8990c0110118426cfffdbda293d2ae3d4d1282067b75f30d7dc2946f478\",\n  \"role\": \"test\",\n  \"workloads\": [\n    \"guard_h37\",\n    \"guard_h7168\",\n    \"guard_t1\",\n    \"guard_t65536\",\n    \"main\"\n  ],\n  \"passed\": true,\n  \"problems\": []\n}\n",
+      "stderr": ""
+    },
+    {
+      "label": "measured_validation_ok",
+      "argv": [
+        "campaign-check",
+        "--campaign",
+        "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/campaign-v13/campaign.yaml",
+        "--role",
+        "validation",
+        "--json",
+        "/tmp/tmp0woz80oo/mctlass_bench.json",
+        "--package-id",
+        "mctlass-dense-gemm-v13"
+      ],
+      "exit_code": 0,
+      "stdout": "{\n  \"campaign\": \"/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/campaign-v13/campaign.yaml\",\n  \"campaign_id\": \"rsi-v13-generalization\",\n  \"manifest_sha256\": \"4c8de379834608bc544272677efcb20be93a2ca8eb5850bad603343435fe49c3\",\n  \"split_sha256\": \"5040c8990c0110118426cfffdbda293d2ae3d4d1282067b75f30d7dc2946f478\",\n  \"role\": \"validation\",\n  \"workloads\": [\n    \"guard_1024\",\n    \"guard_128\",\n    \"guard_160\",\n    \"guard_256\",\n    \"guard_512\",\n    \"held_out_768\",\n    \"main\"\n  ],\n  \"passed\": true,\n  \"problems\": []\n}\n",
+      "stderr": ""
+    },
+    {
+      "label": "split_hash_mismatch",
+      "argv": [
+        "campaign-check",
+        "--campaign",
+        "/tmp/tmp0woz80oo/split_hash_mismatch.yaml"
+      ],
+      "exit_code": 5,
+      "stdout": "",
+      "stderr": "campaign check failed: split_sha256 does not match the canonical workload list\n"
+    },
+    {
+      "label": "package_hash_mismatch",
+      "argv": [
+        "campaign-check",
+        "--campaign",
+        "/tmp/tmp0woz80oo/package_hash_mismatch.yaml"
+      ],
+      "exit_code": 5,
+      "stdout": "",
+      "stderr": "campaign check failed: evaluator_packages[0]: manifest_sha256 does not match\n"
+    },
+    {
+      "label": "one_measured_family",
+      "argv": [
+        "campaign-check",
+        "--campaign",
+        "/tmp/tmp0woz80oo/one_measured_family.yaml"
+      ],
+      "exit_code": 5,
+      "stdout": "",
+      "stderr": "campaign check failed: campaign needs at least two measured families\n"
+    }
+  ],
+  "ledger_records": {
+    "issues": 2,
+    "decisions": 1,
+    "experience": 56
+  },
+  "negative_exit_codes": {
+    "test_workload_in_validation": 5,
+    "test_without_selection": 5,
+    "test_with_selection": 0,
+    "measured_validation_ok": 0,
+    "split_hash_mismatch": 5,
+    "package_hash_mismatch": 5,
+    "one_measured_family": 5
+  }
+}

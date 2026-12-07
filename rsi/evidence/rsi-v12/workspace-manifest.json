@@ -1,0 +1,17 @@
+{
+  "files": {
+    ".gitignore": "6ce903376f570ef102736af183b21050fa74bde3388c3b09fc6573a42b248244",
+    "AGENT_TASK.md": "026838c87d4579b213f64de05b9ffdf644e5bb47096bffe1f4ac5f2d28c903b1",
+    "scripts/build.sh": "f7cf20868b0eb4b8f4f2719538034317bab32c28e9aab63d987b48d0e72c402b",
+    "scripts/diagnose.sh": "fd3263fbd5e7f911bce1d254bd332bff841e74909e2dcf65e8852d8342a65463",
+    "scripts/kda_guard.sh": "12817612265db5fb9693e61d6e75b80c88bfd1f1693d515d4c2f1550b938f8dc",
+    "src/baseline/dense_gemm.cu": "0bee06758de74a0cf04166a7edb92a226cea5175f5b617ad931de347756985c8",
+    "src/impl/arms.cuh": "fd47a2c07a08f47fb463afa4d69235e04ccb0cd0eb6edd823b7d96ee4b172582",
+    "src/impl/candidate_001.cuh": "5306bdfafba3a8e4d62a80c2cd88b1f57c5a7a909ff95cb524f6009f90a0cf47",
+    "src/impl/candidate_002.cuh": "45f31b41bfc4e3a908106dffe2862e0b08c7e92dc05d6f516011dacd1ee839a9",
+    "src/impl/common.cuh": "1cab050451ac7935c00ca8b14c9916d75d42a5a5e338657770d941dbd76f2cec",
+    "src/impl/fast_bf16_epilogue.cuh": "e7601ab50d6ef38227638aad2e299c8367c696a48e434f1099b2414253f55276",
+    "src/runner.cu": "ff43a1d9707eb634f7163ae0302895a88eb2cecda6495ef07bc832c7528705f5",
+    "task.yaml": "6f7627802620ae5322f385d38521ed526d9f369069d427592b128cc50486dfda"
+  }
+}

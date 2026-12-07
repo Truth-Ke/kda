@@ -1,0 +1,8 @@
+{
+  "files": {
+    "AGENT_TASK.md": "37bdf146ac04ee907e025a4069a859939638d4dcee023fece634b5abda83e9ad",
+    "scripts/kda_guard.sh": "254f4cb74f876306189a7575b45b51662b880de8fd20f5e2322276871b45de2c",
+    "task.yaml": "bc9f576843c6ed899e6854f3dc2aaf68d2d8c3ff97d75749cea564b8f1117774"
+  },
+  "workspace": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v14/mcoplib-moe-gate"
+}

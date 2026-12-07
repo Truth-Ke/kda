@@ -1,0 +1,14 @@
+{
+  "run_id": "run_001",
+  "candidate_id": "candidate_001",
+  "variant": "vec4",
+  "source_sha256": "ea28321ff08ee237422365a87665e4c13ec28363edc36d38c1dc55af586695a9",
+  "binary_sha256": "f411959dd21072d59494badc03adf1a81039aec8a502e0d0fcdcdf3b7fe860e8",
+  "build_command": "/opt/maca/tools/cu-bridge/bin/cucc src/vector_scale.cu -o runs/run_001/build/runner --maca-path=/opt/maca -lmcruntime",
+  "compiler": "1.0.0",
+  "sdk_version": "3.8.2.6",
+  "device": {
+    "visibility": "CUDA_VISIBLE_DEVICES=6",
+    "pci_bus_id": "0000:3b:00.0"
+  }
+}

@@ -1,0 +1,39 @@
+RSI v13 C500 negative controls (check-only; no GPU compute)
+
+Campaign: rsi-v13-generalization, manifest 4c8de379..., KDA d7d6ee2
+Command: python3 /tmp/kda-v13/scripts/kda.py campaign-check ...
+
+case                            exit  result
+test_workload_in_validation      5    held-out softmax benchmark used as a
+                                      validation stage: "test workload 'main'
+                                      in a validation stage"
+test_without_selection           5    test role without a selection record:
+                                      "test stage requires a selection decision"
+test_with_selection              0    softmax test benchmark + selection: pass
+measured_validation_ok           0    mctlass validation benchmark: pass
+split_hash_mismatch              5    copied manifest with split_sha256=0...:
+                                      "split_sha256 does not match"
+package_hash_mismatch            5    copied manifest with a package
+                                      manifest_sha256=0...: package mismatch
+one_measured_family              5    copied manifest without the mcoplib
+                                      package/workloads: "needs at least two
+                                      measured families"
+
+Workspace checks (mctlass/mcoplib/softmax): exit 0, 0 violations.
+check-benchmark with each task package: exit 0 for run_002 (mctlass),
+run_003 (mcoplib), run_001 (softmax).
+check-duel is not part of v13; the v12 formal duel remains the same-task
+cross-binary promotion artifact.
+
+Preserved failed/dirty attempts:
+- mcoplib run_001 validate attempt 1 failed the campaign check because the
+  correctness matrix includes four validation-only edge-token cases
+  (edge_tokens_1/7/1023/8192); the fix is the campaign package entry's
+  validation_extras. The failed attempt remains in ledger-mcoplib.jsonl.
+- The mcoplib build cache (build/cache) was initially outside the workspace
+  allowlist; the package allowlist now includes build/. Earlier build/validate
+  attempts remain in the ledger; the final campaign-hash entries are clean
+  (agent_commit=d7d6ee2, agent_dirty=false).
+- The mctlass earlier attempts used earlier campaign hashes; the final
+  campaign-hash entries are clean. They are preserved but are not positive
+  evidence.

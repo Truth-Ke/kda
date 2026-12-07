@@ -1,0 +1,9 @@
+{
+  "benchmark": {
+    "/mnt2/kezengxiang/inference/kerenl/metax-eval/rsi-v8-validation/vector-scale/runs/run_001/benchmark.json": {
+      "passed": true,
+      "problems": []
+    }
+  },
+  "window_floor_ms": 2.0
+}

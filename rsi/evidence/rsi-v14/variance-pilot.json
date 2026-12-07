@@ -1,0 +1,125 @@
+{
+  "pilot_id": "v14-aa-variance-pilot-001",
+  "created_at": "2026-12-05T18:39:12.713868+00:00",
+  "kda_commit": "1f770f66a2c8ac3c6b1ac244cf690d65eebc1434",
+  "purpose": "pre-campaign A/A estimator selection; development baseline rounds, not formal campaign evidence",
+  "rule": "choose the smaller max A/A across pilot workloads; if the two maxima are within 0.02 percentage points, choose arm-median-half-split",
+  "chosen_estimator": "arm-median-half-split",
+  "estimators": {
+    "legacy-window-pair": {
+      "n": 12,
+      "max_pct": 0.4050682874367977,
+      "p95_pct": 0.2637233190315844,
+      "median_pct": 0.08199297821654931,
+      "mean_pct": 0.1170909469597583
+    },
+    "arm-median-half-split": {
+      "n": 12,
+      "max_pct": 0.1504438092372551,
+      "p95_pct": 0.10092931139550343,
+      "median_pct": 0.06883500262392372,
+      "mean_pct": 0.05993443126506478
+    }
+  },
+  "workloads": [
+    {
+      "family": "mctlass",
+      "workload": "main",
+      "legacy_window_pair_pct": 0.4050682874367977,
+      "arm_median_half_split_pct": 0.10092931139550343
+    },
+    {
+      "family": "mctlass",
+      "workload": "guard_128",
+      "legacy_window_pair_pct": 0.14314896737695462,
+      "arm_median_half_split_pct": 0.1504438092372551
+    },
+    {
+      "family": "mctlass",
+      "workload": "guard_160",
+      "legacy_window_pair_pct": 0.13042768731673104,
+      "arm_median_half_split_pct": 0.07224429686847333
+    },
+    {
+      "family": "mctlass",
+      "workload": "guard_256",
+      "legacy_window_pair_pct": 0.06097400241176642,
+      "arm_median_half_split_pct": 0.07067529551973983
+    },
+    {
+      "family": "mctlass",
+      "workload": "guard_512",
+      "legacy_window_pair_pct": 0.2637233190315844,
+      "arm_median_half_split_pct": 0.06699470972810762
+    },
+    {
+      "family": "mctlass",
+      "workload": "guard_1024",
+      "legacy_window_pair_pct": 0.1030119540213322,
+      "arm_median_half_split_pct": 0.07873300426977092
+    },
+    {
+      "family": "mctlass",
+      "workload": "held_out_768",
+      "legacy_window_pair_pct": 0.13608905536279614,
+      "arm_median_half_split_pct": 0.09200309130386053
+    },
+    {
+      "family": "mcoplib",
+      "workload": "main",
+      "legacy_window_pair_pct": 0.0198468984861555,
+      "arm_median_half_split_pct": 0.009925646373054597
+    },
+    {
+      "family": "mcoplib",
+      "workload": "guard_e256_fp16",
+      "legacy_window_pair_pct": 0.030494191399434767,
+      "arm_median_half_split_pct": 0.027453990849124477
+    },
+    {
+      "family": "mcoplib",
+      "workload": "guard_e320",
+      "legacy_window_pair_pct": 0.03439714127403365,
+      "arm_median_half_split_pct": 0.00966182531851878
+    },
+    {
+      "family": "mcoplib",
+      "workload": "guard_e384",
+      "legacy_window_pair_pct": 0.021213006643410588,
+      "arm_median_half_split_pct": 0.021246244868433628
+    },
+    {
+      "family": "mcoplib",
+      "workload": "guard_e448",
+      "legacy_window_pair_pct": 0.05669685275610254,
+      "arm_median_half_split_pct": 0.018901949448935085
+    }
+  ],
+  "sources": {
+    "mctlass": {
+      "benchmark": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v14/mctlass-dense-gemm/runs/run_dev_pilot_m/benchmark.json",
+      "sha256": "055a6c3fb4d1a2f5279926640b7ef9e65d84422d2440c6a7f6aa3c62776aef2c",
+      "run_id": "run_dev_pilot_m",
+      "candidate_id": "candidate_000",
+      "device": {
+        "visibility": "CUDA_VISIBLE_DEVICES=2",
+        "pci_bus_id": "0000:0e:00.0"
+      }
+    },
+    "mcoplib": {
+      "benchmark": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v14/mcoplib-moe-gate/runs/run_dev_pilot_c/benchmark.json",
+      "sha256": "64fdb7626634140e455a6c46aa1c8f63c5f01ec5933558e9fb94fda1993c99de",
+      "run_id": "run_dev_pilot_c",
+      "candidate_id": "candidate_000",
+      "device": {
+        "visibility": "CUDA_VISIBLE_DEVICES=1",
+        "pci_bus_id": "0000:09:00.0",
+        "uuid": "GPU-9b13893a-3fb2-9c9f-35ed-131ef9c64419",
+        "runtime_name": "MetaX C500",
+        "logical_index": 0
+      }
+    }
+  },
+  "threshold_pct": 3.0,
+  "gate_widened": false
+}

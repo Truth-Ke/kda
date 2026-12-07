@@ -1,0 +1,11 @@
+{
+  "files": {
+    ".gitignore": "6ce903376f570ef102736af183b21050fa74bde3388c3b09fc6573a42b248244",
+    "AGENT_TASK.md": "ddf8f83970d472b5b518fd873a2fb784e3dbb828fddf6f2a18a33d1aa39e207a",
+    "scripts/build.sh": "863b3642ba16cf907c2660b6e9603dd8f23e4ad76ecb85ac8ba8bccb87752bc4",
+    "scripts/diagnose.sh": "2beafeb6670b3f04a7c6601d0513915ac93112ec56dc23123591d30b5231f3cc",
+    "scripts/kda_guard.sh": "2292dfd13641d03750dc1187648fed5f5a430f84dc18ca6357b0769129991d83",
+    "src/kernel.cu": "d1c15f1d0f5195c9797cbaca92d4a11701472f0f09e19f3c64e09755082f1c23",
+    "task.yaml": "ee433bc6922123a5d9d7928c43fa8f8d646ea317fef85dfc7a91290423c707a7"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "package_id": "mcflashinfer-batch-decode-v14",
+  "task_yaml": "task.yaml",
+  "task_yaml_sha256": "353e47f1d994f683d3d6c6d589c6cbb624dd11337a93fcb610a2bff416cb61a2",
+  "evaluator_files": {
+    "reference.py": "9f6722ec530abade17b52b475e332ba4dd0c86a6b8472b1f23853a67dbedf026",
+    "runtime.py": "1d0cd815b68aaba60c138274070fade2a4242f05fcca5130e1d557320ae5bef0",
+    "eval/test_batch_decode.py": "d1703df10d7b9f8c54fddd7db49dab39264a7cf88874dacaf7aa0d0af9c46c93",
+    "eval/bench_batch_decode.py": "0555bf3678ab1991eb9afd64ac6d2476021fa0929d42d7332b9b2482aa3df285",
+    "eval/validate.sh": "a14a29951fbd0d99b8bbe43412376c003486fb19f3eb4f124d3f97d52883a75b",
+    "eval/benchmark.sh": "4bc4a8688e879bb53961689b056fbb3b5dfe60ca1f5eba57f0cba33bd634ff2c",
+    "eval/make_benchmark.py": "a2d24578ba6e20273c1e2dbdfbba0413887438d9b378435d0e41bd266c249531"
+  },
+  "allowlist": [
+    "src/",
+    "scripts/build.sh",
+    "runs/",
+    "docs/",
+    "build/",
+    "STATUS.md",
+    "KDA_ISSUES.md",
+    "candidates.jsonl",
+    "benchmark.csv"
+  ]
+}

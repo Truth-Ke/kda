@@ -1,0 +1,25 @@
+{
+  "allowlist": [
+    "src/",
+    "scripts/build.sh",
+    "scripts/diagnose.sh",
+    "runs/",
+    "docs/",
+    "candidates.jsonl",
+    "benchmark.csv",
+    "STATUS.md",
+    "KDA_ISSUES.md",
+    "build/"
+  ],
+  "evaluator_files": {
+    "bench/correctness.py": "b90991d78f1a2404cbd5233f1fbd7ebddc030b5934ee033b2bac53476db9b96a",
+    "bench/merge_benchmark.py": "70e305e5bd664902916c8089bbc2ce035e063dc755b36c3646149ecd6e829b67",
+    "bench/runner.py": "4e0ca910ceb4e148c03e2891136b5371e686b5e12ef6c14817be9789247e8919",
+    "eval/benchmark.sh": "8de63f21952bc7554d3bf4314aa37df0e1cb96820044583a83cf0ccdb999e7c4",
+    "eval/validate.sh": "a1adeb6362e08a842b152c56d3180d702eeca7f8f9465757f44b10eee8f6aab8",
+    "reference.py": "d24a82ea9e3f57297384014f2c9d85806c91981a9d9f5f531b43483fca0cddfd"
+  },
+  "package_id": "mcoplib-moe-gate-v13",
+  "task_yaml": "task.yaml",
+  "task_yaml_sha256": "cbade0699312581c3396a9c049d9bcaa521f48ae3d89184fbe302de283743eca"
+}

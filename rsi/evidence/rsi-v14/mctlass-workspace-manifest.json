@@ -1,0 +1,8 @@
+{
+  "files": {
+    "AGENT_TASK.md": "a2d84ec7bd51246018f5a7cd2b5ee70e0508697dddcd20e945c120ea94f412e2",
+    "scripts/kda_guard.sh": "12817612265db5fb9693e61d6e75b80c88bfd1f1693d515d4c2f1550b938f8dc",
+    "task.yaml": "9eb35fff6197895bf501929979f8528fb662d7aef837cfed0b5f42152b3ad35c"
+  },
+  "workspace": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v14/mctlass-dense-gemm"
+}

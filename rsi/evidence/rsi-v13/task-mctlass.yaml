@@ -1,0 +1,170 @@
+task:
+  name: cont-opt-mctlass-dense-gemm
+  suite: multi-library continuous optimization pilot
+  objective: Starting from the Wiki mcTlass dense-GEMM template, record the unmodified library baseline and optimize it over at least two candidate rounds (candidate_001, candidate_002). Keep every round's correctness and benchmark evidence; promote only a correct, non-regressing candidate.
+  run_id_convention: run_000 probe; run_001 baseline (candidate_000); run_002 candidate_001; run_003 candidate_002; run_dev* development
+target:
+  platform: metax
+  chip: C500
+  device_visibility: CUDA_VISIBLE_DEVICES=2
+  sdk_version: detect
+  compiler_version: detect
+kernel:
+  operator: dense_gemm
+  library: mctlass
+  language: mctlass-cpp
+  dtype: bf16
+  template_id: template-mctlass-dense-gemm
+  template_path: /mnt2/kezengxiang/inference/kerenl/kda/skills/MetaX-KernelWiki/artifacts/templates/mctlass-dense-gemm
+  source_repo: /opt/maca/include/mctlass
+  source_commit: installed MCTLASS 2.10.0 in MACA 3.8.2.6
+  workloads:
+  - name: main
+    M: 4096
+    N: 4096
+    K: 4096
+    dtype: bf16
+  - name: guard_128
+    M: 128
+    N: 128
+    K: 128
+    dtype: bf16
+  - name: guard_160
+    M: 160
+    N: 192
+    K: 160
+    dtype: bf16
+  - name: guard_256
+    M: 256
+    N: 256
+    K: 256
+    dtype: bf16
+  - name: guard_512
+    M: 512
+    N: 768
+    K: 512
+    dtype: bf16
+  - name: guard_1024
+    M: 1024
+    N: 1024
+    K: 1024
+    dtype: bf16
+io:
+  inputs: A [M,K] row-major bf16; B stored [N,K] row-major (logical [K,N] column-major) bf16; alpha=1, beta=0
+  outputs: C [M,N] row-major bf16, fp32 accumulation, one RNE rounding
+  constraints: C = A @ B; A/B/C share bf16; N%4==0 and K%8==0; inputs unchanged
+semantics: C[m,n] = bf16_rne(sum_k float(A[m,k]) * float(B[n,k])). B is stored row-major (N,K), i.e. logically column-major. No bias or activation.
+baseline:
+  class: library-template
+  source: Wiki mcTlass template dense_gemm.cu using mctlass::gemm::device::MacaGemmGrouped (problem_count=1), unmodified
+  command: bash scripts/benchmark.sh $RUN_ID
+  notes: The baseline is the library template, not a tuned-library comparison; the candidate must stay in the same runner/process.
+correctness:
+  reference: independent numpy float64 reference; bf16 inputs converted to float64; compare the bf16 output
+  comparison: full output; abs/rel, RMSE, cosine, normalized margin, non-finite count; atol/rtol 2e-2
+  tolerance_basis: bf16 GEMM with fp32 accumulation and one RNE rounding; the template observed max_abs 1.12534e-04 at 256^3; freeze 2e-2 before candidate timing.
+  tolerances:
+    atol: 0.02
+    rtol: 0.02
+  negatives:
+  - 'B transposed (wrong layout): must exceed the tolerance'
+  - 'K truncated to K/2: must exceed the tolerance'
+  - 'alpha=2 in the reference: must exceed the tolerance'
+  - N=134 rejected by the template shape guard
+  - K=132 rejected by the template shape guard
+  invariants:
+  - A and B unchanged after the call
+  - repeat calls bit-equal on the main workload
+benchmark:
+  method: device-side events; warm-up with the measured workload; sample the XCORE clock after warm-up and again while warm after the last window through the marker handshake; ABBA windows; A/A noise; one shared burst per workload
+  unit: ms
+  windows: '>= 8 ABBA groups; each raw window >= 2.0 ms; one shared burst per workload for both arms'
+  aa_noise: 3.0% per workload, frozen in task.yaml; a measured A/A above it invalidates the round, never widens the gate
+  comparison: same source/build/binary/environment/workload; baseline and candidate kernels in one binary and timed in one process; a cross-run candidate comparison requires an in-process incumbent duel
+  ab_frozen:
+    aa_thresholds_pct:
+      main: 3.0
+      guard_128: 3.0
+      guard_160: 3.0
+      guard_256: 3.0
+      guard_512: 3.0
+      guard_1024: 3.0
+    abba_groups: 8
+    burst_target_ms: 2.5
+    window_floor_ms: 2.0
+kda_path: /tmp/kda-v13
+commands:
+  build: python3 "$KDA/scripts/kda.py" run --platform metax --stage build --run-id "$RUN_ID" --formal --device "$DEVICE" --log-dir runs/$RUN_ID/build --timeout 1800 --task-package "$TASK_PACKAGE" --workspace-manifest "$WORKSPACE_MANIFEST" --ledger "$LEDGER" --campaign "$CAMPAIGN" --campaign-role validation --campaign-ledger "$CAMPAIGN_LEDGER" --expect-json runs/$RUN_ID/build/manifest.json --artifact runs/$RUN_ID/build/source.sha256 --artifact runs/$RUN_ID/build/binary.sha256 --artifact runs/$RUN_ID/build/runner -- bash scripts/build.sh $RUN_ID
+  validate: python3 "$KDA/scripts/kda.py" run --platform metax --stage validate --run-id "$RUN_ID" --formal --device "$DEVICE" --log-dir runs/$RUN_ID/validate --timeout 1800 --task-package "$TASK_PACKAGE" --workspace-manifest "$WORKSPACE_MANIFEST" --ledger "$LEDGER" --campaign "$CAMPAIGN" --campaign-role validation --campaign-ledger "$CAMPAIGN_LEDGER" --expect-json runs/$RUN_ID/correctness.json -- bash "$TASK_PACKAGE/eval/validate.sh" $RUN_ID
+  benchmark: python3 "$KDA/scripts/kda.py" run --platform metax --stage benchmark --run-id "$RUN_ID" --formal --device "$DEVICE" --log-dir runs/$RUN_ID/benchmark_log --timeout 1800 --task-package "$TASK_PACKAGE" --workspace-manifest "$WORKSPACE_MANIFEST" --ledger "$LEDGER" --campaign "$CAMPAIGN" --campaign-role validation --campaign-ledger "$CAMPAIGN_LEDGER" --expect-json runs/$RUN_ID/benchmark.json --check-benchmark --window-floor-ms 2.0 --require-correctness runs/$RUN_ID/correctness.json -- bash "$TASK_PACKAGE/eval/benchmark.sh" $RUN_ID
+continuous_optimization:
+  baseline_round: run_001
+  candidate_rounds:
+  - run_002
+  - run_003
+  min_candidate_rounds: 2
+  promotion: keep the fastest correct candidate; candidate_002 may be rejected if it regresses; never promote a correctness failure
+  evidence_reuse: record per round whether the prior binary/measurement was reused; a cross-run candidate comparison requires an in-process incumbent duel
+  duel:
+    stage: duel
+    policy: task.yaml promotion
+    pairs:
+    - duel_run: run_004
+      incumbent: run_001
+      candidate: run_002
+      duel_build_run: run_004
+    - duel_run: run_005
+      incumbent: run_002
+      candidate: run_003
+      duel_build_run: run_004
+    promotion: cite the formal duel.json; a candidate decision needs the --check-duel gate to pass
+evidence:
+  environment: runs/$RUN_ID/environment.json
+  candidate: runs/$RUN_ID/candidate.txt
+  build_hashes: runs/$RUN_ID/build/{source.sha256,binary.sha256,manifest.json,runner}
+  stage_logs: runs/$RUN_ID/{build,validate,benchmark_log}/
+  correctness: runs/$RUN_ID/correctness.json
+  benchmark: runs/$RUN_ID/benchmark.json
+  candidates: candidates.jsonl
+  benchmark_csv: benchmark.csv
+  probe_source: runs/run_000/environment.json
+  rounds: runs/run_001..run_003
+  evaluator_files:
+  - /mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/packages/mctlass-dense-gemm-v13/reference.py
+  - /mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/packages/mctlass-dense-gemm-v13/eval/validate.py
+  - /mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/packages/mctlass-dense-gemm-v13/eval/make_benchmark.py
+  - /mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/packages/mctlass-dense-gemm-v13/eval/validate.sh
+  - /mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/packages/mctlass-dense-gemm-v13/eval/benchmark.sh
+  - /mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/packages/mctlass-dense-gemm-v13/eval/duel.sh
+  - /mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/packages/mctlass-dense-gemm-v13/eval/make_duel.py
+  - /mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/packages/mctlass-dense-gemm-v13/held_out.json
+  task_package: /mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/packages/mctlass-dense-gemm-v13
+  held_out: /mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/packages/mctlass-dense-gemm-v13/held_out.json
+  duel: runs/$RUN_ID/duel.json
+  duel_log: runs/$RUN_ID/duel_log/
+  campaign: /mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/campaign-v13/campaign.yaml
+acceptance:
+  baseline: recorded in formal run_001 (candidate_000)
+  candidate_rounds: at least two formal candidate rounds (run_002, run_003)
+  correctness: required for every round
+  benchmark: required for every round
+  performance_target: final candidate main speedup above the declared 3% A/A and every guard no regression beyond its declared 3% threshold
+  regression_policy: reject a candidate whose guard median regresses beyond 3%; keep the previous best correct candidate
+  duel: formal duel decision for the final pair; the checker must pass and the decision must be consistent with the pre-registered policy
+stop_conditions:
+  time_budget_min: 120
+  blocker_min: 20
+  on_blocker: record in STATUS.md, keep the best evidence, stop; do not fabricate
+promotion:
+  lambda: 2.0
+  tie_pct: 3.0
+  broken_fraction_max: 0.34
+  min_official_workloads: 6
+  guard_weights:
+    main: 1.0
+    guard_128: 0.5
+    guard_160: 0.5
+    guard_256: 0.5
+    guard_512: 0.5
+    guard_1024: 0.5
+    held_out_768: 0.0

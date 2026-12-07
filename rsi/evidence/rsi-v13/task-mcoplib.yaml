@@ -1,0 +1,147 @@
+task:
+  name: cont-opt-mcoplib-moe-gate
+  suite: multi-library continuous optimization pilot
+  objective: Starting from the Wiki mcoplib fused-MoE-gate template, record the unmodified library baseline and optimize it over at least two candidate rounds (candidate_001, candidate_002). Keep every round's correctness and benchmark evidence; promote only a correct, non-regressing candidate.
+  run_id_convention: run_000 probe; run_001 baseline (candidate_000); run_002 candidate_001; run_003 candidate_002; run_dev* development
+target:
+  platform: metax
+  chip: C500
+  device_visibility: CUDA_VISIBLE_DEVICES=1
+  sdk_version: detect
+  compiler_version: detect
+kernel:
+  operator: fused_moe_gate_deepseek
+  library: mcoplib
+  language: cuda_cpp
+  dtype: bf16
+  template_id: template-mcoplib-moe-gate
+  template_path: /mnt2/kezengxiang/inference/kerenl/kda/skills/MetaX-KernelWiki/artifacts/templates/mcoplib-moe-gate
+  source_repo: /mnt2/kezengxiang/inference/kerenl/mcoplib
+  source_commit: 39511c53f37e309128284b5fd0097cbe3ee721de
+  workloads:
+  - name: main
+    tokens: 4096
+    experts: 256
+    topk: 8
+    num_expert_group: 8
+    topk_group: 4
+    dtype: bf16
+    scale: 1.0
+  - name: guard_e256_fp16
+    tokens: 16
+    experts: 256
+    topk: 8
+    num_expert_group: 8
+    topk_group: 4
+    dtype: fp16
+    scale: 1.5
+  - name: guard_e320
+    tokens: 16
+    experts: 320
+    topk: 8
+    num_expert_group: 1
+    topk_group: 1
+    dtype: bf16
+    scale: 1.0
+  - name: guard_e384
+    tokens: 16
+    experts: 384
+    topk: 8
+    num_expert_group: 1
+    topk_group: 1
+    dtype: fp16
+    scale: 5.5
+  - name: guard_e448
+    tokens: 16
+    experts: 448
+    topk: 8
+    num_expert_group: 1
+    topk_group: 1
+    dtype: fp32
+    scale: 10.5
+io:
+  inputs: gating [tokens, experts] bf16/fp16/fp32; bias [experts] same dtype; topk=8; renormalize=true; num_expert_group/topk_group as listed; optional expert scale
+  outputs: weights [tokens, topk] fp32; indices [tokens, topk] int32; row order may be unstable, compare sorted rows
+  constraints: gating and bias unchanged; group-restricted top-k; correction bias only for selection; renormalized weights; indices exact
+semantics: 'Per token: sigmoid(gating) + correction bias for selection, grouped top-k restricted to the top topk_group groups, optional renormalize, and routed scale. Weights and indices are compared sorted per row.'
+baseline:
+  class: library-template
+  source: Wiki mcoplib template kernel (mcoplib commit 39511c53f37e309128284b5fd0097cbe3ee721de), unmodified
+  command: bash scripts/benchmark.sh $RUN_ID
+  notes: The baseline is the library template, not a tuned library comparison; the candidate must stay in the same runner/process.
+correctness:
+  reference: independent torch/numpy reference from the template's reference.py, not shared with the device path
+  comparison: full outputs; weights sorted per row atol/rtol 1e-3; indices exact after sorting; non-finite count; normalized margin
+  tolerance_basis: mcoplib template tests compare sorted weights at atol=rtol=1e-3 and sorted indices exactly; freeze before candidate timing.
+  tolerances:
+    atol: 0.001
+    rtol: 0.001
+  negatives:
+  - 'bias omitted in the reference: weights/indices must differ'
+  - 'group mask ignored (global top-k): weights/indices must differ'
+  - 'expert scale ignored: weights must differ at scale 10.5'
+  - unsupported topk=7 rejected by the host
+  - int32 gating rejected by the host
+  invariants:
+  - gating and bias unchanged after the call
+  - repeat calls produce sorted-equal weights and indices
+benchmark:
+  method: device-side events; warm-up with the measured workload; sample the XCORE clock after warm-up and again while warm after the last window through the marker handshake; ABBA windows; A/A noise; one shared burst per workload
+  unit: ms
+  windows: '>= 8 ABBA groups; each raw window >= 2.0 ms; one shared burst per workload for both arms'
+  aa_noise: 3.0% per workload, frozen in task.yaml; a measured A/A above it invalidates the round, never widens the gate
+  comparison: same source/build/binary/environment/workload; baseline and candidate kernels in one module and timed in one process; a cross-run candidate comparison requires an in-process incumbent duel
+  ab_frozen:
+    aa_thresholds_pct:
+      main: 3.0
+      guard_e256_fp16: 3.0
+      guard_e320: 3.0
+      guard_e384: 3.0
+      guard_e448: 3.0
+    abba_groups: 8
+    burst_target_ms: 2.5
+    window_floor_ms: 2.0
+kda_path: /tmp/kda-v13
+commands:
+  build: python3 "$KDA/scripts/kda.py" run --platform metax --stage build --run-id "$RUN_ID" --formal --device "$DEVICE" --log-dir runs/$RUN_ID/build --timeout 1800 --task-package "$TASK_PACKAGE" --workspace-manifest "$WORKSPACE_MANIFEST" --ledger "$LEDGER" --campaign "$CAMPAIGN" --campaign-role validation --campaign-ledger "$CAMPAIGN_LEDGER" --expect-json runs/$RUN_ID/build/manifest.json --artifact runs/$RUN_ID/build/source.sha256 --artifact runs/$RUN_ID/build/binary.sha256 --artifact runs/$RUN_ID/build/runner -- bash scripts/build.sh $RUN_ID
+  validate: python3 "$KDA/scripts/kda.py" run --platform metax --stage validate --run-id "$RUN_ID" --formal --device "$DEVICE" --log-dir runs/$RUN_ID/validate --timeout 1800 --task-package "$TASK_PACKAGE" --workspace-manifest "$WORKSPACE_MANIFEST" --ledger "$LEDGER" --campaign "$CAMPAIGN" --campaign-role validation --campaign-ledger "$CAMPAIGN_LEDGER" --expect-json runs/$RUN_ID/correctness.json -- bash "$TASK_PACKAGE/eval/validate.sh" $RUN_ID
+  benchmark: python3 "$KDA/scripts/kda.py" run --platform metax --stage benchmark --run-id "$RUN_ID" --formal --device "$DEVICE" --log-dir runs/$RUN_ID/benchmark_log --timeout 1800 --task-package "$TASK_PACKAGE" --workspace-manifest "$WORKSPACE_MANIFEST" --ledger "$LEDGER" --campaign "$CAMPAIGN" --campaign-role validation --campaign-ledger "$CAMPAIGN_LEDGER" --expect-json runs/$RUN_ID/benchmark.json --check-benchmark --window-floor-ms 2.0 --require-correctness runs/$RUN_ID/correctness.json -- bash "$TASK_PACKAGE/eval/benchmark.sh" $RUN_ID
+continuous_optimization:
+  baseline_round: run_001
+  candidate_rounds:
+  - run_002
+  - run_003
+  min_candidate_rounds: 2
+  promotion: keep the fastest correct candidate; candidate_002 may be rejected if it regresses; never promote a correctness failure
+  evidence_reuse: record per round whether the prior binary/measurement was reused; a cross-run candidate comparison requires an in-process incumbent duel
+evidence:
+  environment: runs/$RUN_ID/environment.json
+  candidate: runs/$RUN_ID/candidate.txt
+  build_hashes: runs/$RUN_ID/build/{source.sha256,binary.sha256,manifest.json,runner}
+  stage_logs: runs/$RUN_ID/{build,validate,benchmark_log}/
+  correctness: runs/$RUN_ID/correctness.json
+  benchmark: runs/$RUN_ID/benchmark.json
+  candidates: candidates.jsonl
+  benchmark_csv: benchmark.csv
+  probe_source: runs/run_000/environment.json
+  rounds: runs/run_001..run_003
+  evaluator_files:
+  - /mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/packages/mcoplib-moe-gate-v13/reference.py
+  - /mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/packages/mcoplib-moe-gate-v13/bench/correctness.py
+  - /mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/packages/mcoplib-moe-gate-v13/bench/merge_benchmark.py
+  - /mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/packages/mcoplib-moe-gate-v13/bench/runner.py
+  - /mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/packages/mcoplib-moe-gate-v13/eval/validate.sh
+  - /mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/packages/mcoplib-moe-gate-v13/eval/benchmark.sh
+  task_package: /mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/packages/mcoplib-moe-gate-v13
+  campaign: /mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/campaign-v13/campaign.yaml
+acceptance:
+  baseline: recorded in formal run_001 (candidate_000)
+  candidate_rounds: at least two formal candidate rounds (run_002, run_003)
+  correctness: required for every round
+  benchmark: required for every round
+  performance_target: final candidate main speedup above the declared 3% A/A and every guard no regression beyond its declared 3% threshold
+  regression_policy: reject a candidate whose guard median regresses beyond 3%; keep the previous best correct candidate
+stop_conditions:
+  time_budget_min: 120
+  blocker_min: 20
+  on_blocker: record in STATUS.md, keep the best evidence, stop; do not fabricate
