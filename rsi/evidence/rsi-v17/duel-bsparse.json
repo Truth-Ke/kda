@@ -1,0 +1,189 @@
+{
+  "run_id": "run_003",
+  "incumbent_run": "run_001",
+  "candidate_run": "run_002",
+  "duel_build_run": "run_002",
+  "unit": "ms",
+  "same_process": true,
+  "same_binary": true,
+  "candidate_id": "candidate_002",
+  "incumbent_id": "candidate_001",
+  "task_package": {
+    "package_id": "mcflashinfer-block-sparse-offsets-v17",
+    "task_yaml_sha256": "f6504c353c3bdd6eb920e6aedb11af1711a06c08d9d4579382dd1bf228af9531"
+  },
+  "duel_binary_sha256": "d52448b60d7cc5fe13054f649939088a5630152cb3a1a829225f68e4cfd90f9b",
+  "duel_source_sha256": "33e4634e24490cb9df6d0efbe42a3bfb1b9112ae22936dfa7c3774765b829e6f",
+  "arms": {
+    "candidate": {
+      "id": "candidate_002",
+      "source_sha256": "33e4634e24490cb9df6d0efbe42a3bfb1b9112ae22936dfa7c3774765b829e6f",
+      "binary_sha256": "d52448b60d7cc5fe13054f649939088a5630152cb3a1a829225f68e4cfd90f9b",
+      "duel_arm": "vec4",
+      "source_files": {
+        "src/arms.cuh": "df419af29c10eadbc7f1fabe35efbdf566c1eeca151d299500bdd8d48ab086f8",
+        "src/common.cuh": "3a34562d3a4000dfa3cfd7cf7897ad2620d012958021799f9738f56bb0505eee",
+        "src/runner.cu": "7b33228f5e8a2074ed9a25a95612e2a18a0c451b2afaa92cad7a7b53bcf7e139"
+      },
+      "benchmark_json_sha256": "1593edada371a888f64beb6da9eb3351e41bcf2faf7d3d84a1f5d56591e1c9e9"
+    },
+    "incumbent": {
+      "id": "candidate_001",
+      "source_sha256": "14338b744d393e7c918bef32710909f85026ea0af11bdf05b23c5b0f4dc632b5",
+      "binary_sha256": "d52448b60d7cc5fe13054f649939088a5630152cb3a1a829225f68e4cfd90f9b",
+      "duel_arm": "stepped8",
+      "source_files": {
+        "src/arms.cuh": "df419af29c10eadbc7f1fabe35efbdf566c1eeca151d299500bdd8d48ab086f8",
+        "src/common.cuh": "3a34562d3a4000dfa3cfd7cf7897ad2620d012958021799f9738f56bb0505eee",
+        "src/runner.cu": "7b33228f5e8a2074ed9a25a95612e2a18a0c451b2afaa92cad7a7b53bcf7e139"
+      },
+      "benchmark_json_sha256": "1b61ed18f80a9f6c0a852f7e828cc2df2280c4d3713d6e2d984e32f423ae640c"
+    }
+  },
+  "device": {
+    "visibility": "CUDA_VISIBLE_DEVICES=1",
+    "pci_bus_id": "0000:09:00.0"
+  },
+  "clock_before_mhz": 1125.0,
+  "clock_after_mhz": 1125.0,
+  "clock_before_state": "boost",
+  "clock_after_state": "boost",
+  "policy": {
+    "lambda": 2.0,
+    "tie_pct": 3.0,
+    "broken_fraction_max": 0.34,
+    "min_official_workloads": 3,
+    "guard_weights": {
+      "main": 1.0,
+      "large": 1.0,
+      "mixed": 0.5,
+      "block24": 0.5,
+      "batch1": 0.5
+    }
+  },
+  "workloads": [
+    {
+      "name": "main",
+      "incumbent_median_ms": 0.013279,
+      "candidate_median_ms": 0.011636,
+      "delta_pct": 12.372919647563812,
+      "group_delta_pct": [
+        12.688593844296916,
+        12.522105580012797,
+        12.694844124700236,
+        12.607912318894982,
+        12.526762573714462,
+        12.591839041482991,
+        12.316218050214879,
+        12.296010879419766
+      ],
+      "paired_delta_pct": 12.559300807598728,
+      "winner": "candidate",
+      "aa_measured_pct": 0.28643036161832836,
+      "aa_method": "arm-median-half-split",
+      "aa_threshold_pct": 3.0,
+      "guard_weight": 1.0,
+      "official": true
+    },
+    {
+      "name": "large",
+      "incumbent_median_ms": 0.0156595,
+      "candidate_median_ms": 0.011619500000000001,
+      "delta_pct": 25.799035729110116,
+      "group_delta_pct": [
+        25.782947718266648,
+        25.85788229279828,
+        25.588291563038073,
+        25.877862595419842,
+        26.219144136988902,
+        25.998406374501986,
+        25.47864506627392,
+        25.7419726237687
+      ],
+      "paired_delta_pct": 25.820415005532464,
+      "winner": "candidate",
+      "aa_measured_pct": 0.18302004607799738,
+      "aa_method": "arm-median-half-split",
+      "aa_threshold_pct": 3.0,
+      "guard_weight": 1.0,
+      "official": true
+    },
+    {
+      "name": "mixed",
+      "incumbent_median_ms": 0.0154475,
+      "candidate_median_ms": 0.009662500000000001,
+      "delta_pct": 37.44942547337756,
+      "group_delta_pct": [
+        37.30529720986655,
+        37.48119875143536,
+        37.42494132880149,
+        37.30941413092843,
+        37.25924966820963,
+        37.61384777157647,
+        37.456093494553166,
+        37.42798886659331
+      ],
+      "paired_delta_pct": 37.4264650976974,
+      "winner": "candidate",
+      "aa_measured_pct": 0.022657021249039566,
+      "aa_method": "arm-median-half-split",
+      "aa_threshold_pct": 3.0,
+      "guard_weight": 0.5,
+      "official": true
+    },
+    {
+      "name": "block24",
+      "incumbent_median_ms": 0.011761750000000001,
+      "candidate_median_ms": 0.006909,
+      "delta_pct": 41.25874125874127,
+      "group_delta_pct": [
+        41.327864323209994,
+        41.189347729059946,
+        41.19763283378746,
+        41.22241086587436,
+        41.43087772962868,
+        41.347073196642945,
+        41.35903368926061,
+        41.06362570606416
+      ],
+      "paired_delta_pct": 41.27513759454217,
+      "winner": "candidate",
+      "aa_measured_pct": 0.11769179235547877,
+      "aa_method": "arm-median-half-split",
+      "aa_threshold_pct": 3.0,
+      "guard_weight": 0.5,
+      "official": true
+    },
+    {
+      "name": "batch1",
+      "incumbent_median_ms": 0.013364000000000001,
+      "candidate_median_ms": 0.00797275,
+      "delta_pct": 40.34158934450763,
+      "group_delta_pct": [
+        40.25393619806275,
+        40.496176784011666,
+        40.37400654511454,
+        40.30920695528478,
+        40.3300342382458,
+        40.2392228066563,
+        40.66535837772171,
+        40.48750374139479
+      ],
+      "paired_delta_pct": 40.35202039168017,
+      "winner": "candidate",
+      "aa_measured_pct": 0.10987976014817935,
+      "aa_method": "arm-median-half-split",
+      "aa_threshold_pct": 3.0,
+      "guard_weight": 0.5,
+      "official": true
+    }
+  ],
+  "summary": {
+    "wins": 5,
+    "regressions": 0,
+    "broken_fraction": 0.0,
+    "weighted_delta_pct": 27.97329353002602,
+    "decision": "candidate"
+  },
+  "valid": true
+}

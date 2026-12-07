@@ -1,0 +1,86 @@
+{
+  "tool": "mx-smi",
+  "scope": {
+    "operator": "block_sparse_indices_to_vector_sparse_offsets",
+    "workload": "main",
+    "device": "CUDA_VISIBLE_DEVICES=1",
+    "run_id": "run_dev1",
+    "source_commit": "4d23f89fab846c48f40dc096a90fcb2b3ea3e006"
+  },
+  "observed": [
+    {
+      "metric": "xcore_mhz_warm_before",
+      "value": 1125,
+      "unit": "MHz",
+      "tool": "mx-smi",
+      "artifact": "raw/clock_warm.json",
+      "sha256": "e6043337e6aa12eab05a9661977e2689ba92aec4083a49cd1331bc34378a2645"
+    },
+    {
+      "metric": "xcore_state_warm_before",
+      "value": "boost",
+      "unit": "state",
+      "tool": "mx-smi",
+      "artifact": "raw/clock_warm.json",
+      "sha256": "e6043337e6aa12eab05a9661977e2689ba92aec4083a49cd1331bc34378a2645"
+    },
+    {
+      "metric": "xcore_mhz_warm_after",
+      "value": 1125,
+      "unit": "MHz",
+      "tool": "mx-smi",
+      "artifact": "raw/clock_warm_after.json",
+      "sha256": "e6043337e6aa12eab05a9661977e2689ba92aec4083a49cd1331bc34378a2645"
+    }
+  ],
+  "hypothesis": "The candidate's small-batch gain is consistent with occupying more SMs, and the large-batch regression is consistent with block scheduling overhead once the baseline already fills the device. This stays unverified: mcTracer timed out and mcProfiler is not installed, so no hardware counter was measured.",
+  "evidence_refs": [
+    {
+      "path": "raw/clock_warm.json",
+      "sha256": "e6043337e6aa12eab05a9661977e2689ba92aec4083a49cd1331bc34378a2645",
+      "what": "mx-smi clock while the benchmark was warm"
+    },
+    {
+      "path": "raw/clock_warm_after.json",
+      "sha256": "e6043337e6aa12eab05a9661977e2689ba92aec4083a49cd1331bc34378a2645",
+      "what": "mx-smi clock after the last window"
+    },
+    {
+      "path": "profile.json",
+      "sha256": "06f926736734c8d50a3bd6f410cf2deb7d9b26ba2e4dcdc5dbf76822cbb33f32",
+      "what": "mcTracer attempt: failed with timeout"
+    },
+    {
+      "path": "../profile_mcprofiler/profile.json",
+      "sha256": "efa8d7251e042ebd3784c4ee44b269a0562d8032ae0d6c0cacaa4d5276be0320",
+      "what": "mcProfiler: manual_required (not installed)"
+    },
+    {
+      "path": "../benchmark.json",
+      "sha256": "92f3764cc00888c076d96a377d09e48d40b74138a74b183f5f037f7aabc2bb5f",
+      "what": "dev ABBA benchmark: main 1.597x, batch1 3.088x, large 0.901x"
+    },
+    {
+      "path": "../correctness.json",
+      "sha256": "4f0b88d7be994e21bcd70afbec4fb7bc90d61b7602b3463878f5ab267022225e",
+      "what": "dev correctness: 9 workloads and 5 negatives pass"
+    }
+  ],
+  "next_experiments": [
+    {
+      "experiment": "Re-time main with chunks_per_batch=1,2,4,8 at one shared burst",
+      "candidate_cause": "block scheduling overhead",
+      "distinguishes": "a peak below eight chunks means extra blocks stop helping after the SMs are full"
+    },
+    {
+      "experiment": "Time B=8 and B=32 with the same total positions",
+      "candidate_cause": "SM occupancy",
+      "distinguishes": "the gain should disappear once the batch already fills the SM count"
+    },
+    {
+      "experiment": "Run mcProfiler manually and attach its report",
+      "candidate_cause": "memory bandwidth saturation",
+      "distinguishes": "if DRAM throughput is already at the measured peak, more blocks cannot raise it"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "schema": "kda.experiment_ledger_check/1",
+  "experiments": "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/campaign-v17/experiments_v17.jsonl",
+  "diagnosis": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v17/mcflashinfer-block-sparse-offsets/runs/run_dev_diag/profile/diagnosis.json",
+  "outcomes": {
+    "total": 2,
+    "supported": 1,
+    "refuted": 1,
+    "inconclusive": 0
+  },
+  "check": "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/campaign-v17/experiments_v17_check.json",
+  "passed": true,
+  "problems": []
+}

@@ -1,0 +1,90 @@
+{
+  "campaign_id": "rsi-v19-continuous",
+  "manifest_sha256": "94f768f5f9205cb9a1ebf75c4bcc478f8a1e7a8683be494deb940787c6e146e5",
+  "split_sha256": "2fb6e964f885bf8e890e3871b9bb331b5872ce4cc372874ae0ec88dfa18b062d",
+  "freeze_sha256": "33698d16f88573d7ed48e20782518089a39acc91a5f0194eed5c4224c6f040de",
+  "preflight_sha256": "c0fa5f431342b42d020a5fafe280b25e70a75b4eeddc70056a9c98d4626b67c1",
+  "lineage_sha256": "3a04ba8530691885c22b2db1c41d8af43052321c2e5d111be49fd11be014c5a6",
+  "selection_sha256": "d4a64a106787104cb66bfe12e5ad3cd7fc58f0a29ff8648240e4b0624ef4c65c",
+  "test_decision_sha256": "c66c6efeb8b34e81bf145c0eb58b940d4d2d937fb7743c99ea1a222e5744e3a1",
+  "checks": {
+    "manifest_sha256": true,
+    "split_sha256": true,
+    "freeze": true,
+    "preflight": true,
+    "preflight_sha256": true,
+    "lineage_evidence": true,
+    "selection": true,
+    "test_decision": true,
+    "paired_items": true,
+    "five_measured_families": true,
+    "six_packages": true,
+    "test_one_family": true,
+    "build_guards_passed": true,
+    "build_guard_phases": true,
+    "duels": true,
+    "workspace_boundaries": true,
+    "formal_stage_manifest_hash": true,
+    "experience_ledger": true,
+    "test_after_selection": true,
+    "exact_test_workloads": true
+  },
+  "negative_controls": [
+    {
+      "name": "freeze without preflight",
+      "rejected": true,
+      "detail": "check_freeze reports the missing preflight"
+    },
+    {
+      "name": "freeze with a failed preflight",
+      "rejected": true,
+      "detail": "check_freeze reports the non-passing preflight"
+    },
+    {
+      "name": "selection lineage-id swap",
+      "rejected": true,
+      "detail": "check_selection_lineage rejects the swapped lineage id"
+    },
+    {
+      "name": "selection run-id swap",
+      "rejected": true,
+      "detail": "check_selection_lineage rejects the swapped run id"
+    },
+    {
+      "name": "test workload in a validation stage",
+      "rejected": true,
+      "detail": "check_stage rejects a test workload under the validation role"
+    },
+    {
+      "name": "test stage without selection",
+      "rejected": true,
+      "detail": "check_stage requires a selection for a test stage"
+    },
+    {
+      "name": "duel pair mismatch",
+      "rejected": true,
+      "detail": "check_duel_pair rejects a different candidate run"
+    },
+    {
+      "name": "test-package duel",
+      "rejected": true,
+      "detail": "check_duel_pair rejects a duel for the test package"
+    },
+    {
+      "name": "lineage evidence without a build guard",
+      "rejected": true,
+      "detail": "check_lineage_evidence reports the missing guard"
+    },
+    {
+      "name": "lineage evidence with a failed build guard",
+      "rejected": true,
+      "detail": "check_lineage_evidence reports the failed guard"
+    },
+    {
+      "name": "preflight passed is true",
+      "rejected": true,
+      "detail": "the recorded preflight passed"
+    }
+  ],
+  "passed": true
+}

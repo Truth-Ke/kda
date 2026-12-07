@@ -1,0 +1,96 @@
+{
+  "timestamp": "2026-12-05T19:36:03Z",
+  "devices": [
+    {
+      "index": "0",
+      "model": "MXC500",
+      "pci_bus_id": "0000:08:00.0",
+      "xcore_mhz": 428,
+      "xcore_state": "idle",
+      "mc_mhz": 1800,
+      "vpue_mhz": 535,
+      "vpud_mhz": 525
+    },
+    {
+      "index": "1",
+      "model": "MXC500",
+      "pci_bus_id": "0000:09:00.0",
+      "xcore_mhz": 1125,
+      "xcore_state": "boost",
+      "mc_mhz": 1800,
+      "vpue_mhz": 535,
+      "vpud_mhz": 525
+    },
+    {
+      "index": "2",
+      "model": "MXC500",
+      "pci_bus_id": "0000:0e:00.0",
+      "xcore_mhz": 428,
+      "xcore_state": "idle",
+      "mc_mhz": 1800,
+      "vpue_mhz": 535,
+      "vpud_mhz": 525
+    },
+    {
+      "index": "3",
+      "model": "MXC500",
+      "pci_bus_id": "0000:11:00.0",
+      "xcore_mhz": 428,
+      "xcore_state": "idle",
+      "mc_mhz": 1800,
+      "vpue_mhz": 535,
+      "vpud_mhz": 525
+    },
+    {
+      "index": "4",
+      "model": "MXC500",
+      "pci_bus_id": "0000:32:00.0",
+      "xcore_mhz": 428,
+      "xcore_state": "idle",
+      "mc_mhz": 1800,
+      "vpue_mhz": 535,
+      "vpud_mhz": 525
+    },
+    {
+      "index": "5",
+      "model": "MXC500",
+      "pci_bus_id": "0000:38:00.0",
+      "xcore_mhz": 428,
+      "xcore_state": "idle",
+      "mc_mhz": 1800,
+      "vpue_mhz": 535,
+      "vpud_mhz": 525
+    },
+    {
+      "index": "6",
+      "model": "MXC500",
+      "pci_bus_id": "0000:3b:00.0",
+      "xcore_mhz": 428,
+      "xcore_state": "idle",
+      "mc_mhz": 1800,
+      "vpue_mhz": 535,
+      "vpud_mhz": 525
+    },
+    {
+      "index": "7",
+      "model": "MXC500",
+      "pci_bus_id": "0000:3c:00.0",
+      "xcore_mhz": 428,
+      "xcore_state": "idle",
+      "mc_mhz": 1800,
+      "vpue_mhz": 535,
+      "vpud_mhz": 525
+    }
+  ],
+  "selected_device": {
+    "index": "1",
+    "model": "MXC500",
+    "pci_bus_id": "0000:09:00.0",
+    "xcore_mhz": 1125,
+    "xcore_state": "boost",
+    "mc_mhz": 1800,
+    "vpue_mhz": 535,
+    "vpud_mhz": 525,
+    "visibility": "CUDA_VISIBLE_DEVICES=1"
+  }
+}

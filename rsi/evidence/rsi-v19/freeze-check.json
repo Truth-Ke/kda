@@ -1,0 +1,8 @@
+{
+  "campaign": "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/campaign-v19/campaign.yaml",
+  "campaign_id": "rsi-v19-continuous",
+  "manifest_sha256": "94f768f5f9205cb9a1ebf75c4bcc478f8a1e7a8683be494deb940787c6e146e5",
+  "freeze": "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/campaign-v19/campaign-freeze.json",
+  "passed": true,
+  "problems": []
+}

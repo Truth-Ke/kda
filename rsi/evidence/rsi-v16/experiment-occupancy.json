@@ -1,0 +1,56 @@
+{
+  "criteria": {
+    "high_speedup_at_b8": 1.03,
+    "low_speedup_at_b32": 0.97,
+    "trend": "non-increasing within 2%"
+  },
+  "workloads": {
+    "occ_b4": {
+      "baseline_median_ms": 0.0248425,
+      "candidate_median_ms": 0.010516999999999999,
+      "speedup": 2.36212798326519,
+      "aa_arm_median_pct": 0.18641113227131356,
+      "total": 131072,
+      "raw": "runs/run_dev_exp1/experiments/occupancy_split8.json",
+      "batch": 4
+    },
+    "occ_b8": {
+      "baseline_median_ms": 0.014700999999999999,
+      "candidate_median_ms": 0.009313249999999999,
+      "speedup": 1.5785037446648593,
+      "aa_arm_median_pct": 0.46839997284638946,
+      "total": 131072,
+      "raw": "runs/run_dev_exp1/experiments/occupancy_split8.json",
+      "batch": 8
+    },
+    "occ_b16": {
+      "baseline_median_ms": 0.00976425,
+      "candidate_median_ms": 0.00960075,
+      "speedup": 1.017029919537536,
+      "aa_arm_median_pct": 0.29597499521593074,
+      "total": 131072,
+      "raw": "runs/run_dev_exp1/experiments/occupancy_split8.json",
+      "batch": 16
+    },
+    "occ_b32": {
+      "baseline_median_ms": 0.008095999999999999,
+      "candidate_median_ms": 0.00911975,
+      "speedup": 0.8877436333232819,
+      "aa_arm_median_pct": 1.0050407617151036,
+      "total": 131072,
+      "raw": "runs/run_dev_exp1/experiments/occupancy_split8.json",
+      "batch": 32
+    },
+    "occ_b64": {
+      "baseline_median_ms": 0.00842675,
+      "candidate_median_ms": 0.00917825,
+      "speedup": 0.9181216462833328,
+      "aa_arm_median_pct": 1.103896103896107,
+      "total": 131072,
+      "raw": "runs/run_dev_exp1/experiments/occupancy_split8.json",
+      "batch": 64
+    }
+  },
+  "outcome": "refuted",
+  "observed": "speedup B=8 1.579x, B=32 0.888x, decreasing=False"
+}

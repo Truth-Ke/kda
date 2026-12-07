@@ -1,0 +1,28 @@
+{
+  "allowlist": [
+    "src/",
+    "scripts/build.sh",
+    "scripts/diagnose.sh",
+    "runs/",
+    "docs/",
+    "candidates.jsonl",
+    "benchmark.csv",
+    "STATUS.md",
+    "KDA_ISSUES.md",
+    "build/"
+  ],
+  "evaluator_files": {
+    "bench/correctness.py": "b90991d78f1a2404cbd5233f1fbd7ebddc030b5934ee033b2bac53476db9b96a",
+    "bench/duel_runner.py": "2b5c2a71bd9d4fdbe65e82620a73c2360e7252768af6064b142c8bf4c64ac5a6",
+    "bench/merge_benchmark.py": "24d857430b166ae2200ec7488a231252424b0fa3403381e38f9692d1626bd5ba",
+    "bench/runner.py": "4e0ca910ceb4e148c03e2891136b5371e686b5e12ef6c14817be9789247e8919",
+    "eval/benchmark.sh": "8de63f21952bc7554d3bf4314aa37df0e1cb96820044583a83cf0ccdb999e7c4",
+    "eval/duel.sh": "da7266c49422162898eaa673e417c3f85173e22e40c912b77de0df204d0aa242",
+    "eval/make_duel.py": "177eeeb4e021c1462d09c98b73b6c979f007065b511dd26d4bc1ec6c0e01830b",
+    "eval/validate.sh": "a1adeb6362e08a842b152c56d3180d702eeca7f8f9465757f44b10eee8f6aab8",
+    "reference.py": "d24a82ea9e3f57297384014f2c9d85806c91981a9d9f5f531b43483fca0cddfd"
+  },
+  "package_id": "mcoplib-moe-gate-v14",
+  "task_yaml": "task.yaml",
+  "task_yaml_sha256": "d158583a6ef8bca255c29ce02c66e560b513e6bc64c05e3cdf5b96163034e302"
+}

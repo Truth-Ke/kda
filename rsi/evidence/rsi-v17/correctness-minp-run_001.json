@@ -1,0 +1,291 @@
+{
+  "run_id": "run_001",
+  "candidate_id": "candidate_001",
+  "arm": "split",
+  "tolerance_basis": "exact pass-through bits and exact -inf masking; the mask boundary is accepted within 1e-4 of the float32 threshold (the pinned workload contract)",
+  "tolerances": {
+    "atol": 0.0,
+    "rtol": 0.0,
+    "boundary": 0.0001
+  },
+  "source_sha256": "ce0b0a2134fb831e839ac4802711dceef7f752397f8c29e051be724408da97c1",
+  "binary_sha256": "a9aed8f099f9e996ca4f548a2f614c62f35415e363babf027bbe871fc273da8c",
+  "pass": true,
+  "workloads": [
+    {
+      "name": "main",
+      "batch": 64,
+      "vocab": 131072,
+      "dtype": 0,
+      "mode": 0,
+      "elements": 8388608,
+      "exact_mismatches": 0,
+      "mismatches": 0,
+      "near_boundary": 592,
+      "repeat_equal": true,
+      "inputs_unchanged": true,
+      "pass": true,
+      "problems": []
+    },
+    {
+      "name": "bf16",
+      "batch": 16,
+      "vocab": 65536,
+      "dtype": 1,
+      "mode": 0,
+      "elements": 1048576,
+      "exact_mismatches": 0,
+      "mismatches": 0,
+      "near_boundary": 126,
+      "repeat_equal": true,
+      "inputs_unchanged": true,
+      "pass": true,
+      "problems": []
+    },
+    {
+      "name": "small",
+      "batch": 256,
+      "vocab": 1024,
+      "dtype": 2,
+      "mode": 0,
+      "elements": 262144,
+      "exact_mismatches": 0,
+      "mismatches": 0,
+      "near_boundary": 1,
+      "repeat_equal": true,
+      "inputs_unchanged": true,
+      "pass": true,
+      "problems": []
+    },
+    {
+      "name": "large_batch",
+      "batch": 512,
+      "vocab": 32768,
+      "dtype": 0,
+      "mode": 0,
+      "elements": 16777216,
+      "exact_mismatches": 0,
+      "mismatches": 0,
+      "near_boundary": 457,
+      "repeat_equal": true,
+      "inputs_unchanged": true,
+      "pass": true,
+      "problems": []
+    },
+    {
+      "name": "fp32",
+      "batch": 32,
+      "vocab": 131072,
+      "dtype": 2,
+      "mode": 0,
+      "elements": 4194304,
+      "exact_mismatches": 0,
+      "mismatches": 0,
+      "near_boundary": 61,
+      "repeat_equal": true,
+      "inputs_unchanged": true,
+      "pass": true,
+      "problems": []
+    },
+    {
+      "name": "edge_minp0",
+      "batch": 3,
+      "vocab": 257,
+      "dtype": 0,
+      "mode": 1,
+      "elements": 771,
+      "exact_mismatches": 0,
+      "mismatches": 0,
+      "near_boundary": 0,
+      "repeat_equal": true,
+      "inputs_unchanged": true,
+      "pass": true,
+      "problems": []
+    },
+    {
+      "name": "edge_minp1",
+      "batch": 2,
+      "vocab": 1000,
+      "dtype": 1,
+      "mode": 2,
+      "elements": 2000,
+      "exact_mismatches": 0,
+      "mismatches": 0,
+      "near_boundary": 3,
+      "repeat_equal": true,
+      "inputs_unchanged": true,
+      "pass": true,
+      "problems": []
+    },
+    {
+      "name": "edge_nan",
+      "batch": 4,
+      "vocab": 1024,
+      "dtype": 0,
+      "mode": 3,
+      "elements": 4096,
+      "exact_mismatches": 0,
+      "mismatches": 0,
+      "near_boundary": 0,
+      "repeat_equal": true,
+      "inputs_unchanged": true,
+      "pass": true,
+      "problems": []
+    },
+    {
+      "name": "edge_tail",
+      "batch": 5,
+      "vocab": 77,
+      "dtype": 1,
+      "mode": 4,
+      "elements": 385,
+      "exact_mismatches": 0,
+      "mismatches": 0,
+      "near_boundary": 1,
+      "repeat_equal": true,
+      "inputs_unchanged": true,
+      "pass": true,
+      "problems": []
+    }
+  ],
+  "baseline_workloads": [
+    {
+      "name": "main",
+      "batch": 64,
+      "vocab": 131072,
+      "dtype": 0,
+      "mode": 0,
+      "elements": 8388608,
+      "exact_mismatches": 0,
+      "mismatches": 0,
+      "near_boundary": 592,
+      "repeat_equal": true,
+      "inputs_unchanged": true,
+      "pass": true,
+      "problems": []
+    },
+    {
+      "name": "bf16",
+      "batch": 16,
+      "vocab": 65536,
+      "dtype": 1,
+      "mode": 0,
+      "elements": 1048576,
+      "exact_mismatches": 0,
+      "mismatches": 0,
+      "near_boundary": 126,
+      "repeat_equal": true,
+      "inputs_unchanged": true,
+      "pass": true,
+      "problems": []
+    },
+    {
+      "name": "small",
+      "batch": 256,
+      "vocab": 1024,
+      "dtype": 2,
+      "mode": 0,
+      "elements": 262144,
+      "exact_mismatches": 0,
+      "mismatches": 0,
+      "near_boundary": 1,
+      "repeat_equal": true,
+      "inputs_unchanged": true,
+      "pass": true,
+      "problems": []
+    },
+    {
+      "name": "large_batch",
+      "batch": 512,
+      "vocab": 32768,
+      "dtype": 0,
+      "mode": 0,
+      "elements": 16777216,
+      "exact_mismatches": 0,
+      "mismatches": 0,
+      "near_boundary": 457,
+      "repeat_equal": true,
+      "inputs_unchanged": true,
+      "pass": true,
+      "problems": []
+    },
+    {
+      "name": "fp32",
+      "batch": 32,
+      "vocab": 131072,
+      "dtype": 2,
+      "mode": 0,
+      "elements": 4194304,
+      "exact_mismatches": 0,
+      "mismatches": 0,
+      "near_boundary": 61,
+      "repeat_equal": true,
+      "inputs_unchanged": true,
+      "pass": true,
+      "problems": []
+    }
+  ],
+  "negatives": [
+    {
+      "negative": "wrong threshold sign (max - log(min_p))",
+      "differs": 904337,
+      "pass": true
+    },
+    {
+      "negative": "row minimum instead of row maximum",
+      "differs": 7484196,
+      "pass": true
+    },
+    {
+      "negative": "min_p[0] broadcast to every row",
+      "differs": 900236,
+      "pass": true
+    },
+    {
+      "negative": "truncated row count (first V/2 masked)",
+      "differs": 3742306,
+      "pass": true
+    },
+    {
+      "negative": "NaN dropped (nanmax instead of max)",
+      "differs": 977,
+      "pass": true
+    },
+    {
+      "negative": "batch=0 shape guard",
+      "exit_code": 6,
+      "pass": true
+    },
+    {
+      "negative": "vocab=0 shape guard",
+      "exit_code": 6,
+      "pass": true
+    }
+  ],
+  "invariants": [
+    {
+      "name": "inputs unchanged",
+      "pass": true
+    },
+    {
+      "name": "repeat calls bit-equal",
+      "pass": true
+    }
+  ],
+  "reference_self_check": {
+    "pass": true,
+    "problems": [],
+    "what": "hand-computed min_p=1 row in the independent reference"
+  },
+  "device": {
+    "index": "1",
+    "model": "MXC500",
+    "pci_bus_id": "0000:09:00.0",
+    "uuid": "GPU-9b13893a-3fb2-9c9f-35ed-131ef9c64419",
+    "visibility": "CUDA_VISIBLE_DEVICES=1",
+    "visibility_vars": {
+      "CUDA_VISIBLE_DEVICES": "1",
+      "MACA_VISIBLE_DEVICES": "1"
+    }
+  }
+}

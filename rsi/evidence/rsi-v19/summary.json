@@ -1,0 +1,121 @@
+{
+  "campaign_id": "rsi-v19-continuous",
+  "files": {
+    "campaign.yaml": {
+      "source": "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/campaign-v19/campaign.yaml",
+      "copy": "/tmp/kda-v19/docs/evidence/rsi-v19/campaign.yaml",
+      "sha256": "94f768f5f9205cb9a1ebf75c4bcc478f8a1e7a8683be494deb940787c6e146e5"
+    },
+    "campaign-freeze.json": {
+      "source": "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/campaign-v19/campaign-freeze.json",
+      "copy": "/tmp/kda-v19/docs/evidence/rsi-v19/campaign-freeze.json",
+      "sha256": "33698d16f88573d7ed48e20782518089a39acc91a5f0194eed5c4224c6f040de"
+    },
+    "campaign-preflight.json": {
+      "source": "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/campaign-v19/campaign-preflight.json",
+      "copy": "/tmp/kda-v19/docs/evidence/rsi-v19/campaign-preflight.json",
+      "sha256": "c0fa5f431342b42d020a5fafe280b25e70a75b4eeddc70056a9c98d4626b67c1"
+    },
+    "preflight-inputs.json": {
+      "source": "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/campaign-v19/preflight-inputs.json",
+      "copy": "/tmp/kda-v19/docs/evidence/rsi-v19/preflight-inputs.json",
+      "sha256": "f9283d654fa47cbd52fcd7f9dc51184d4aad08ea7340120e0d1f1d56efd75881"
+    },
+    "lineage-inputs.json": {
+      "source": "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/campaign-v19/lineage-inputs.json",
+      "copy": "/tmp/kda-v19/docs/evidence/rsi-v19/lineage-inputs.json",
+      "sha256": "ba9f5728c09653cf3a395de32012f977fe46310d409b0ca999c8cdc12be24d6d"
+    },
+    "campaign-lineage.json": {
+      "source": "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/campaign-v19/campaign-lineage.json",
+      "copy": "/tmp/kda-v19/docs/evidence/rsi-v19/campaign-lineage.json",
+      "sha256": "3a04ba8530691885c22b2db1c41d8af43052321c2e5d111be49fd11be014c5a6"
+    },
+    "freeze-check.json": {
+      "source": "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/campaign-v19/freeze-check.json",
+      "copy": "/tmp/kda-v19/docs/evidence/rsi-v19/freeze-check.json",
+      "sha256": "f2622f522bcb28e106a6fbec9036760495ebc10efc262f2f7e69f34b0594ba78"
+    },
+    "experiments.jsonl": {
+      "source": "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/campaign-v19/experiments.jsonl",
+      "copy": "/tmp/kda-v19/docs/evidence/rsi-v19/experiments.jsonl",
+      "sha256": "24d69d12cbf76100c4bd63648022e5c119e2c456e241813048e01d1bf84d5c24"
+    },
+    "experiments_check.json": {
+      "source": "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/campaign-v19/experiments_check.json",
+      "copy": "/tmp/kda-v19/docs/evidence/rsi-v19/experiments_check.json",
+      "sha256": "569217d89fd54991a6c7b81333e5d66c95fc07152672d1af867afd2b7c039c3c"
+    },
+    "selection.json": {
+      "source": "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/campaign-v19/selection.json",
+      "copy": "/tmp/kda-v19/docs/evidence/rsi-v19/selection.json",
+      "sha256": "d4a64a106787104cb66bfe12e5ad3cd7fc58f0a29ff8648240e4b0624ef4c65c"
+    },
+    "decisions.jsonl": {
+      "source": "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/campaign-v19/decisions.jsonl",
+      "copy": "/tmp/kda-v19/docs/evidence/rsi-v19/decisions.jsonl",
+      "sha256": "3fa5937cb032df476baa29f373c6c3d6d01e237362a4fdeff602be8d3b97c91f"
+    },
+    "test-decision.json": {
+      "source": "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/campaign-v19/test-decision.json",
+      "copy": "/tmp/kda-v19/docs/evidence/rsi-v19/test-decision.json",
+      "sha256": "c66c6efeb8b34e81bf145c0eb58b940d4d2d937fb7743c99ea1a222e5744e3a1"
+    },
+    "verification.json": {
+      "source": "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/campaign-v19/verification.json",
+      "copy": "/tmp/kda-v19/docs/evidence/rsi-v19/verification.json",
+      "sha256": "c4ef78f715a35cc1dd35250da4a29abc9e86d43951735fc152f7d2dbdcd61b29"
+    },
+    "query-regression.jsonl": {
+      "source": "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/campaign-v19/query-regression.jsonl",
+      "copy": "/tmp/kda-v19/docs/evidence/rsi-v19/query-regression.jsonl",
+      "sha256": "e79e9e3f44603bca8921fed97f943689cdaa32349253876dc62b555bb377cfa7"
+    },
+    "wiki_candidates.jsonl": {
+      "source": "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/campaign-v19/wiki_candidates.jsonl",
+      "copy": "/tmp/kda-v19/docs/evidence/rsi-v19/wiki_candidates.jsonl",
+      "sha256": "fa3eab47615b12c04c1c474dc7bd2ada4e4254bd8c5964bde99824cc89124847"
+    },
+    "WIKI_ISSUES.md": {
+      "source": "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/campaign-v19/WIKI_ISSUES.md",
+      "copy": "/tmp/kda-v19/docs/evidence/rsi-v19/WIKI_ISSUES.md",
+      "sha256": "a85a994b7b6dfda78f5ee02547449f200615eedac387ebc435773a4e5687e807"
+    },
+    "token-usage.json": {
+      "source": "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/campaign-v19/token-usage.json",
+      "copy": "/tmp/kda-v19/docs/evidence/rsi-v19/token-usage.json",
+      "sha256": "0bb39f00939bc444b2751f2f38b7f83ec550ceb4d4d30ef4181e2c2389e4b5ca"
+    },
+    "issues.jsonl": {
+      "source": "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/campaign-v19/issues.jsonl",
+      "copy": "/tmp/kda-v19/docs/evidence/rsi-v19/issues.jsonl",
+      "sha256": "3ff04b31e2e03932b996605cf5728d3567d9f6b1b3863ddf0ba8a79730f70897"
+    },
+    "experience.jsonl": {
+      "source": "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/campaign-v19/experience.jsonl",
+      "copy": "/tmp/kda-v19/docs/evidence/rsi-v19/experience.jsonl",
+      "sha256": "3a185f6a32864a25fd7fda0c28719d82ea3279ee07fb49941280069d03adc1c5"
+    },
+    "stage-log.jsonl": {
+      "source": "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/campaign-v19/ledgers",
+      "copy": "/tmp/kda-v19/docs/evidence/rsi-v19/stage-log.jsonl",
+      "sha256": "9de1723ffb91c7ed26a1aaad2f32ac891ee12dc902997f54c79924ac8bf18322"
+    }
+  },
+  "manifest_sha256": "94f768f5f9205cb9a1ebf75c4bcc478f8a1e7a8683be494deb940787c6e146e5",
+  "freeze_sha256": "33698d16f88573d7ed48e20782518089a39acc91a5f0194eed5c4224c6f040de",
+  "preflight_sha256": "c0fa5f431342b42d020a5fafe280b25e70a75b4eeddc70056a9c98d4626b67c1",
+  "lineage_sha256": "3a04ba8530691885c22b2db1c41d8af43052321c2e5d111be49fd11be014c5a6",
+  "selection_sha256": "d4a64a106787104cb66bfe12e5ad3cd7fc58f0a29ff8648240e4b0624ef4c65c",
+  "test_decision_sha256": "c66c6efeb8b34e81bf145c0eb58b940d4d2d937fb7743c99ea1a222e5744e3a1",
+  "verification_passed": true,
+  "unit_tests": 283,
+  "workspaces": {
+    "mctlass-dense-gemm": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v19/mctlass-dense-gemm",
+    "mcoplib-moe-gate": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v19/mcoplib-moe-gate",
+    "mcflashinfer-block-sparse-offsets": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v19/mcflashinfer-block-sparse-offsets",
+    "tileops-min-p-mask": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v19/tileops-min-p-mask",
+    "flashattn-layer-norm": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v19/flashattn-layer-norm",
+    "vllm-silu-and-mul": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v19/vllm-silu-and-mul"
+  }
+}

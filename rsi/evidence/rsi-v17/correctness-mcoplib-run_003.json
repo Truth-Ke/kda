@@ -1,0 +1,434 @@
+{
+  "run_id": "run_003",
+  "candidate_id": "candidate_002",
+  "tolerance_basis": "mcoplib template tests compare sorted weights at atol=rtol=1e-3 and sorted indices exactly; freeze before candidate timing.",
+  "tolerances": {
+    "atol": 0.001,
+    "rtol": 0.001
+  },
+  "source_sha256": "58c9689285dd9cd0346ecb4777e8578d10871769ba907370bd4569567df409f0",
+  "binary_sha256": "40751ee70ccdb4e9d6c0d8cf2a75205c43daf3fc74cf03eecdddcd7a3936bb9d",
+  "pass": true,
+  "workloads": [
+    {
+      "name": "main",
+      "tokens": 4096,
+      "experts": 256,
+      "topk": 8,
+      "num_expert_group": 8,
+      "topk_group": 4,
+      "dtype": "bfloat16",
+      "scale": 1.0,
+      "pass": true,
+      "max_abs": 0.0009765625,
+      "max_rel": 0.009049774147570133,
+      "rmse": 0.0003835051611531526,
+      "cosine": 0.9999953508377075,
+      "normalized_margin": 0.8814455270767212,
+      "non_finite": 0,
+      "indices_exact": true,
+      "inputs_unchanged": true,
+      "repeat_sorted_equal": true,
+      "baseline_workloads": [
+        {
+          "name": "main",
+          "pass": true,
+          "max_abs": 0.0009765625,
+          "max_rel": 0.009009009227156639,
+          "rmse": 0.0003855203976854682,
+          "cosine": 0.9999953508377075,
+          "normalized_margin": 0.8810572028160095,
+          "non_finite": 0,
+          "indices_exact": true,
+          "baseline_pass": true
+        }
+      ]
+    },
+    {
+      "name": "guard_e256_fp16",
+      "tokens": 16,
+      "experts": 256,
+      "topk": 8,
+      "num_expert_group": 8,
+      "topk_group": 4,
+      "dtype": "float16",
+      "scale": 1.5,
+      "pass": true,
+      "max_abs": 0.000244140625,
+      "max_rel": 0.0012642225483432412,
+      "rmse": 7.988125435076654e-05,
+      "cosine": 0.9999998807907104,
+      "normalized_margin": 0.2046245038509369,
+      "non_finite": 0,
+      "indices_exact": true,
+      "inputs_unchanged": true,
+      "repeat_sorted_equal": true,
+      "baseline_workloads": [
+        {
+          "name": "guard_e256_fp16",
+          "pass": true,
+          "max_abs": 0.000244140625,
+          "max_rel": 0.001251564477570355,
+          "rmse": 7.044290396152064e-05,
+          "cosine": 0.9999998807907104,
+          "normalized_margin": 0.20429007709026337,
+          "non_finite": 0,
+          "indices_exact": true,
+          "baseline_pass": true
+        }
+      ]
+    },
+    {
+      "name": "guard_e320",
+      "tokens": 16,
+      "experts": 320,
+      "topk": 8,
+      "num_expert_group": 1,
+      "topk_group": 1,
+      "dtype": "bfloat16",
+      "scale": 1.0,
+      "pass": true,
+      "max_abs": 0.0009765625,
+      "max_rel": 0.008097166195511818,
+      "rmse": 0.00037376247928477824,
+      "cosine": 0.9999955892562866,
+      "normalized_margin": 0.8714596629142761,
+      "non_finite": 0,
+      "indices_exact": true,
+      "inputs_unchanged": true,
+      "repeat_sorted_equal": true,
+      "baseline_workloads": [
+        {
+          "name": "guard_e320",
+          "pass": true,
+          "max_abs": 0.0009765625,
+          "max_rel": 0.008097166195511818,
+          "rmse": 0.00037376247928477824,
+          "cosine": 0.9999955892562866,
+          "normalized_margin": 0.8714596629142761,
+          "non_finite": 0,
+          "indices_exact": true,
+          "baseline_pass": true
+        }
+      ]
+    },
+    {
+      "name": "guard_e384",
+      "tokens": 16,
+      "experts": 384,
+      "topk": 8,
+      "num_expert_group": 1,
+      "topk_group": 1,
+      "dtype": "float16",
+      "scale": 5.5,
+      "pass": true,
+      "max_abs": 0.00091552734375,
+      "max_rel": 0.0012860082788392901,
+      "rmse": 0.00028169414144940674,
+      "cosine": 0.9999998807907104,
+      "normalized_margin": 0.5347974896430969,
+      "non_finite": 0,
+      "indices_exact": true,
+      "inputs_unchanged": true,
+      "repeat_sorted_equal": true,
+      "baseline_workloads": [
+        {
+          "name": "guard_e384",
+          "pass": true,
+          "max_abs": 0.00091552734375,
+          "max_rel": 0.0012860082788392901,
+          "rmse": 0.00028169414144940674,
+          "cosine": 0.9999998807907104,
+          "normalized_margin": 0.5347974896430969,
+          "non_finite": 0,
+          "indices_exact": true,
+          "baseline_pass": true
+        }
+      ]
+    },
+    {
+      "name": "guard_e448",
+      "tokens": 16,
+      "experts": 448,
+      "topk": 8,
+      "num_expert_group": 1,
+      "topk_group": 1,
+      "dtype": "float32",
+      "scale": 10.5,
+      "pass": true,
+      "max_abs": 2.384185791015625e-07,
+      "max_rel": 1.8344756824717479e-07,
+      "rmse": 8.093402215081369e-08,
+      "cosine": 1.0,
+      "normalized_margin": 0.00010367578943260014,
+      "non_finite": 0,
+      "indices_exact": true,
+      "inputs_unchanged": true,
+      "repeat_sorted_equal": true,
+      "baseline_workloads": [
+        {
+          "name": "guard_e448",
+          "pass": true,
+          "max_abs": 2.384185791015625e-07,
+          "max_rel": 1.8344756824717479e-07,
+          "rmse": 8.093402215081369e-08,
+          "cosine": 1.0,
+          "normalized_margin": 0.00010367578943260014,
+          "non_finite": 0,
+          "indices_exact": true,
+          "baseline_pass": true
+        }
+      ]
+    },
+    {
+      "name": "edge_tokens_1",
+      "tokens": 1,
+      "experts": 256,
+      "topk": 8,
+      "num_expert_group": 8,
+      "topk_group": 4,
+      "dtype": "bfloat16",
+      "scale": 1.0,
+      "pass": true,
+      "max_abs": 0.0,
+      "max_rel": 0.0,
+      "rmse": 0.0,
+      "cosine": 1.0000001192092896,
+      "normalized_margin": 0.0,
+      "non_finite": 0,
+      "indices_exact": true,
+      "inputs_unchanged": true,
+      "repeat_sorted_equal": true,
+      "baseline_workloads": [
+        {
+          "name": "edge_tokens_1",
+          "pass": true,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "rmse": 0.0,
+          "cosine": 1.0000001192092896,
+          "normalized_margin": 0.0,
+          "non_finite": 0,
+          "indices_exact": true,
+          "baseline_pass": true
+        }
+      ]
+    },
+    {
+      "name": "edge_tokens_7",
+      "tokens": 7,
+      "experts": 256,
+      "topk": 8,
+      "num_expert_group": 8,
+      "topk_group": 4,
+      "dtype": "bfloat16",
+      "scale": 1.0,
+      "pass": true,
+      "max_abs": 0.0,
+      "max_rel": 0.0,
+      "rmse": 0.0,
+      "cosine": 1.0,
+      "normalized_margin": 0.0,
+      "non_finite": 0,
+      "indices_exact": true,
+      "inputs_unchanged": true,
+      "repeat_sorted_equal": true,
+      "baseline_workloads": [
+        {
+          "name": "edge_tokens_7",
+          "pass": true,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "rmse": 0.0,
+          "cosine": 1.0,
+          "normalized_margin": 0.0,
+          "non_finite": 0,
+          "indices_exact": true,
+          "baseline_pass": true
+        }
+      ]
+    },
+    {
+      "name": "edge_tokens_1023",
+      "tokens": 1023,
+      "experts": 256,
+      "topk": 8,
+      "num_expert_group": 8,
+      "topk_group": 4,
+      "dtype": "bfloat16",
+      "scale": 1.0,
+      "pass": true,
+      "max_abs": 0.0009765625,
+      "max_rel": 0.009259259328246117,
+      "rmse": 0.0003833317314274609,
+      "cosine": 0.9999953508377075,
+      "normalized_margin": 0.8833921551704407,
+      "non_finite": 0,
+      "indices_exact": true,
+      "inputs_unchanged": true,
+      "repeat_sorted_equal": true,
+      "baseline_workloads": [
+        {
+          "name": "edge_tokens_1023",
+          "pass": true,
+          "max_abs": 0.0009765625,
+          "max_rel": 0.00913241971284151,
+          "rmse": 0.0003867365012411028,
+          "cosine": 0.9999953508377075,
+          "normalized_margin": 0.8822231292724609,
+          "non_finite": 0,
+          "indices_exact": true,
+          "baseline_pass": true
+        }
+      ]
+    },
+    {
+      "name": "edge_tokens_8192",
+      "tokens": 8192,
+      "experts": 256,
+      "topk": 8,
+      "num_expert_group": 8,
+      "topk_group": 4,
+      "dtype": "bfloat16",
+      "scale": 1.0,
+      "pass": true,
+      "max_abs": 0.0009765625,
+      "max_rel": 0.009302325546741486,
+      "rmse": 0.00038102600956335664,
+      "cosine": 0.9999955892562866,
+      "normalized_margin": 0.8837825655937195,
+      "non_finite": 0,
+      "indices_exact": true,
+      "inputs_unchanged": true,
+      "repeat_sorted_equal": true,
+      "baseline_workloads": [
+        {
+          "name": "edge_tokens_8192",
+          "pass": true,
+          "max_abs": 0.0009765625,
+          "max_rel": 0.009523809887468815,
+          "rmse": 0.00038728571962565184,
+          "cosine": 0.999995231628418,
+          "normalized_margin": 0.8857395648956299,
+          "non_finite": 0,
+          "indices_exact": true,
+          "baseline_pass": true
+        }
+      ]
+    }
+  ],
+  "baseline_workloads_summary": {
+    "all_pass": true,
+    "failures": []
+  },
+  "negatives": [
+    {
+      "name": "bias_omitted",
+      "rejected": true,
+      "evidence": "indices_exact=False, normalized_margin=19.106, max_abs=0.021484"
+    },
+    {
+      "name": "group_mask_ignored",
+      "rejected": true,
+      "evidence": "indices_exact=False, normalized_margin=13.537, max_abs=0.015137"
+    },
+    {
+      "name": "expert_scale_ignored",
+      "rejected": true,
+      "evidence": "normalized_margin=1122.051, max_abs=1.272327"
+    },
+    {
+      "name": "unsupported_topk_7",
+      "rejected": true,
+      "evidence": "RuntimeError: Expected topk = 8, but get topk = 7"
+    },
+    {
+      "name": "int32_gating",
+      "rejected": true,
+      "evidence": "RuntimeError: \"moe_gate fused_topk\" not implemented for 'Int'"
+    }
+  ],
+  "invariants": [
+    {
+      "name": "inputs_unchanged:main",
+      "pass": true
+    },
+    {
+      "name": "repeat_calls_sorted_equal:main",
+      "pass": true
+    },
+    {
+      "name": "inputs_unchanged:guard_e256_fp16",
+      "pass": true
+    },
+    {
+      "name": "repeat_calls_sorted_equal:guard_e256_fp16",
+      "pass": true
+    },
+    {
+      "name": "inputs_unchanged:guard_e320",
+      "pass": true
+    },
+    {
+      "name": "repeat_calls_sorted_equal:guard_e320",
+      "pass": true
+    },
+    {
+      "name": "inputs_unchanged:guard_e384",
+      "pass": true
+    },
+    {
+      "name": "repeat_calls_sorted_equal:guard_e384",
+      "pass": true
+    },
+    {
+      "name": "inputs_unchanged:guard_e448",
+      "pass": true
+    },
+    {
+      "name": "repeat_calls_sorted_equal:guard_e448",
+      "pass": true
+    },
+    {
+      "name": "inputs_unchanged:edge_tokens_1",
+      "pass": true
+    },
+    {
+      "name": "repeat_calls_sorted_equal:edge_tokens_1",
+      "pass": true
+    },
+    {
+      "name": "inputs_unchanged:edge_tokens_7",
+      "pass": true
+    },
+    {
+      "name": "repeat_calls_sorted_equal:edge_tokens_7",
+      "pass": true
+    },
+    {
+      "name": "inputs_unchanged:edge_tokens_1023",
+      "pass": true
+    },
+    {
+      "name": "repeat_calls_sorted_equal:edge_tokens_1023",
+      "pass": true
+    },
+    {
+      "name": "inputs_unchanged:edge_tokens_8192",
+      "pass": true
+    },
+    {
+      "name": "repeat_calls_sorted_equal:edge_tokens_8192",
+      "pass": true
+    }
+  ],
+  "device": {
+    "visibility": "CUDA_VISIBLE_DEVICES=1",
+    "pci_bus_id": "0000:09:00.0",
+    "uuid": "GPU-9b13893a-3fb2-9c9f-35ed-131ef9c64419",
+    "runtime_name": "MetaX C500",
+    "logical_index": 0
+  },
+  "environment": "runs/run_003/environment.json",
+  "module": "moe_gate_candidate_002"
+}

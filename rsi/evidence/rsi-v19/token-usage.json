@@ -1,0 +1,18 @@
+{
+  "campaign_id": "rsi-v19-continuous",
+  "tokens": "not_instrumented",
+  "note": "per-stage agent tokens are not instrumented in this harness; the KDA stage attempts (all and formal) are the recorded cost proxy",
+  "attempts": 92,
+  "stages": {
+    "benchmark": 25,
+    "build": 31,
+    "duel": 10,
+    "validate": 26
+  },
+  "formal_stages": {
+    "benchmark": 25,
+    "build": 29,
+    "duel": 10,
+    "validate": 26
+  }
+}

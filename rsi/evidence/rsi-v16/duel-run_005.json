@@ -1,0 +1,247 @@
+{
+  "run_id": "run_005",
+  "incumbent_run": "run_001",
+  "candidate_run": "run_003",
+  "duel_build_run": "run_003",
+  "unit": "ms",
+  "same_process": true,
+  "same_binary": false,
+  "candidate_id": "candidate_002",
+  "incumbent_id": "candidate_000",
+  "task_package": {
+    "package_id": "mcoplib-moe-gate-v14",
+    "task_yaml_sha256": "d158583a6ef8bca255c29ce02c66e560b513e6bc64c05e3cdf5b96163034e302"
+  },
+  "duel_binary_sha256": "40751ee70ccdb4e9d6c0d8cf2a75205c43daf3fc74cf03eecdddcd7a3936bb9d",
+  "duel_source_sha256": "58c9689285dd9cd0346ecb4777e8578d10871769ba907370bd4569567df409f0",
+  "arms": {
+    "candidate": {
+      "id": "candidate_002",
+      "source_sha256": "58c9689285dd9cd0346ecb4777e8578d10871769ba907370bd4569567df409f0",
+      "binary_sha256": "40751ee70ccdb4e9d6c0d8cf2a75205c43daf3fc74cf03eecdddcd7a3936bb9d",
+      "duel_arm": "candidate",
+      "source_files": [
+        {
+          "path": "scripts/build.sh",
+          "sha256": "c27a2d69cc4e356fa7e3cb5b5c72d67037d58ac0c8bfc22e2e7eee8aebc8c336"
+        },
+        {
+          "path": "src/baseline/fused_moe_gate.cu",
+          "sha256": "fe806c3c0ac1a6a241584bcccb02efb9dfef4d98a6ca11c86e5d054f35db13d6"
+        },
+        {
+          "path": "src/baseline/fused_moe_gate.h",
+          "sha256": "ca3590969cd4be72a81bd6679d157757aaeeb83ce131ee4cd5621734807a2de3"
+        },
+        {
+          "path": "src/baseline/fused_moe_gate_kernel.cuh",
+          "sha256": "2cbd4be35a42853a0c2f7e29f32bb509c4afde00baa755aedc9df495b81929a3"
+        },
+        {
+          "path": "src/candidate_002/fused_moe_gate.cu",
+          "sha256": "fe806c3c0ac1a6a241584bcccb02efb9dfef4d98a6ca11c86e5d054f35db13d6"
+        },
+        {
+          "path": "src/candidate_002/fused_moe_gate.h",
+          "sha256": "ca3590969cd4be72a81bd6679d157757aaeeb83ce131ee4cd5621734807a2de3"
+        },
+        {
+          "path": "src/candidate_002/fused_moe_gate_kernel.cuh",
+          "sha256": "1e6ac2a8bc7837a7e49ed5c21b51e1aa237a6b179d8050dad8cdfda6bf51e875"
+        },
+        {
+          "path": "src/module/module.cpp",
+          "sha256": "3571515d7295e269a593b3b1fb27abdacaf66330d525696a5908eca2ccf299b6"
+        }
+      ],
+      "benchmark_json_sha256": "5887c1df20e007f33213152165ae01a264a26fa9abe45ec0e63bd862e13d3571"
+    },
+    "incumbent": {
+      "id": "candidate_000",
+      "source_sha256": "cb8c5ed43fef37b7d533a2798846d42ce633e41a5768c14a6e7bf696df76fec6",
+      "binary_sha256": "a88c08c71634474a6d68690fe4ab2d1886e73951ede978ec0b390fe1460729e1",
+      "duel_arm": "candidate",
+      "source_files": [
+        {
+          "path": "scripts/build.sh",
+          "sha256": "c27a2d69cc4e356fa7e3cb5b5c72d67037d58ac0c8bfc22e2e7eee8aebc8c336"
+        },
+        {
+          "path": "src/baseline/fused_moe_gate.cu",
+          "sha256": "fe806c3c0ac1a6a241584bcccb02efb9dfef4d98a6ca11c86e5d054f35db13d6"
+        },
+        {
+          "path": "src/baseline/fused_moe_gate.h",
+          "sha256": "ca3590969cd4be72a81bd6679d157757aaeeb83ce131ee4cd5621734807a2de3"
+        },
+        {
+          "path": "src/baseline/fused_moe_gate_kernel.cuh",
+          "sha256": "2cbd4be35a42853a0c2f7e29f32bb509c4afde00baa755aedc9df495b81929a3"
+        },
+        {
+          "path": "src/candidate_000/fused_moe_gate.cu",
+          "sha256": "fe806c3c0ac1a6a241584bcccb02efb9dfef4d98a6ca11c86e5d054f35db13d6"
+        },
+        {
+          "path": "src/candidate_000/fused_moe_gate.h",
+          "sha256": "ca3590969cd4be72a81bd6679d157757aaeeb83ce131ee4cd5621734807a2de3"
+        },
+        {
+          "path": "src/candidate_000/fused_moe_gate_kernel.cuh",
+          "sha256": "2cbd4be35a42853a0c2f7e29f32bb509c4afde00baa755aedc9df495b81929a3"
+        },
+        {
+          "path": "src/module/module.cpp",
+          "sha256": "3571515d7295e269a593b3b1fb27abdacaf66330d525696a5908eca2ccf299b6"
+        }
+      ],
+      "benchmark_json_sha256": "1688479cad5ef1e7a2dba59e1db2c948a90f5dc883561403a9b3e96e672aa0bf"
+    }
+  },
+  "device": {
+    "visibility": "CUDA_VISIBLE_DEVICES=1",
+    "pci_bus_id": "0000:09:00.0"
+  },
+  "clock_before_mhz": 428.0,
+  "clock_after_mhz": 1125.0,
+  "clock_before_state": "idle",
+  "clock_after_state": "boost",
+  "policy": {
+    "lambda": 2.0,
+    "tie_pct": 3.0,
+    "broken_fraction_max": 0.34,
+    "min_official_workloads": 5,
+    "guard_weights": {
+      "main": 1.0,
+      "guard_e256_fp16": 0.5,
+      "guard_e320": 0.5,
+      "guard_e384": 0.5,
+      "guard_e448": 0.5
+    }
+  },
+  "workloads": [
+    {
+      "name": "main",
+      "incumbent_median_ms": 0.12094400078058243,
+      "candidate_median_ms": 0.10896000266075134,
+      "delta_pct": 9.908716465872953,
+      "group_delta_pct": [
+        9.902430907477514,
+        9.915004688491592,
+        9.900104933979513,
+        9.925257020818737,
+        9.924269328793272,
+        9.896799465875786,
+        9.8838953651953,
+        9.90806123173402
+      ],
+      "paired_delta_pct": 9.905246069605766,
+      "winner": "candidate",
+      "aa_measured_pct": 0.007340220878770953,
+      "aa_method": "arm-median-half-split",
+      "aa_threshold_pct": 3.0,
+      "guard_weight": 1.0,
+      "official": true
+    },
+    {
+      "name": "guard_e256_fp16",
+      "incumbent_median_ms": 0.008259999565780163,
+      "candidate_median_ms": 0.007392500061541796,
+      "delta_pct": 10.502415857650607,
+      "group_delta_pct": [
+        10.500834230506907,
+        10.489194414162192,
+        10.510861540778864,
+        10.495733509950709,
+        10.522014696098546,
+        10.520574393791843,
+        10.502102966431911,
+        10.499073469152366
+      ],
+      "paired_delta_pct": 10.501468598469408,
+      "winner": "candidate",
+      "aa_measured_pct": 0.006763777610263588,
+      "aa_method": "arm-median-half-split",
+      "aa_threshold_pct": 3.0,
+      "guard_weight": 0.5,
+      "official": true
+    },
+    {
+      "name": "guard_e320",
+      "incumbent_median_ms": 0.0102530000731349,
+      "candidate_median_ms": 0.01016599964350462,
+      "delta_pct": 0.8485363211713972,
+      "group_delta_pct": [
+        0.8582455040195786,
+        0.8436951391728855,
+        0.8630764607761647,
+        0.8777940017667243,
+        0.8728355992275854,
+        0.824312688531836,
+        0.8437819626854124,
+        0.8484949333364337
+      ],
+      "paired_delta_pct": 0.8533702186780061,
+      "winner": "tie",
+      "aa_measured_pct": 0.007314776782463284,
+      "aa_method": "arm-median-half-split",
+      "aa_threshold_pct": 3.0,
+      "guard_weight": 0.5,
+      "official": true
+    },
+    {
+      "name": "guard_e384",
+      "incumbent_median_ms": 0.009525500237941742,
+      "candidate_median_ms": 0.009466500021517277,
+      "delta_pct": 0.6193923148461742,
+      "group_delta_pct": [
+        0.5825427596043601,
+        0.6323141222945732,
+        0.6690977678315494,
+        0.671717425714982,
+        0.6193923148461742,
+        0.6587205733568318,
+        0.6168319211362556,
+        0.6168432269011
+      ],
+      "paired_delta_pct": 0.6258532185703737,
+      "winner": "tie",
+      "aa_measured_pct": 0.028868555040095778,
+      "aa_method": "arm-median-half-split",
+      "aa_threshold_pct": 3.0,
+      "guard_weight": 0.5,
+      "official": true
+    },
+    {
+      "name": "guard_e448",
+      "incumbent_median_ms": 0.010847999714314938,
+      "candidate_median_ms": 0.010614000260829926,
+      "delta_pct": 2.157074664891705,
+      "group_delta_pct": [
+        2.203168608796517,
+        2.1662951707128575,
+        2.1483577834668797,
+        2.1616891176100794,
+        2.1344297053256263,
+        2.220074640499667,
+        2.143256691959955,
+        2.143845327457141
+      ],
+      "paired_delta_pct": 2.1550234505384793,
+      "winner": "tie",
+      "aa_measured_pct": 0.016486458445064134,
+      "aa_method": "arm-median-half-split",
+      "aa_threshold_pct": 3.0,
+      "guard_weight": 0.5,
+      "official": true
+    }
+  ],
+  "summary": {
+    "wins": 2,
+    "regressions": 0,
+    "broken_fraction": 0.0,
+    "weighted_delta_pct": 5.6577012709113,
+    "decision": "candidate"
+  },
+  "valid": true
+}

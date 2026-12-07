@@ -1,0 +1,8 @@
+{
+  "campaign": "campaign-v18/campaign.yaml",
+  "campaign_id": "rsi-v18-continuous",
+  "manifest_sha256": "599d2b03eb8173fe2868c5d020e93e840b582dd52a5ce3d499b7881b671336f0",
+  "freeze": "campaign-v18/campaign-freeze.json",
+  "passed": true,
+  "problems": []
+}

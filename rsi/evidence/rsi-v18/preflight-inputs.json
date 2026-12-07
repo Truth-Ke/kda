@@ -1,0 +1,144 @@
+{
+  "campaign_id": "rsi-v18-continuous",
+  "env": {
+    "KDA": "/tmp/kda-v18"
+  },
+  "packages": [
+    {
+      "package_id": "mctlass-dense-gemm-v14",
+      "env": {
+        "KDA": "/tmp/kda-v18",
+        "CAMPAIGN": "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/campaign-v18/campaign.yaml",
+        "CAMPAIGN_LEDGER": "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/campaign-v18/experience.jsonl",
+        "TASK_PACKAGE": "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/packages/mctlass-dense-gemm-v14",
+        "WORKSPACE_MANIFEST": "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/campaign-v18/mctlass-workspace-manifest.json",
+        "LEDGER": "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/campaign-v18/ledgers/mctlass.jsonl",
+        "RUN_ID": "run_002",
+        "DEVICE": "2",
+        "DUEL_RUN": "run_004",
+        "INCUMBENT_RUN": "run_001",
+        "CANDIDATE_RUN": "run_002",
+        "DUEL_BUILD_RUN": "run_004"
+      },
+      "correctness": {
+        "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v18/mctlass-dense-gemm/runs/run_002/correctness.json",
+        "role": "validation"
+      },
+      "benchmark": {
+        "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v18/mctlass-dense-gemm/runs/run_002/benchmark.json",
+        "role": "validation"
+      },
+      "duel": {
+        "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v18/mctlass-dense-gemm/runs/run_004/duel.json"
+      }
+    },
+    {
+      "package_id": "mcoplib-moe-gate-v14",
+      "env": {
+        "KDA": "/tmp/kda-v18",
+        "CAMPAIGN": "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/campaign-v18/campaign.yaml",
+        "CAMPAIGN_LEDGER": "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/campaign-v18/experience.jsonl",
+        "TASK_PACKAGE": "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/packages/mcoplib-moe-gate-v14",
+        "WORKSPACE_MANIFEST": "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/campaign-v18/mcoplib-workspace-manifest.json",
+        "LEDGER": "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/campaign-v18/ledgers/mcoplib.jsonl",
+        "RUN_ID": "run_003",
+        "DEVICE": "1",
+        "DUEL_RUN": "run_005",
+        "INCUMBENT_RUN": "run_001",
+        "CANDIDATE_RUN": "run_003",
+        "DUEL_BUILD_RUN": "run_003"
+      },
+      "correctness": {
+        "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v18/mcoplib-moe-gate/runs/run_003/correctness.json",
+        "role": "validation"
+      },
+      "benchmark": {
+        "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v18/mcoplib-moe-gate/runs/run_003/benchmark.json",
+        "role": "validation"
+      },
+      "duel": {
+        "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v18/mcoplib-moe-gate/runs/run_005/duel.json"
+      }
+    },
+    {
+      "package_id": "mcflashinfer-block-sparse-offsets-v17",
+      "env": {
+        "KDA": "/tmp/kda-v18",
+        "CAMPAIGN": "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/campaign-v18/campaign.yaml",
+        "CAMPAIGN_LEDGER": "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/campaign-v18/experience.jsonl",
+        "TASK_PACKAGE": "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/packages/mcflashinfer-block-sparse-offsets-v17",
+        "WORKSPACE_MANIFEST": "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/campaign-v18/bsparse-workspace-manifest.json",
+        "LEDGER": "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/campaign-v18/ledgers/bsparse.jsonl",
+        "RUN_ID": "run_002",
+        "DEVICE": "1",
+        "DUEL_RUN": "run_003",
+        "INCUMBENT_RUN": "run_001",
+        "CANDIDATE_RUN": "run_002",
+        "DUEL_BUILD_RUN": "run_002"
+      },
+      "correctness": {
+        "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v18/mcflashinfer-block-sparse-offsets/runs/run_002/correctness.json",
+        "role": "validation"
+      },
+      "benchmark": {
+        "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v18/mcflashinfer-block-sparse-offsets/runs/run_002/benchmark.json",
+        "role": "validation"
+      },
+      "duel": {
+        "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v18/mcflashinfer-block-sparse-offsets/runs/run_003/duel.json"
+      }
+    },
+    {
+      "package_id": "tileops-min-p-mask-v18",
+      "env": {
+        "KDA": "/tmp/kda-v18",
+        "CAMPAIGN": "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/campaign-v18/campaign.yaml",
+        "CAMPAIGN_LEDGER": "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/campaign-v18/experience.jsonl",
+        "TASK_PACKAGE": "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/packages/tileops-min-p-mask-v18",
+        "WORKSPACE_MANIFEST": "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/campaign-v18/minp-workspace-manifest.json",
+        "LEDGER": "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/campaign-v18/ledgers/minp.jsonl",
+        "RUN_ID": "run_002",
+        "DEVICE": "1",
+        "DUEL_RUN": "run_006",
+        "INCUMBENT_RUN": "run_001",
+        "CANDIDATE_RUN": "run_002",
+        "DUEL_BUILD_RUN": "run_002"
+      },
+      "correctness": {
+        "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v18/tileops-min-p-mask/runs/run_002/correctness.json",
+        "role": "validation"
+      },
+      "benchmark": {
+        "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v18/tileops-min-p-mask/runs/run_002/benchmark.json",
+        "role": "validation"
+      },
+      "duel": {
+        "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v18/tileops-min-p-mask/runs/run_006/duel.json"
+      }
+    },
+    {
+      "package_id": "flashattn-layer-norm-v18",
+      "env": {
+        "KDA": "/tmp/kda-v18",
+        "CAMPAIGN": "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/campaign-v18/campaign.yaml",
+        "CAMPAIGN_LEDGER": "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/campaign-v18/experience.jsonl",
+        "TASK_PACKAGE": "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/packages/flashattn-layer-norm-v18",
+        "WORKSPACE_MANIFEST": "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/campaign-v18/flashattn-workspace-manifest.json",
+        "LEDGER": "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/campaign-v18/ledgers/flashattn.jsonl",
+        "RUN_ID": "run_001",
+        "DEVICE": "1"
+      },
+      "correctness": {
+        "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v18/flashattn-layer-norm/runs/run_001/correctness.json",
+        "role": "test"
+      },
+      "benchmark": {
+        "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v18/flashattn-layer-norm/runs/run_001/benchmark.json",
+        "role": "test"
+      },
+      "deferred_env": [
+        "SELECTION"
+      ]
+    }
+  ]
+}

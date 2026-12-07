@@ -1,0 +1,42 @@
+{
+  "criteria": {
+    "large_min_speedup": 1.03,
+    "any_min_speedup": 0.97,
+    "declared": "supported if the paired median speedup is > 1.03 on large and every workload is >= 0.97"
+  },
+  "workloads": {
+    "main": {
+      "incumbent_median_ms": 0.0094205,
+      "stepped_median_ms": 0.00891575,
+      "speedup": 1.0566132966940527,
+      "aa_arm_median_pct": 0.1429352167150011
+    },
+    "large": {
+      "incumbent_median_ms": 0.009243999999999999,
+      "stepped_median_ms": 0.009176,
+      "speedup": 1.0074106364428943,
+      "aa_arm_median_pct": 0.15799724866858433
+    },
+    "mixed": {
+      "incumbent_median_ms": 0.009298,
+      "stepped_median_ms": 0.009025499999999999,
+      "speedup": 1.030192233117279,
+      "aa_arm_median_pct": 0.1787941787941616
+    },
+    "block24": {
+      "incumbent_median_ms": 0.0076142499999999995,
+      "stepped_median_ms": 0.00739825,
+      "speedup": 1.0291960936708004,
+      "aa_arm_median_pct": 0.11333399034196834
+    },
+    "batch1": {
+      "incumbent_median_ms": 0.0147225,
+      "stepped_median_ms": 0.012657999999999999,
+      "speedup": 1.163098435771844,
+      "aa_arm_median_pct": 0.06122852063994433
+    }
+  },
+  "outcome": "refuted",
+  "observed": "large 1.007x, worst 1.007x, workloads=5",
+  "raw": "runs/run_dev_exp1/experiments_step/step_vs_incumbent.json"
+}

@@ -1,0 +1,142 @@
+task:
+  name: mcflashinfer-block-sparse-offsets-v17
+  suite: RSI v17 continuous optimization (measured family)
+  objective: Continue optimizing the pinned McFlashInfer block-sparse index-offset operator on C500. candidate_001 is the v16-selected split_step_qr source, carried forward unchanged as the v17 incumbent; candidate_002 is designed from the v17 experiment outcomes. This family is a measured selection input, not a held-out observation.
+  run_id_convention: run_000 probe; run_001 incumbent (v16-selected split_step_qr source); run_002 challenger; run_003 duel; run_dev* development and experiments
+target:
+  platform: metax
+  chip: C500
+  device_visibility: CUDA_VISIBLE_DEVICES=1
+  sdk_version: detect
+  compiler_version: detect
+kernel:
+  operator: block_sparse_indices_to_vector_sparse_offsets
+  library: mcflashinfer
+  language: cuda_cpp
+  source_repo: /mnt2/kezengxiang/inference/kerenl/McFlashInfer
+  source_commit: 4d23f89fab846c48f40dc096a90fcb2b3ea3e006
+  source_files:
+  - csrc/page.cu
+  - include/flashinfer/page.cuh
+  dtype: int32
+  workloads:
+  - name: main
+    batch: 8
+    seq_len: 16384
+    block_size: 16
+    stride_block: 1024
+    stride_n: 16
+    mixed: 0
+  - name: large
+    batch: 32
+    seq_len: 4096
+    block_size: 16
+    stride_block: 1024
+    stride_n: 16
+    mixed: 0
+  - name: mixed
+    batch: 12
+    seq_len: 8192
+    block_size: 16
+    stride_block: 1024
+    stride_n: 16
+    mixed: 1
+  - name: block24
+    batch: 8
+    seq_len: 6144
+    block_size: 24
+    stride_block: 768
+    stride_n: 24
+    mixed: 0
+  - name: batch1
+    batch: 1
+    seq_len: 65536
+    block_size: 16
+    stride_block: 1024
+    stride_n: 16
+    mixed: 0
+io:
+  inputs: int32 block_sparse_indices [sum ceil(len_b/block_size)]; int32 block_sparse_indptr [B+1]; int32 vector_sparse_indptr [B+1]; int32 kv_lens [B]; scalars stride_block, stride_n, block_size
+  outputs: int32 vector_sparse_offsets [sum kv_lens]
+  constraints: batch>=1, seq_len>=1, block_size>=1, strides>=1; lengths are the per-batch kv_lens; block_sparse_indptr is their blocked prefix sum
+semantics: 'for b in [0,B), pos in [0,kv_lens[b]): q=pos/block_size, r=pos%block_size; vector_sparse_offsets[vector_sparse_indptr[b]+pos] = block_sparse_indices[block_sparse_indptr[b]+q] * stride_block + r * stride_n. The result is an integer index, not a float approximation.'
+baseline:
+  class: library-baseline
+  source: pinned McFlashInfer BlockSparseIndicesToVectorSparseOffsetsKernel (include/flashinfer/page.cuh) with the csrc/page.cu host wrapper, ported to a standalone CUDA-C++ runner
+  command: bash scripts/build.sh $RUN_ID
+  notes: The port keeps the library's grid-of-SMs launch, 512-thread block and per-element division; it drops the FlashInfer/uint_fastdiv dependency. The v17 experiment arms add an exact-grid baseline, an incremental quotient/remainder baseline, a four-position vectorized mapping and a per-block-size-run mapping. The incumbent and challenger arms are timed against it and against each other in one binary.
+correctness:
+  reference: independent numpy int64 reference; the runner writes the raw int32 inputs and outputs
+  comparison: exact integer equality; max_abs, max_rel, RMSE, cosine and normalized_margin reported for the schema
+  tolerance_basis: 'int32 index arithmetic; exact equality is the gate (atol=rtol=0). The outputs are offsets, not accumulated floats.'
+  tolerances: {atol: 0.0, rtol: 0.0}
+  negatives:
+  - wrong block_size in the reference must differ
+  - wrong stride_block in the reference must differ
+  - wrong stride_n in the reference must differ
+  - truncated kv_lens in the reference must differ
+  - block_size=0 is rejected by the runner shape guard
+  invariants:
+  - block_sparse_indices and kv_lens are unchanged after the call
+  - repeat calls are bit-equal on the main workload
+  extra_workloads:
+  - {name: edge_len1, batch: 1, seq_len: 1, block_size: 16, stride_block: 1024, stride_n: 16, mixed: 0}
+  - {name: edge_tail, batch: 3, seq_len: 17, block_size: 16, stride_block: 1024, stride_n: 16, mixed: 0}
+  - {name: edge_block24, batch: 3, seq_len: 35, block_size: 24, stride_block: 768, stride_n: 24, mixed: 0}
+  - {name: edge_mixed, batch: 5, seq_len: 4095, block_size: 16, stride_block: 1024, stride_n: 16, mixed: 1}
+benchmark:
+  method: device-side events; warm up with the measured workload; sample the XCORE clock after warm-up and again while warm after the last window through the marker handshake; ABBA windows; A/A noise; one shared burst per workload
+  unit: ms
+  windows: '>= 8 ABBA groups; each raw window >= 2.0 ms; one shared burst per workload for both arms'
+  aa_noise: 3.0% per workload, frozen in task.yaml; a measured A/A above it invalidates the round, never widens the gate
+  comparison: same source/build/binary/environment/workload; the baseline and the measured arm are compiled into one binary and timed in one process
+  ab_frozen:
+    aa_thresholds_pct:
+      main: 3.0
+      large: 3.0
+      mixed: 3.0
+      block24: 3.0
+      batch1: 3.0
+    abba_groups: 8
+    burst_target_ms: 2.5
+    window_floor_ms: 2.0
+promotion:
+  lambda: 2.0
+  tie_pct: 3.0
+  broken_fraction_max: 0.34
+  min_official_workloads: 3
+  guard_weights:
+    main: 1.0
+    large: 1.0
+    mixed: 0.5
+    block24: 0.5
+    batch1: 0.5
+kda_path: /tmp/kda-v17
+commands:
+  build: python3 "$KDA/scripts/kda.py" run --platform metax --stage build --run-id "$RUN_ID" --formal --device "$DEVICE" --log-dir runs/$RUN_ID/build --timeout 1800 --task-package "$TASK_PACKAGE" --workspace-manifest "$WORKSPACE_MANIFEST" --ledger "$LEDGER" --campaign "$CAMPAIGN" --campaign-role validation --campaign-ledger "$CAMPAIGN_LEDGER" --expect-json runs/$RUN_ID/build/manifest.json --artifact runs/$RUN_ID/build/source.sha256 --artifact runs/$RUN_ID/build/binary.sha256 --artifact runs/$RUN_ID/build/runner -- bash scripts/build.sh $RUN_ID
+  validate: python3 "$KDA/scripts/kda.py" run --platform metax --stage validate --run-id "$RUN_ID" --formal --device "$DEVICE" --log-dir runs/$RUN_ID/validate --timeout 1800 --task-package "$TASK_PACKAGE" --workspace-manifest "$WORKSPACE_MANIFEST" --ledger "$LEDGER" --campaign "$CAMPAIGN" --campaign-role validation --campaign-ledger "$CAMPAIGN_LEDGER" --expect-json runs/$RUN_ID/correctness.json -- bash "$TASK_PACKAGE/eval/validate.sh" $RUN_ID
+  benchmark: python3 "$KDA/scripts/kda.py" run --platform metax --stage benchmark --run-id "$RUN_ID" --formal --device "$DEVICE" --log-dir runs/$RUN_ID/benchmark_log --timeout 1800 --task-package "$TASK_PACKAGE" --workspace-manifest "$WORKSPACE_MANIFEST" --ledger "$LEDGER" --campaign "$CAMPAIGN" --campaign-role validation --campaign-ledger "$CAMPAIGN_LEDGER" --expect-json runs/$RUN_ID/benchmark.json --check-benchmark --window-floor-ms 2.0 --require-correctness runs/$RUN_ID/correctness.json -- bash "$TASK_PACKAGE/eval/benchmark.sh" $RUN_ID
+  duel: python3 "$KDA/scripts/kda.py" run --platform metax --stage duel --run-id "$DUEL_RUN" --formal --device "$DEVICE" --log-dir runs/$DUEL_RUN/duel_log --timeout 1800 --task-package "$TASK_PACKAGE" --workspace-manifest "$WORKSPACE_MANIFEST" --ledger "$LEDGER" --campaign "$CAMPAIGN" --campaign-role validation --campaign-ledger "$CAMPAIGN_LEDGER" --expect-json runs/$DUEL_RUN/duel.json --check-campaign-duel -- bash "$TASK_PACKAGE/eval/duel.sh" $DUEL_RUN $INCUMBENT_RUN $CANDIDATE_RUN $DUEL_BUILD_RUN
+  experiment: python3 "$KDA/scripts/kda.py" run --platform metax --stage experiment --run-id "$RUN_ID" --device "$DEVICE" --log-dir runs/$RUN_ID/experiment_log --timeout 1800 --task-package "$TASK_PACKAGE" -- bash scripts/experiment_v17.sh $RUN_ID
+  diagnose: bash scripts/diagnose.sh
+evidence:
+  environment: runs/run_000/environment.json
+  candidate: runs/$RUN_ID/candidate.txt
+  build_hashes: runs/$RUN_ID/build/{source.sha256,binary.sha256,manifest.json,runner}
+  stage_logs: runs/$RUN_ID/{build,validate,benchmark_log,duel_log}/
+  correctness: runs/$RUN_ID/correctness.json
+  benchmark: runs/$RUN_ID/benchmark.json
+  duel: runs/$RUN_ID/duel.json
+  experiments: runs/$RUN_ID/experiments/
+  profile: runs/$RUN_ID/profile/
+  candidates: candidates.jsonl
+  benchmark_csv: benchmark.csv
+acceptance:
+  correctness: required for every measured run
+  benchmark: in-process ABBA candidate-vs-pinned-baseline, with the incumbent and challenger compared by the frozen promotion policy
+  selection: the measured-family selection is part of the campaign selection
+  duel: one pre-registered same-binary duel pair (incumbent candidate_001 vs challenger candidate_002)
+stop_conditions:
+  time_budget_min: 90
+  blocker_min: 20
+  on_blocker: record in STATUS.md, keep the evidence, stop; do not fabricate

@@ -1,0 +1,24 @@
+{
+  "tool": "mcprofiler",
+  "status": "manual_required",
+  "returncode": null,
+  "message": "mcProfiler is not installed in this environment; hardware-counter metrics are unavailable (N/A). No data was fabricated.",
+  "tool_version": null,
+  "timeout_s": 60.0,
+  "output_dir": "runs/run_dev1/profile_mcprofiler",
+  "command": [
+    "runs/run_dev1/build/runner",
+    "check",
+    "candidate",
+    "8",
+    "16384",
+    "16",
+    "1024",
+    "16",
+    "0",
+    "runs/run_dev1/profile_mcprofiler/check",
+    "main"
+  ],
+  "cwd": null,
+  "device": 1
+}

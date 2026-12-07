@@ -1,0 +1,14 @@
+{
+  "criteria": {
+    "fraction_supported": 0.7,
+    "note": "operator write bandwidth vs measured streaming-copy per-direction bandwidth"
+  },
+  "streaming_per_direction_gbps": 666.980039,
+  "streaming_raw": "runs/run_dev_exp1/experiments/bwprobe.json",
+  "operator_total_bytes": 524288,
+  "operator_median_ms": 0.00911975,
+  "operator_per_direction_gbps": 57.48929521094328,
+  "fraction_of_streaming": 0.08619342686347362,
+  "outcome": "refuted",
+  "observed": "operator 57.49 GB/s is 8.6% of streaming 666.98 GB/s"
+}

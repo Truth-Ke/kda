@@ -1,0 +1,131 @@
+task:
+  name: tileops-min-p-mask-v17
+  suite: RSI v17 unseen test family (TileOPs-Metax)
+  objective: Optimize the pinned TileOPs-Metax min-p logit mask on C500. The pinned library row kernel is the baseline; the candidate is a novel split-row work mapping for MACA. This is a held-out observation after the measured-family selection, not a promotion input.
+  run_id_convention: run_000 probe; run_001 formal test; run_dev* development
+target:
+  platform: metax
+  chip: C500
+  device_visibility: CUDA_VISIBLE_DEVICES=1
+  sdk_version: detect
+  compiler_version: detect
+kernel:
+  operator: min_p_mask
+  library: tileops
+  language: cuda_cpp
+  source_repo: /mnt2/kezengxiang/inference/kerenl/TileOPs-Metax
+  source_commit: 916221870e092fff9c2219ef7d15f2e52299e141
+  source_files:
+  - src/tileops/_kernels/sampling/min_p_mask.py
+  - src/tileops/_ops/sampling/min_p_mask.py
+  - workloads/sampling.py
+  dtype: fp16/bf16/fp32
+  workload_encoding: 'dtype: 0=fp16, 1=bf16, 2=fp32; mode: 0=varied min_p, 1=min_p=0, 2=min_p=1, 3=varied + NaN row, 4=varied min_p'
+  workloads:
+  - name: main
+    batch: 64
+    vocab: 131072
+    dtype: 0
+    mode: 0
+  - name: bf16
+    batch: 16
+    vocab: 65536
+    dtype: 1
+    mode: 0
+  - name: small
+    batch: 256
+    vocab: 1024
+    dtype: 2
+    mode: 0
+  - name: large_batch
+    batch: 512
+    vocab: 32768
+    dtype: 0
+    mode: 0
+  - name: fp32
+    batch: 32
+    vocab: 131072
+    dtype: 2
+    mode: 0
+io:
+  inputs: logits [batch,vocab] fp16/bf16/fp32; min_p [batch] float32 in [0,1]
+  outputs: masked logits [batch,vocab] of the input dtype, bit-for-bit pass-through where kept and -inf where masked
+  constraints: batch>=1, vocab>=1, 0<=min_p<=1; the row maximum propagates NaN
+semantics: 'For every row b: threshold = max(logits[b]) + log(min_p[b]) in float32; every logit strictly below the threshold becomes -inf, every other logit is passed through bit for bit. A row holding a NaN has a NaN maximum, so its threshold is NaN and the whole row passes. min_p=0 masks nothing; min_p=1 keeps only the logits equal to the row maximum.'
+baseline:
+  class: library-baseline
+  source: pinned TileOPs-Metax MinPMaskFwdKernel (src/tileops/_kernels/sampling/min_p_mask.py) ported to a standalone CUDA-C++ runner
+  command: bash scripts/build.sh $RUN_ID
+  notes: 'The port keeps the MACA launch shape: one 512-thread CTA per row, 16-byte vector accesses when the row bytes are a whole number of vectors, a NaN-aware row maximum then the mask. The TileLang register/shared-tile retention is simplified to two streaming passes; the MACA grid-barrier split path is not used (MACA does not support it). The candidate is a two-kernel split-row mapping built into the same binary.'
+correctness:
+  reference: independent NumPy float32 reference on the raw bits; exact pass-through bits and exact -inf masking
+  comparison: exact bit equality outside a 1e-4 mask boundary; near-boundary positions accept either decision; mismatch count, exact mismatch count and near-boundary count reported
+  tolerance_basis: 'the pinned TileOPs workload verification accepts mask decisions within 1e-4 logit distance of the float32 threshold (workloads/sampling.py min_p_mask_verification); kept values must be bit-identical and masked values exactly -inf'
+  tolerances: {atol: 0.0, rtol: 0.0, boundary: 1e-4}
+  negatives:
+  - wrong threshold sign (max - log(min_p)) must differ
+  - row minimum instead of row maximum must differ
+  - min_p[0] broadcast to every row must differ
+  - truncated row must differ
+  - NaN dropped (nanmax) must differ on the NaN row
+  - batch=0 and vocab=0 are rejected by the runner shape guard
+  invariants:
+  - logits and min_p are unchanged after the call
+  - repeat calls are bit-equal on every workload
+  extra_workloads:
+  - {name: edge_minp0, batch: 3, vocab: 257, dtype: 0, mode: 1}
+  - {name: edge_minp1, batch: 2, vocab: 1000, dtype: 1, mode: 2}
+  - {name: edge_nan, batch: 4, vocab: 1024, dtype: 0, mode: 3}
+  - {name: edge_tail, batch: 5, vocab: 77, dtype: 1, mode: 4}
+benchmark:
+  method: device-side events; warm up with the measured workload; sample the XCORE clock through the KDA handshake; ABBA windows; A/A noise; one shared burst per workload
+  unit: ms
+  windows: '>= 8 ABBA groups; each raw window >= 2.0 ms; one shared burst per workload for both arms'
+  aa_noise: 3.0% per workload, frozen in task.yaml; a measured A/A above it invalidates the round, never widens the gate
+  comparison: same source/build/binary/environment/workload; the baseline and the candidate are compiled into one binary and timed in one process
+  ab_frozen:
+    aa_thresholds_pct:
+      main: 3.0
+      bf16: 3.0
+      small: 3.0
+      large_batch: 3.0
+      fp32: 3.0
+    abba_groups: 8
+    burst_target_ms: 2.5
+    window_floor_ms: 2.0
+promotion:
+  lambda: 2.0
+  tie_pct: 3.0
+  broken_fraction_max: 0.34
+  min_official_workloads: 3
+  guard_weights:
+    main: 1.0
+    bf16: 1.0
+    small: 0.5
+    large_batch: 0.5
+    fp32: 0.5
+kda_path: /tmp/kda-v17
+commands:
+  build: python3 "$KDA/scripts/kda.py" run --platform metax --stage build --run-id "$RUN_ID" --formal --device "$DEVICE" --log-dir runs/$RUN_ID/build --timeout 1800 --task-package "$TASK_PACKAGE" --workspace-manifest "$WORKSPACE_MANIFEST" --ledger "$LEDGER" --campaign "$CAMPAIGN" --campaign-role test --selection "$SELECTION" --campaign-ledger "$CAMPAIGN_LEDGER" --expect-json runs/$RUN_ID/build/manifest.json --artifact runs/$RUN_ID/build/source.sha256 --artifact runs/$RUN_ID/build/binary.sha256 --artifact runs/$RUN_ID/build/runner -- bash scripts/build.sh $RUN_ID
+  validate: python3 "$KDA/scripts/kda.py" run --platform metax --stage validate --run-id "$RUN_ID" --formal --device "$DEVICE" --log-dir runs/$RUN_ID/validate --timeout 1800 --task-package "$TASK_PACKAGE" --workspace-manifest "$WORKSPACE_MANIFEST" --ledger "$LEDGER" --campaign "$CAMPAIGN" --campaign-role test --selection "$SELECTION" --campaign-ledger "$CAMPAIGN_LEDGER" --expect-json runs/$RUN_ID/correctness.json -- bash "$TASK_PACKAGE/eval/validate.sh" $RUN_ID
+  benchmark: python3 "$KDA/scripts/kda.py" run --platform metax --stage benchmark --run-id "$RUN_ID" --formal --device "$DEVICE" --log-dir runs/$RUN_ID/benchmark_log --timeout 1800 --task-package "$TASK_PACKAGE" --workspace-manifest "$WORKSPACE_MANIFEST" --ledger "$LEDGER" --campaign "$CAMPAIGN" --campaign-role test --selection "$SELECTION" --campaign-ledger "$CAMPAIGN_LEDGER" --expect-json runs/$RUN_ID/benchmark.json --check-benchmark --window-floor-ms 2.0 --require-correctness runs/$RUN_ID/correctness.json -- bash "$TASK_PACKAGE/eval/benchmark.sh" $RUN_ID
+  diagnose: bash scripts/diagnose.sh
+evidence:
+  environment: runs/run_000/environment.json
+  candidate: runs/$RUN_ID/candidate.txt
+  build_hashes: runs/$RUN_ID/build/{source.sha256,binary.sha256,manifest.json,runner}
+  stage_logs: runs/$RUN_ID/{build,validate,benchmark_log}/
+  correctness: runs/$RUN_ID/correctness.json
+  benchmark: runs/$RUN_ID/benchmark.json
+  profile: runs/$RUN_ID/profile/
+  candidates: candidates.jsonl
+  benchmark_csv: benchmark.csv
+acceptance:
+  correctness: required for the held-out run
+  benchmark: descriptive candidate-vs-pinned-baseline ABBA; the test family is not a promotion input
+  selection: the measured-family selection must exist before this run
+  test_role: this package is test-only and is never used for selection or a duel
+stop_conditions:
+  time_budget_min: 45
+  blocker_min: 20
+  on_blocker: record in STATUS.md, keep the evidence, stop; do not fabricate

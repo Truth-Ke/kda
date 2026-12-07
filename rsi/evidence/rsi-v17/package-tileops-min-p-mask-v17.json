@@ -1,0 +1,23 @@
+{
+  "allowlist": [
+    "src/",
+    "scripts/build.sh",
+    "scripts/diagnose.sh",
+    "runs/",
+    "docs/",
+    "STATUS.md",
+    "KDA_ISSUES.md",
+    "candidates.jsonl",
+    "benchmark.csv"
+  ],
+  "evaluator_files": {
+    "eval/benchmark.sh": "57f7ac7cfbe1274e2f77bc9f3c453ddafc3b6e80a0edcc13c347af23fc125f4a",
+    "eval/make_benchmark.py": "5327d817fba0ad8252353b4090330d81780be8ec5504b4e86dc74003ba147fbb",
+    "eval/validate.py": "f2d4b34ae6a9cdd0ce066fd98e07414c1b78be34f91bc743de371393acc4ae38",
+    "eval/validate.sh": "13bee8d0d2108b34a86f8f868c39e284174f94b5db1601d3fcc8dc3b281135b3",
+    "reference.py": "7a5e0b4a7c593e8a27370702ef7b6f98c1dcc6a2832cbe947ad7c52ebda27e0f"
+  },
+  "package_id": "tileops-min-p-mask-v17",
+  "task_yaml": "task.yaml",
+  "task_yaml_sha256": "21a3d9806561eb29b458957283d262ba41e0930a414dd44a2783cbe9660ce258"
+}

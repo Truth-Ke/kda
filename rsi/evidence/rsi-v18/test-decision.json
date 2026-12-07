@@ -1,0 +1,42 @@
+{
+  "decision_id": "test-v18-001",
+  "campaign_id": "rsi-v18-continuous",
+  "phase": "test",
+  "selected": [
+    {
+      "package_id": "flashattn-layer-norm-v18",
+      "candidate_id": "candidate_001",
+      "run_id": "run_001",
+      "status": "Observed",
+      "correctness": true,
+      "speedups_vs_pinned_baseline": {
+        "main": 1.0250388895536677,
+        "hidden2048": 1.0562061928843935,
+        "hidden4096": 1.0868714762397882,
+        "fp32": 1.1861201894217301,
+        "short": 3.40624644441916
+      },
+      "not_a_promotion": true
+    },
+    {
+      "package_id": "tileops-min-p-mask-v18",
+      "candidate_id": "candidate_002",
+      "lineage_id": "candidate_002",
+      "run_id": "run_002",
+      "role": "measured selection this test is interpreted against"
+    }
+  ],
+  "reason": "the unseen flashattn layer-norm family is test-only; the v18 selection was written before this run and does not use it",
+  "falsifier": "if the test family entered selection or a duel, if the run preceded the selection, if a measured id in this decision does not match the declared lineage, or if correctness is not a real positive matrix with negatives, revise",
+  "evidence_refs": [
+    "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/campaign-v18/selection.json",
+    "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v18/flashattn-layer-norm/runs/run_001/correctness.json",
+    "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v18/flashattn-layer-norm/runs/run_001/benchmark.json",
+    "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/campaign-v18/campaign-freeze.json"
+  ],
+  "commit": "e8dd5c0a5c265e865443cc36b40ad880140db146",
+  "created_at": "2026-12-05T23:59:36.867655+00:00",
+  "selection_sha256": "261b1cc1b035da5410470c2cf2e627fc6aa39aad4b1bccea36962e1b052bf2c6",
+  "correctness_sha256": "1136a8f3be30b6b7eb820503b6b36ef9f07b80ba4e3da12e28884078d5c391ad",
+  "benchmark_sha256": "f9e191cffae2cbd88fb04961be1c6b4103d3b7ae519abc591e0a9eaba5c6a657"
+}

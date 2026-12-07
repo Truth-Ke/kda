@@ -1,0 +1,35 @@
+{
+  "decision_id": "test-v17-001",
+  "campaign_id": "rsi-v17-continuous",
+  "phase": "test",
+  "selected": [
+    {
+      "package_id": "tileops-min-p-mask-v17",
+      "candidate_id": "candidate_001",
+      "run_id": "run_001",
+      "status": "Observed",
+      "correctness": true,
+      "speedups_vs_pinned_baseline": {
+        "main": 1.4382566585956416,
+        "bf16": 1.5692374538344558,
+        "small": 0.5253311371903095,
+        "large_batch": 0.8729227360387346,
+        "fp32": 1.7591833496416576
+      },
+      "not_a_promotion": true
+    }
+  ],
+  "reason": "the unseen TileOPs-Metax min-p mask family is test-only; the v17 selection was written before this run and does not use it",
+  "falsifier": "if the test family entered selection or a duel, if the run preceded the selection, or if correctness is not a real positive matrix with negatives, revise",
+  "evidence_refs": [
+    "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/campaign-v17/selection.json",
+    "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v17/tileops-min-p-mask/runs/run_001/correctness.json",
+    "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v17/tileops-min-p-mask/runs/run_001/benchmark.json",
+    "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/campaign-v17/campaign-freeze.json"
+  ],
+  "commit": "8d3ae7b919d2dacdf1e38938b730fec6cf418013",
+  "created_at": "2026-12-05T22:39:13.325748+00:00",
+  "selection_sha256": "3eb65882ab05df3590311a4742e61b256ad345ff112746a6565ff894025ca962",
+  "correctness_sha256": "3e1044b90636fe32df6668f9beb4d359b12943eb08a5c6f650cdd8ba0f1fe5ef",
+  "benchmark_sha256": "eb9e815b3ef58f53c10ed8164b5161a25fa1c48fa43dec076bf2fff8322871ac"
+}

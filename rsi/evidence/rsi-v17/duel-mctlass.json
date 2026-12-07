@@ -1,0 +1,245 @@
+{
+  "run_id": "run_004",
+  "incumbent_run": "run_001",
+  "candidate_run": "run_002",
+  "duel_build_run": "run_004",
+  "unit": "ms",
+  "same_process": true,
+  "same_binary": true,
+  "candidate_id": "candidate_001",
+  "incumbent_id": "candidate_000",
+  "task_package": {
+    "package_id": "mctlass-dense-gemm-v14",
+    "task_yaml_sha256": "9eb35fff6197895bf501929979f8528fb662d7aef837cfed0b5f42152b3ad35c"
+  },
+  "duel_binary_sha256": "3148b39ab1767aa3959fa437a0b6a9af44b8da84c56d5629530792870649cc05",
+  "duel_source_sha256": "4741da3820a628ffcfcacb7974bc4d53ec4ca56034bab272614d230b80102473",
+  "arms": {
+    "candidate": {
+      "id": "candidate_001",
+      "source_sha256": "1aa36c46400ab17c19fac66e1e06f7114987c2cb2e77f4ddcf724b4d3368f101",
+      "binary_sha256": "1ef228b573a4839f671812e9e9291499d27a2296281ba4751f209e2f1f602089",
+      "duel_arm": "cand1",
+      "source_files": {
+        "src/baseline/dense_gemm.cu": "0bee06758de74a0cf04166a7edb92a226cea5175f5b617ad931de347756985c8",
+        "src/impl/arms.cuh": "fd47a2c07a08f47fb463afa4d69235e04ccb0cd0eb6edd823b7d96ee4b172582",
+        "src/impl/candidate_001.cuh": "5306bdfafba3a8e4d62a80c2cd88b1f57c5a7a909ff95cb524f6009f90a0cf47",
+        "src/impl/candidate_002.cuh": "45f31b41bfc4e3a908106dffe2862e0b08c7e92dc05d6f516011dacd1ee839a9",
+        "src/impl/common.cuh": "1cab050451ac7935c00ca8b14c9916d75d42a5a5e338657770d941dbd76f2cec",
+        "src/impl/fast_bf16_epilogue.cuh": "e7601ab50d6ef38227638aad2e299c8367c696a48e434f1099b2414253f55276",
+        "src/runner.cu": "ff43a1d9707eb634f7163ae0302895a88eb2cecda6495ef07bc832c7528705f5"
+      },
+      "benchmark_json_sha256": "7a0243994fe3a9b7f2f6290c42fe862a0242feb51bbba7f6bd7a1607bf71c04e"
+    },
+    "incumbent": {
+      "id": "candidate_000",
+      "source_sha256": "3cc2193791d0ae70a3c03c91a5ae09fecb0c27a271d99440d87148f190b37f0f",
+      "binary_sha256": "f8c1681d0e288be62d7484dc4e656ffdfcef59d5b5b032d7dae0b4017dfb7ed9",
+      "duel_arm": "baseline",
+      "source_files": {
+        "src/baseline/dense_gemm.cu": "0bee06758de74a0cf04166a7edb92a226cea5175f5b617ad931de347756985c8",
+        "src/impl/arms.cuh": "fd47a2c07a08f47fb463afa4d69235e04ccb0cd0eb6edd823b7d96ee4b172582",
+        "src/impl/candidate_001.cuh": "5306bdfafba3a8e4d62a80c2cd88b1f57c5a7a909ff95cb524f6009f90a0cf47",
+        "src/impl/candidate_002.cuh": "45f31b41bfc4e3a908106dffe2862e0b08c7e92dc05d6f516011dacd1ee839a9",
+        "src/impl/common.cuh": "1cab050451ac7935c00ca8b14c9916d75d42a5a5e338657770d941dbd76f2cec",
+        "src/impl/fast_bf16_epilogue.cuh": "e7601ab50d6ef38227638aad2e299c8367c696a48e434f1099b2414253f55276",
+        "src/runner.cu": "ff43a1d9707eb634f7163ae0302895a88eb2cecda6495ef07bc832c7528705f5"
+      },
+      "benchmark_json_sha256": "d87b7d489a694f405788b6b0a3d5a600e91ceeb79081541064e3dd392daa6a77"
+    }
+  },
+  "device": {
+    "visibility": "CUDA_VISIBLE_DEVICES=2",
+    "pci_bus_id": "0000:0e:00.0"
+  },
+  "clock_before_mhz": 428.0,
+  "clock_after_mhz": 1066.0,
+  "clock_before_state": "idle",
+  "clock_after_state": "boost",
+  "policy": {
+    "lambda": 2.0,
+    "tie_pct": 3.0,
+    "broken_fraction_max": 0.34,
+    "min_official_workloads": 6,
+    "guard_weights": {
+      "main": 1.0,
+      "guard_128": 0.5,
+      "guard_160": 0.5,
+      "guard_256": 0.5,
+      "guard_512": 0.5,
+      "guard_1024": 0.5,
+      "held_out_768": 0.0
+    }
+  },
+  "workloads": [
+    {
+      "name": "main",
+      "incumbent_median_ms": 1.491072,
+      "candidate_median_ms": 0.934176,
+      "delta_pct": 37.34869945918105,
+      "group_delta_pct": [
+        37.14856418737516,
+        37.30458684074901,
+        37.19593290145438,
+        37.38227533091627,
+        37.232399502338154,
+        37.40205654423288,
+        37.11997595328066,
+        37.402123779899185
+      ],
+      "paired_delta_pct": 37.26849317154358,
+      "winner": "candidate",
+      "aa_measured_pct": 0.03080029431392628,
+      "aa_method": "arm-median-half-split",
+      "aa_threshold_pct": 3.0,
+      "guard_weight": 1.0,
+      "official": true
+    },
+    {
+      "name": "guard_128",
+      "incumbent_median_ms": 0.0256325,
+      "candidate_median_ms": 0.0154815,
+      "delta_pct": 39.60206768750609,
+      "group_delta_pct": [
+        39.34301440449702,
+        39.63644165317626,
+        39.72616079775631,
+        39.6614928632712,
+        39.446677332500876,
+        39.6420982865163,
+        39.58040593286494,
+        39.571378381543504
+      ],
+      "paired_delta_pct": 39.608423793020606,
+      "winner": "candidate",
+      "aa_measured_pct": 0.05951567896658183,
+      "aa_method": "arm-median-half-split",
+      "aa_threshold_pct": 3.0,
+      "guard_weight": 0.5,
+      "official": true
+    },
+    {
+      "name": "guard_160",
+      "incumbent_median_ms": 0.029547999999999998,
+      "candidate_median_ms": 0.025062,
+      "delta_pct": 15.182076621091097,
+      "group_delta_pct": [
+        14.955833079500467,
+        15.22452708876181,
+        15.344577010173394,
+        15.28464089893725,
+        15.330762987012983,
+        15.3086753668267,
+        15.273930959940547,
+        15.287745429925534
+      ],
+      "paired_delta_pct": 15.286193164431392,
+      "winner": "candidate",
+      "aa_measured_pct": 0.08115510769960421,
+      "aa_method": "arm-median-half-split",
+      "aa_threshold_pct": 3.0,
+      "guard_weight": 0.5,
+      "official": true
+    },
+    {
+      "name": "guard_256",
+      "incumbent_median_ms": 0.02963,
+      "candidate_median_ms": 0.028846,
+      "delta_pct": 2.645966925413432,
+      "group_delta_pct": [
+        2.695781102574478,
+        2.268347926033619,
+        2.8566604761100773,
+        2.957922042920203,
+        2.4586288416075748,
+        2.616387022720372,
+        2.7544303797468266,
+        2.523307661126867
+      ],
+      "paired_delta_pct": 2.656084062647425,
+      "winner": "tie",
+      "aa_measured_pct": 0.10129830662997108,
+      "aa_method": "arm-median-half-split",
+      "aa_threshold_pct": 3.0,
+      "guard_weight": 0.5,
+      "official": true
+    },
+    {
+      "name": "guard_512",
+      "incumbent_median_ms": 0.036139000000000004,
+      "candidate_median_ms": 0.037968,
+      "delta_pct": -5.06101441655828,
+      "group_delta_pct": [
+        -5.11465796243533,
+        -5.115506985751843,
+        -5.158664229938519,
+        -4.820044296788482,
+        -4.916491538546626,
+        -4.960849957114802,
+        -5.382742015829973,
+        -5.234647062075064
+      ],
+      "paired_delta_pct": -5.115082474093587,
+      "winner": "incumbent",
+      "aa_measured_pct": 0.06182746191691901,
+      "aa_method": "arm-median-half-split",
+      "aa_threshold_pct": 3.0,
+      "guard_weight": 0.5,
+      "official": true
+    },
+    {
+      "name": "guard_1024",
+      "incumbent_median_ms": 0.053896,
+      "candidate_median_ms": 0.051368,
+      "delta_pct": 4.690515066053144,
+      "group_delta_pct": [
+        4.361220399376447,
+        4.943586698337292,
+        4.637358560563907,
+        4.833086053412458,
+        4.818472046922565,
+        4.46027681917697,
+        4.400787313848548,
+        4.64495065667432
+      ],
+      "paired_delta_pct": 4.6411546086191136,
+      "winner": "candidate",
+      "aa_measured_pct": 0.1593966254568202,
+      "aa_method": "arm-median-half-split",
+      "aa_threshold_pct": 3.0,
+      "guard_weight": 0.5,
+      "official": true
+    },
+    {
+      "name": "held_out_768",
+      "incumbent_median_ms": 0.04302,
+      "candidate_median_ms": 0.044986,
+      "delta_pct": -4.569967456996735,
+      "group_delta_pct": [
+        -4.537424453742434,
+        -4.450942170240406,
+        -4.243859404745313,
+        -4.828674900176429,
+        -4.552429667519185,
+        -4.571056183959394,
+        -4.527055320336862,
+        -4.465694921548608
+      ],
+      "paired_delta_pct": -4.532239887039648,
+      "winner": "incumbent",
+      "aa_measured_pct": 0.17907809665567154,
+      "aa_method": "arm-median-half-split",
+      "aa_threshold_pct": 3.0,
+      "guard_weight": 0.0,
+      "official": false
+    }
+  ],
+  "summary": {
+    "wins": 4,
+    "regressions": 1,
+    "broken_fraction": 0.16666666666666666,
+    "weighted_delta_pct": 18.801965642530302,
+    "decision": "candidate"
+  },
+  "valid": true
+}

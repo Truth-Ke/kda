@@ -1,0 +1,12 @@
+{
+  "workloads": [
+    {
+      "name": "held_out_768",
+      "M": 768,
+      "N": 896,
+      "K": 768,
+      "dtype": "bf16",
+      "aa_threshold_pct": 3.0
+    }
+  ]
+}

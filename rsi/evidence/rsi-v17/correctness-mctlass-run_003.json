@@ -1,0 +1,177 @@
+{
+  "run_id": "run_003",
+  "candidate_id": "candidate_002",
+  "arm": "candidate",
+  "tolerance_basis": "bf16 GEMM with fp32 accumulation and one RNE rounding; the template observed max_abs 1.12534e-04 at 256^3; freeze 2e-2 before candidate timing.",
+  "tolerances": {
+    "atol": 0.02,
+    "rtol": 0.02
+  },
+  "source_sha256": "25147290a97bb4aa558d25b3d946c683ba71089ffbcda9b4c5817661cce4b62b",
+  "binary_sha256": "8f76b48dbac4911e4f8fd1b2fffe9ede051623457f1a6ae7284d9dbc89f87f89",
+  "pass": true,
+  "workloads": [
+    {
+      "name": "main",
+      "M": 4096,
+      "N": 4096,
+      "K": 4096,
+      "runner_exit": 0,
+      "pass": true,
+      "max_abs": 0.25019537657499313,
+      "max_rel": 13.487804878048781,
+      "rmse": 0.03538436542538787,
+      "cosine": 0.9999986249512045,
+      "normalized_margin": 0.19148758794653886,
+      "non_finite": 0,
+      "repeat_bit_equal": true,
+      "inputs_unchanged": true
+    },
+    {
+      "name": "guard_128",
+      "M": 128,
+      "N": 128,
+      "K": 128,
+      "runner_exit": 0,
+      "pass": true,
+      "max_abs": 0.03121127001941204,
+      "max_rel": 0.0038890240605087543,
+      "rmse": 0.0062634923584156165,
+      "cosine": 0.9999986080988836,
+      "normalized_margin": 0.17160762662384102,
+      "non_finite": 0,
+      "repeat_bit_equal": true,
+      "inputs_unchanged": true
+    },
+    {
+      "name": "guard_160",
+      "M": 160,
+      "N": 192,
+      "K": 160,
+      "runner_exit": 0,
+      "pass": true,
+      "max_abs": 0.044375985860824585,
+      "max_rel": 0.003890491798884136,
+      "rmse": 0.00700432882508985,
+      "cosine": 0.9999986199168307,
+      "normalized_margin": 0.172765674565764,
+      "non_finite": 0,
+      "repeat_bit_equal": true,
+      "inputs_unchanged": true
+    },
+    {
+      "name": "guard_256",
+      "M": 256,
+      "N": 256,
+      "K": 256,
+      "runner_exit": 0,
+      "pass": true,
+      "max_abs": 0.06246472895145416,
+      "max_rel": 0.03897860826921451,
+      "rmse": 0.008840235162268038,
+      "cosine": 0.9999986291346193,
+      "normalized_margin": 0.1748443843488376,
+      "non_finite": 0,
+      "repeat_bit_equal": true,
+      "inputs_unchanged": true
+    },
+    {
+      "name": "guard_512",
+      "M": 512,
+      "N": 768,
+      "K": 512,
+      "runner_exit": 0,
+      "pass": true,
+      "max_abs": 0.11883267760276794,
+      "max_rel": 0.06231454005934718,
+      "rmse": 0.012497615530210037,
+      "cosine": 0.999998626217881,
+      "normalized_margin": 0.18294702689643902,
+      "non_finite": 0,
+      "repeat_bit_equal": true,
+      "inputs_unchanged": true
+    },
+    {
+      "name": "guard_1024",
+      "M": 1024,
+      "N": 1024,
+      "K": 1024,
+      "runner_exit": 0,
+      "pass": true,
+      "max_abs": 0.12499939650297165,
+      "max_rel": 0.05999661990873754,
+      "rmse": 0.017657989624159535,
+      "cosine": 0.999998629189525,
+      "normalized_margin": 0.1883554452348225,
+      "non_finite": 0,
+      "repeat_bit_equal": true,
+      "inputs_unchanged": true
+    },
+    {
+      "name": "held_out_768",
+      "M": 768,
+      "N": 896,
+      "K": 768,
+      "runner_exit": 0,
+      "pass": true,
+      "max_abs": 0.12448105961084366,
+      "max_rel": 0.08044394734577992,
+      "rmse": 0.01537529592024379,
+      "cosine": 0.9999986215882479,
+      "normalized_margin": 0.18309020411366728,
+      "non_finite": 0,
+      "repeat_bit_equal": true,
+      "inputs_unchanged": true
+    }
+  ],
+  "negatives": [
+    {
+      "name": "reject_N134",
+      "rejected": true,
+      "evidence": "exit=6 documented_error=True"
+    },
+    {
+      "name": "reject_K132",
+      "rejected": true,
+      "evidence": "exit=6 documented_error=True"
+    },
+    {
+      "name": "B_transposed_wrong_layout",
+      "rejected": true,
+      "evidence": "reference A @ B (B not transposed); margin=4733.322 max_abs=163.4",
+      "normalized_margin": 4733.322495733261
+    },
+    {
+      "name": "K_truncated_to_K_over_2",
+      "rejected": true,
+      "evidence": "reference uses only the first K/2 terms; margin=3351.673 max_abs=79.46",
+      "normalized_margin": 3351.673386416342
+    },
+    {
+      "name": "alpha_2_reference",
+      "rejected": true,
+      "evidence": "reference applies alpha=2; margin=24.938 max_abs=108.2",
+      "normalized_margin": 24.938078496805915
+    }
+  ],
+  "invariants": [
+    {
+      "name": "inputs_unchanged",
+      "pass": true
+    },
+    {
+      "name": "repeat_calls_bit_equal_main",
+      "pass": true
+    }
+  ],
+  "reference_self_check": {
+    "pass": true,
+    "matmul_matches_explicit_loop": true,
+    "identical_output_passes": true,
+    "perturbed_output_rejected": true
+  },
+  "device": {
+    "visibility": "CUDA_VISIBLE_DEVICES=2",
+    "pci_bus_id": "0000:0e:00.0"
+  }
+}

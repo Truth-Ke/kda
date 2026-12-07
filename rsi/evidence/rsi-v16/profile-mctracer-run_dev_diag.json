@@ -1,0 +1,31 @@
+{
+  "tool": "mctracer",
+  "status": "failed",
+  "returncode": 124,
+  "message": "mcTracer did not finish within 20 s; its RPC endpoint or counter access may be unavailable",
+  "tool_version": "3.8.2",
+  "timeout_s": 20.0,
+  "output_dir": "runs/run_dev_diag/profile_mctracer",
+  "command": [
+    "runs/run_dev_exp1/build/runner",
+    "bench",
+    "--baseline",
+    "baseline",
+    "--candidate",
+    "split8",
+    "--workloads",
+    "main:8:16384:16:1024:16:0",
+    "--abba-groups",
+    "2",
+    "--window-floor-ms",
+    "2.0",
+    "--burst-target-ms",
+    "2.5",
+    "--warm-seconds",
+    "0.5",
+    "--out",
+    "/tmp/v16_tracer_raw.json"
+  ],
+  "cwd": null,
+  "device": 1
+}

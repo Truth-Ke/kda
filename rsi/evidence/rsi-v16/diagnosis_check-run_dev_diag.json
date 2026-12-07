@@ -1,0 +1,9 @@
+{
+  "schema": "kda.profile_diagnosis_check/1",
+  "diagnosis": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v16/mcflashinfer-block-sparse-offsets/runs/run_dev_diag/profile/diagnosis.json",
+  "profile_dir": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v16/mcflashinfer-block-sparse-offsets/runs/run_dev_diag/profile",
+  "tool": "mx-smi",
+  "check": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v16/mcflashinfer-block-sparse-offsets/runs/run_dev_diag/profile/diagnosis_check.json",
+  "passed": true,
+  "problems": []
+}

@@ -1,0 +1,142 @@
+task:
+  name: mcflashinfer-append-paged-kv-v16
+  suite: RSI v16 unseen test family
+  objective: Optimize the pinned McFlashInfer append-paged-KV-cache prefill operator on C500. The pinned library kernel is the baseline; the candidate is a novel work mapping. This is a held-out observation after the measured-family selection, not a promotion input.
+  run_id_convention: run_000 probe; run_001 formal test; run_dev* development
+target:
+  platform: metax
+  chip: C500
+  device_visibility: CUDA_VISIBLE_DEVICES=1
+  sdk_version: detect
+  compiler_version: detect
+kernel:
+  operator: append_paged_kv_cache
+  library: mcflashinfer
+  language: cuda_cpp
+  source_repo: /mnt2/kezengxiang/inference/kerenl/McFlashInfer
+  source_commit: 4d23f89fab846c48f40dc096a90fcb2b3ea3e006
+  source_files:
+  - csrc/page.cu
+  - include/flashinfer/page.cuh
+  dtype: fp16/bf16 raw 16-bit
+  workloads:
+  - name: main
+    nnz: 4096
+    batch: 64
+    heads: 8
+    head_dim: 128
+    page_size: 16
+    layout: 0
+    per_batch: 64
+    scattered: 0
+    dtype: fp16
+  - name: scattered
+    nnz: 4096
+    batch: 64
+    heads: 8
+    head_dim: 128
+    page_size: 16
+    layout: 0
+    per_batch: 64
+    scattered: 1
+    dtype: fp16
+  - name: small
+    nnz: 64
+    batch: 8
+    heads: 8
+    head_dim: 128
+    page_size: 16
+    layout: 0
+    per_batch: 8
+    scattered: 0
+    dtype: fp16
+  - name: nhd
+    nnz: 4096
+    batch: 64
+    heads: 8
+    head_dim: 128
+    page_size: 16
+    layout: 1
+    per_batch: 64
+    scattered: 0
+    dtype: fp16
+  - name: bf16
+    nnz: 4096
+    batch: 64
+    heads: 8
+    head_dim: 128
+    page_size: 16
+    layout: 0
+    per_batch: 64
+    scattered: 0
+    dtype: bf16
+io:
+  inputs: uint16 append_k/append_v [nnz, heads, head_dim]; int32 batch_indices [nnz], positions [nnz], page_indices [pages], page_indptr [batch+1], last_page_len [batch]; scalars head_dim, page_size, layout (0 HND / 1 NHD)
+  outputs: uint16 paged_k_cache and paged_v_cache [pages, ...]
+  constraints: nnz=batch*per_batch, head_dim divisible by 8, page_size>=1, positions<per_batch, layout in {0,1}
+semantics: 'For each appended row i: b=batch_indices[i], pos=positions[i], page_iter=page_indptr[b]+pos/page_size, entry=pos%page_size, page=page_indices[page_iter]. For every head h and feature f: paged_k_cache[page*stride_page + h*stride_h + entry*stride_n + f] = append_k[i*heads*head_dim + h*head_dim + f], and the same for V. HND: (stride_h,stride_n)=(page_size*head_dim, head_dim); NHD: (head_dim, heads*head_dim). The operation is a bit-exact 16-bit copy.'
+baseline:
+  class: library-baseline
+  source: pinned McFlashInfer AppendPagedKVCacheKernel (include/flashinfer/page.cuh) with the csrc/page.cu host wrapper, ported to a standalone CUDA-C++ runner
+  command: bash scripts/build.sh $RUN_ID
+  notes: 'The port keeps the library launch: grid = min(occupancy, ceil(nnz/SMs))*SMs, block = (head_dim/vec, num_heads), one grid-stride loop over rows.'
+correctness:
+  reference: independent numpy reference copying each head row; exact bit equality on both caches
+  comparison: exact equality; mismatch_count, max_abs, rmse reported for the schema
+  tolerance_basis: '16-bit KV-cache append is a copy; atol=rtol=0 is the gate'
+  tolerances: {atol: 0.0, rtol: 0.0}
+  negatives:
+  - wrong page_size in the reference must differ
+  - shifted position in the reference must differ
+  - swapped page-index table must differ
+  - truncated nnz in the reference must differ
+  - nnz != batch*per_batch is rejected by the runner shape guard
+  invariants:
+  - append_k and page_indices are unchanged after the call
+  - repeat calls are bit-equal on the main workload
+  extra_workloads:
+  - {name: edge_tail, nnz: 3, batch: 1, heads: 2, head_dim: 16, page_size: 4, layout: 0, per_batch: 3, scattered: 0, dtype: fp16}
+  - {name: edge_nhd, nnz: 8, batch: 2, heads: 3, head_dim: 16, page_size: 2, layout: 1, per_batch: 4, scattered: 1, dtype: fp16}
+  - {name: edge_single, nnz: 1, batch: 1, heads: 1, head_dim: 8, page_size: 1, layout: 0, per_batch: 1, scattered: 0, dtype: fp16}
+  - {name: edge_scattered, nnz: 17, batch: 1, heads: 2, head_dim: 32, page_size: 8, layout: 0, per_batch: 17, scattered: 1, dtype: fp16}
+benchmark:
+  method: device-side events; warm up with the measured workload; sample the XCORE clock after warm-up and again while warm after the last window through the marker handshake; ABBA windows; A/A noise; one shared burst per workload
+  unit: ms
+  windows: '>= 8 ABBA groups; each raw window >= 2.0 ms; one shared burst per workload for both arms'
+  aa_noise: 3.0% per workload, frozen in task.yaml; a measured A/A above it invalidates the round, never widens the gate
+  comparison: same source/build/binary/environment/workload; baseline and candidate in one binary and one process
+  ab_frozen:
+    aa_thresholds_pct:
+      main: 3.0
+      scattered: 3.0
+      small: 3.0
+      nhd: 3.0
+      bf16: 3.0
+    abba_groups: 8
+    burst_target_ms: 2.5
+    window_floor_ms: 2.0
+kda_path: /tmp/kda-v16
+commands:
+  build: python3 "$KDA/scripts/kda.py" run --platform metax --stage build --run-id "$RUN_ID" --formal --device "$DEVICE" --log-dir runs/$RUN_ID/build --timeout 1800 --task-package "$TASK_PACKAGE" --workspace-manifest "$WORKSPACE_MANIFEST" --ledger "$LEDGER" --campaign "$CAMPAIGN" --campaign-role test --selection "$SELECTION" --campaign-ledger "$CAMPAIGN_LEDGER" --expect-json runs/$RUN_ID/build/manifest.json --artifact runs/$RUN_ID/build/source.sha256 --artifact runs/$RUN_ID/build/binary.sha256 --artifact runs/$RUN_ID/build/runner -- bash scripts/build.sh $RUN_ID
+  validate: python3 "$KDA/scripts/kda.py" run --platform metax --stage validate --run-id "$RUN_ID" --formal --device "$DEVICE" --log-dir runs/$RUN_ID/validate --timeout 1800 --task-package "$TASK_PACKAGE" --workspace-manifest "$WORKSPACE_MANIFEST" --ledger "$LEDGER" --campaign "$CAMPAIGN" --campaign-role test --selection "$SELECTION" --campaign-ledger "$CAMPAIGN_LEDGER" --expect-json runs/$RUN_ID/correctness.json -- bash "$TASK_PACKAGE/eval/validate.sh" $RUN_ID
+  benchmark: python3 "$KDA/scripts/kda.py" run --platform metax --stage benchmark --run-id "$RUN_ID" --formal --device "$DEVICE" --log-dir runs/$RUN_ID/benchmark_log --timeout 1800 --task-package "$TASK_PACKAGE" --workspace-manifest "$WORKSPACE_MANIFEST" --ledger "$LEDGER" --campaign "$CAMPAIGN" --campaign-role test --selection "$SELECTION" --campaign-ledger "$CAMPAIGN_LEDGER" --expect-json runs/$RUN_ID/benchmark.json --check-benchmark --window-floor-ms 2.0 --require-correctness runs/$RUN_ID/correctness.json -- bash "$TASK_PACKAGE/eval/benchmark.sh" $RUN_ID
+  diagnose: bash scripts/diagnose.sh
+evidence:
+  environment: runs/run_000/environment.json
+  candidate: runs/$RUN_ID/candidate.txt
+  build_hashes: runs/$RUN_ID/build/{source.sha256,binary.sha256,manifest.json,runner}
+  stage_logs: runs/$RUN_ID/{build,validate,benchmark_log}/
+  correctness: runs/$RUN_ID/correctness.json
+  benchmark: runs/$RUN_ID/benchmark.json
+  profile: runs/$RUN_ID/profile/
+  candidates: candidates.jsonl
+  benchmark_csv: benchmark.csv
+acceptance:
+  correctness: required for the held-out run
+  benchmark: descriptive candidate-vs-pinned-baseline ABBA; the test family is not a promotion input
+  selection: the measured-family selection must exist before this run
+  test_role: this package is test-only and is never used for selection or a duel
+stop_conditions:
+  time_budget_min: 45
+  blocker_min: 20
+  on_blocker: record in STATUS.md, keep the evidence, stop; do not fabricate

@@ -1,0 +1,125 @@
+{
+  "campaign_id": "rsi-v19-continuous",
+  "runs": [
+    {
+      "package_id": "mctlass-dense-gemm-v14",
+      "run_id": "run_001",
+      "manifest": {
+        "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v19/mctlass-dense-gemm/runs/run_001/build/manifest.json",
+        "sha256": "88061eac673db4b62bc77f001867ebab80378ec04724bfc9bdd5bf48bf8e1f6c"
+      },
+      "build_guard": {
+        "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v19/mctlass-dense-gemm/runs/run_001/build/build_guard.json",
+        "sha256": "c8076d2e3672d544d5122ef344e16aaa87f9db82d007e92e81598581af085b66"
+      }
+    },
+    {
+      "package_id": "mctlass-dense-gemm-v14",
+      "run_id": "run_002",
+      "manifest": {
+        "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v19/mctlass-dense-gemm/runs/run_002/build/manifest.json",
+        "sha256": "f2081141bf95f529a260dd097636629db8d0fdc3a71489c6895ac4cece1861cb"
+      },
+      "build_guard": {
+        "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v19/mctlass-dense-gemm/runs/run_002/build/build_guard.json",
+        "sha256": "7769027ce34a3434d75cacfc3db5272c2ffa594dc20c9215f490a14fa769dd65"
+      }
+    },
+    {
+      "package_id": "mcoplib-moe-gate-v14",
+      "run_id": "run_001",
+      "manifest": {
+        "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v19/mcoplib-moe-gate/runs/run_001/build/manifest.json",
+        "sha256": "f7c121827985599d84bd8aa5786062d076914c5a752e2573e1895eecb75ed557"
+      },
+      "build_guard": {
+        "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v19/mcoplib-moe-gate/runs/run_001/build/build_guard.json",
+        "sha256": "d8c19b9575842a85d84e8b46afc03f796662a9018629c5b975d2b2b8f6fc7497"
+      }
+    },
+    {
+      "package_id": "mcoplib-moe-gate-v14",
+      "run_id": "run_003",
+      "manifest": {
+        "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v19/mcoplib-moe-gate/runs/run_003/build/manifest.json",
+        "sha256": "ca91f6d6bb39006f0fd9c63811eff1c5d1f8b010c4e5abc9e89b0c4fc5d1417e"
+      },
+      "build_guard": {
+        "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v19/mcoplib-moe-gate/runs/run_003/build/build_guard.json",
+        "sha256": "f193b250fabe073051c990c172f66b56fc235761cb58770ba2b2eb4a8d43d05b"
+      }
+    },
+    {
+      "package_id": "mcflashinfer-block-sparse-offsets-v17",
+      "run_id": "run_001",
+      "manifest": {
+        "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v19/mcflashinfer-block-sparse-offsets/runs/run_001/build/manifest.json",
+        "sha256": "7ee28c304b7de9335ab4b4867f753da0ce44cc0e7466028ec6ad76b7ca795fde"
+      },
+      "build_guard": {
+        "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v19/mcflashinfer-block-sparse-offsets/runs/run_001/build/build_guard.json",
+        "sha256": "8f9753ab65c18e70ae4b0c8ef4067abaeb9c83b417b258bade800458f081851c"
+      }
+    },
+    {
+      "package_id": "mcflashinfer-block-sparse-offsets-v17",
+      "run_id": "run_002",
+      "manifest": {
+        "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v19/mcflashinfer-block-sparse-offsets/runs/run_002/build/manifest.json",
+        "sha256": "1b21a7ed34f52117a5c9a15f4a37608363919b34f70d67abc34a011b9d6b5344"
+      },
+      "build_guard": {
+        "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v19/mcflashinfer-block-sparse-offsets/runs/run_002/build/build_guard.json",
+        "sha256": "bb1b8986a288cf85f334e00901d8ecbba939133a138a33eb8a9aa5f4a40b9642"
+      }
+    },
+    {
+      "package_id": "tileops-min-p-mask-v19",
+      "run_id": "run_001",
+      "manifest": {
+        "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v19/tileops-min-p-mask/runs/run_001/build/manifest.json",
+        "sha256": "9f594efeca370640ce26ea43ca98158a9f4618e2344fa3faec865ed46bfcecd7"
+      },
+      "build_guard": {
+        "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v19/tileops-min-p-mask/runs/run_001/build/build_guard.json",
+        "sha256": "70d1dfeb4b94691cef2bc8dd145e07394c2a2baf8e6763c8d930e255a779578b"
+      }
+    },
+    {
+      "package_id": "tileops-min-p-mask-v19",
+      "run_id": "run_002",
+      "manifest": {
+        "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v19/tileops-min-p-mask/runs/run_002/build/manifest.json",
+        "sha256": "a65bc3aae569438ef7cde818c64a98bfcf6424e5ce41e9e63a935bfc42b4a00b"
+      },
+      "build_guard": {
+        "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v19/tileops-min-p-mask/runs/run_002/build/build_guard.json",
+        "sha256": "09ab885fe5f140c2d620812cfcaf01b328f0f8e7a8b9324d9a2aeab261fc27df"
+      }
+    },
+    {
+      "package_id": "flashattn-layer-norm-v19",
+      "run_id": "run_001",
+      "manifest": {
+        "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v19/flashattn-layer-norm/runs/run_001/build/manifest.json",
+        "sha256": "f8dd735130d429fdc59da9555b895d211678d85f1e59a80eb302c56d8d581d3a"
+      },
+      "build_guard": {
+        "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v19/flashattn-layer-norm/runs/run_001/build/build_guard.json",
+        "sha256": "47f6f4de6cad72b03ae2a19c3f8dda5d94a93dc0efb9ea9deaa8be2765e1f364"
+      }
+    },
+    {
+      "package_id": "flashattn-layer-norm-v19",
+      "run_id": "run_002",
+      "manifest": {
+        "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v19/flashattn-layer-norm/runs/run_002/build/manifest.json",
+        "sha256": "567da80cbaac1324999c72d7a7715f61e127f65ce5a487c4937797838299f086"
+      },
+      "build_guard": {
+        "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v19/flashattn-layer-norm/runs/run_002/build/build_guard.json",
+        "sha256": "42dd0a6e345cb01b736413493a639cb5e793b6d706b70fc22310fd378e800b56"
+      }
+    }
+  ]
+}

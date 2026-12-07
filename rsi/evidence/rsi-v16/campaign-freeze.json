@@ -1,0 +1,84 @@
+{
+  "campaign_id": "rsi-v16-continuous-2",
+  "manifest_path": "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/campaign-v16/campaign.yaml",
+  "manifest_sha256": "90f3f31b49f74384efb42f527a74d426025e253d767554657e62fe2387bc196e",
+  "split_sha256": "566d297adb57faf2742f9cc8e70e106e16380fcc952c20f037ac1733d655c8b8",
+  "kda_commit": "803c850129e498177e5c48a9669a4cc8ee1bae54",
+  "wiki_commit": "a732292396d61d1dadf14d689c6c5b0d40a05a8b",
+  "variance_pilot": {
+    "path": "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/campaign-v14/variance-pilot.json",
+    "sha256": "46528f56689562734b39ca753b2c415518cb6f4a0ca3aa4be92069f6318de2e8",
+    "chosen_estimator": "arm-median-half-split"
+  },
+  "packages": {
+    "mctlass-dense-gemm-v14": {
+      "path": "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/packages/mctlass-dense-gemm-v14",
+      "role": "measured",
+      "operator_family": "mctlass",
+      "manifest_sha256": "c0a270776ac530f0210860d42b8ea7ff975fefec56203cf1dc52533c1589ccd6",
+      "task_yaml_sha256": "9eb35fff6197895bf501929979f8528fb662d7aef837cfed0b5f42152b3ad35c",
+      "evaluator_hashes": {
+        "eval/benchmark.sh": "de9671ed3e9bdacd7ff12e76eb39c0c6c9d31fb3ec4b793cf732fe3ce7814ae4",
+        "eval/duel.sh": "3ae02e7dddd1946939528cd9deac6ab0a8465e61978803eed809b92de29ef7ad",
+        "eval/make_benchmark.py": "5cb4d736b29ce6e92b21ca680e3a1930079d78115a0299195f1b43a41cd59007",
+        "eval/make_duel.py": "8d4c61b5bf10ba01938aacee0ee6d64ef672733b791f480a90f0ee08524fc6bb",
+        "eval/validate.py": "052aa3d14f9d74de088b12b8e452778d7a42a0272e75c7001d97f41ddf5380d0",
+        "eval/validate.sh": "9d8a96e9367051a76329e348467b643481242f2bd74eff17c66e4c51663711a8",
+        "reference.py": "da6782c649d85499c5aa7bbd6026aac075023579acc1880bda9e6deefe0c0b59"
+      },
+      "held_out_sha256": "3f647f6dc23977199fbfe25ee1a57dc0edc7ba683d6770171145fcfc34ac32b1"
+    },
+    "mcoplib-moe-gate-v14": {
+      "path": "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/packages/mcoplib-moe-gate-v14",
+      "role": "measured",
+      "operator_family": "mcoplib",
+      "manifest_sha256": "203ea46d0ef8d00c0151abfe9e613d5c0a9ec90db6fe3c0e4c6d80c0b81fd407",
+      "task_yaml_sha256": "d158583a6ef8bca255c29ce02c66e560b513e6bc64c05e3cdf5b96163034e302",
+      "evaluator_hashes": {
+        "bench/correctness.py": "b90991d78f1a2404cbd5233f1fbd7ebddc030b5934ee033b2bac53476db9b96a",
+        "bench/duel_runner.py": "2b5c2a71bd9d4fdbe65e82620a73c2360e7252768af6064b142c8bf4c64ac5a6",
+        "bench/merge_benchmark.py": "24d857430b166ae2200ec7488a231252424b0fa3403381e38f9692d1626bd5ba",
+        "bench/runner.py": "4e0ca910ceb4e148c03e2891136b5371e686b5e12ef6c14817be9789247e8919",
+        "eval/benchmark.sh": "8de63f21952bc7554d3bf4314aa37df0e1cb96820044583a83cf0ccdb999e7c4",
+        "eval/duel.sh": "da7266c49422162898eaa673e417c3f85173e22e40c912b77de0df204d0aa242",
+        "eval/make_duel.py": "177eeeb4e021c1462d09c98b73b6c979f007065b511dd26d4bc1ec6c0e01830b",
+        "eval/validate.sh": "a1adeb6362e08a842b152c56d3180d702eeca7f8f9465757f44b10eee8f6aab8",
+        "reference.py": "d24a82ea9e3f57297384014f2c9d85806c91981a9d9f5f531b43483fca0cddfd"
+      },
+      "held_out_sha256": null
+    },
+    "mcflashinfer-block-sparse-offsets-v16": {
+      "path": "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/packages/mcflashinfer-block-sparse-offsets-v16",
+      "role": "measured",
+      "operator_family": "mcflashinfer-block-sparse-offsets",
+      "manifest_sha256": "c65431059c1b52ce3bd7c972173bbb93c7b0b6664783ab1e274d6bad981c8e37",
+      "task_yaml_sha256": "927a2d3e4e939d446c814d8e4266ce49f690a0f38d375e6efe3689de43ac6181",
+      "evaluator_hashes": {
+        "eval/benchmark.sh": "59f1781c528334b7d3d63c9152ec83906e29b49a4b9b1dbd7e50079e11adfc5d",
+        "eval/make_benchmark.py": "5327d817fba0ad8252353b4090330d81780be8ec5504b4e86dc74003ba147fbb",
+        "eval/validate.py": "cd9b43e97374eea253f22c56c94a2a1474eb493de40ed3ab5dd5ea88263f5559",
+        "eval/validate.sh": "13bee8d0d2108b34a86f8f868c39e284174f94b5db1601d3fcc8dc3b281135b3",
+        "reference.py": "63e1bd59555091a496295e30f5892ad096b1d01fb8df60afcf2494d80ad46866",
+        "eval/duel.sh": "a0502a008c10fbb0a1edfad2e6327f63abdc4ed83b7e3c4dedd164cc174c2d22",
+        "eval/make_duel.py": "6444c7498b7de0a735633582485de18f5bd45c6edc1b6b9a0e5ca5f6b2a3d7b1"
+      },
+      "held_out_sha256": null
+    },
+    "mcflashinfer-append-paged-kv-v16": {
+      "path": "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/packages/mcflashinfer-append-paged-kv-v16",
+      "role": "test",
+      "operator_family": "mcflashinfer-append-paged-kv",
+      "manifest_sha256": "2bb61900ccac524cd3227b3abae653ac20b3009db30973989bf4aa1d9af0f687",
+      "task_yaml_sha256": "ebe271b6f5d628319543f44e8b480ee9e04fa0dc20de4ee3459ffc71a081dfd9",
+      "evaluator_hashes": {
+        "eval/benchmark.sh": "27a8876d4d13abf5492c71d319f376f31d28f5e6a868133f55a1060fac443773",
+        "eval/make_benchmark.py": "5b6c34b79042ccde2e2b0ca71e830ec023b20cd264c6a1967093cae00b9385c5",
+        "eval/validate.py": "1ed12004fdb566b6edf7c8974198ea23e8dc2f16d67cc6dc175b0e6a8004952b",
+        "eval/validate.sh": "13bee8d0d2108b34a86f8f868c39e284174f94b5db1601d3fcc8dc3b281135b3",
+        "reference.py": "e58d9539b4839a160e71b6386d02d07df1ba63f0413a5af56b73b036020a4eb1"
+      },
+      "held_out_sha256": null
+    }
+  },
+  "frozen_at": "2026-12-05T21:05:13.361834+00:00"
+}

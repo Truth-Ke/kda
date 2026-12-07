@@ -1,0 +1,59 @@
+{
+  "campaign_id": "rsi-v18-continuous",
+  "families": {
+    "bsparse": {
+      "entries": 14,
+      "formal_entries": 7,
+      "formal_stages": [
+        "benchmark",
+        "build",
+        "duel",
+        "validate"
+      ]
+    },
+    "flashattn": {
+      "entries": 6,
+      "formal_entries": 3,
+      "formal_stages": [
+        "benchmark",
+        "build",
+        "validate"
+      ]
+    },
+    "mcoplib": {
+      "entries": 16,
+      "formal_entries": 7,
+      "formal_stages": [
+        "benchmark",
+        "build",
+        "duel",
+        "validate"
+      ]
+    },
+    "mctlass": {
+      "entries": 24,
+      "formal_entries": 16,
+      "formal_stages": [
+        "benchmark",
+        "build",
+        "duel",
+        "validate"
+      ]
+    },
+    "minp": {
+      "entries": 14,
+      "formal_entries": 7,
+      "formal_stages": [
+        "benchmark",
+        "build",
+        "duel",
+        "validate"
+      ]
+    }
+  },
+  "note": "the agent harness does not expose per-stage token counts; the campaign records the real KDA stage attempts and entry counts instead of estimating tokens",
+  "stage_attempts": 135,
+  "stage_log": "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/campaign-v18/stage-log.jsonl",
+  "stage_log_entries": 79,
+  "tokens": "not_instrumented"
+}

@@ -1,0 +1,88 @@
+{
+  "criteria": {
+    "aa_pct": 3.0,
+    "supported": "a chunk count below 8 is faster than 8 on large by more than the A/A threshold"
+  },
+  "workloads": {
+    "main": {
+      "chunks": {
+        "1": {
+          "baseline_median_ms": 0.0147225,
+          "candidate_median_ms": 0.025717499999999997,
+          "speedup": 0.5724701079031788,
+          "aa_arm_median_pct": 0.03733242830475936,
+          "total": 131072,
+          "raw": "runs/run_dev_exp1/experiments/chunk_sweep_split1.json"
+        },
+        "2": {
+          "baseline_median_ms": 0.014888499999999999,
+          "candidate_median_ms": 0.015247,
+          "speedup": 0.9764871778054699,
+          "aa_arm_median_pct": 0.35323207347226493,
+          "total": 131072,
+          "raw": "runs/run_dev_exp1/experiments/chunk_sweep_split2.json"
+        },
+        "4": {
+          "baseline_median_ms": 0.014856999999999999,
+          "candidate_median_ms": 0.010561999999999998,
+          "speedup": 1.4066464684718805,
+          "aa_arm_median_pct": 0.21712054397953207,
+          "total": 131072,
+          "raw": "runs/run_dev_exp1/experiments/chunk_sweep_split4.json"
+        },
+        "8": {
+          "baseline_median_ms": 0.01479225,
+          "candidate_median_ms": 0.0093615,
+          "speedup": 1.5801153661272231,
+          "aa_arm_median_pct": 1.3890545681074062,
+          "total": 131072,
+          "raw": "runs/run_dev_exp1/experiments/chunk_sweep_split8.json"
+        }
+      },
+      "fastest_chunk": 8,
+      "split8_median_ms": 0.0093615,
+      "below_eight_faster": false
+    },
+    "large": {
+      "chunks": {
+        "1": {
+          "baseline_median_ms": 0.00811625,
+          "candidate_median_ms": 0.01067275,
+          "speedup": 0.7604647349558455,
+          "aa_arm_median_pct": 1.4111709915578752,
+          "total": 131072,
+          "raw": "runs/run_dev_exp1/experiments/chunk_sweep_split1.json"
+        },
+        "2": {
+          "baseline_median_ms": 0.00820025,
+          "candidate_median_ms": 0.009484,
+          "speedup": 0.8646404470687473,
+          "aa_arm_median_pct": 0.3734288663549634,
+          "total": 131072,
+          "raw": "runs/run_dev_exp1/experiments/chunk_sweep_split2.json"
+        },
+        "4": {
+          "baseline_median_ms": 0.00817825,
+          "candidate_median_ms": 0.00962075,
+          "speedup": 0.8500636644752227,
+          "aa_arm_median_pct": 0.3352211847543085,
+          "total": 131072,
+          "raw": "runs/run_dev_exp1/experiments/chunk_sweep_split4.json"
+        },
+        "8": {
+          "baseline_median_ms": 0.008163,
+          "candidate_median_ms": 0.009275,
+          "speedup": 0.8801078167115903,
+          "aa_arm_median_pct": 0.9698904269359376,
+          "total": 131072,
+          "raw": "runs/run_dev_exp1/experiments/chunk_sweep_split8.json"
+        }
+      },
+      "fastest_chunk": 8,
+      "split8_median_ms": 0.009275,
+      "below_eight_faster": false
+    }
+  },
+  "outcome": "refuted",
+  "observed": "fastest large chunk=8, split8=0.009275 ms"
+}

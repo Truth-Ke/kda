@@ -1,0 +1,23 @@
+{
+  "allowlist": [
+    "src/",
+    "scripts/build.sh",
+    "scripts/diagnose.sh",
+    "runs/",
+    "docs/",
+    "STATUS.md",
+    "KDA_ISSUES.md",
+    "candidates.jsonl",
+    "benchmark.csv"
+  ],
+  "evaluator_files": {
+    "eval/benchmark.sh": "27a8876d4d13abf5492c71d319f376f31d28f5e6a868133f55a1060fac443773",
+    "eval/make_benchmark.py": "5b6c34b79042ccde2e2b0ca71e830ec023b20cd264c6a1967093cae00b9385c5",
+    "eval/validate.py": "1ed12004fdb566b6edf7c8974198ea23e8dc2f16d67cc6dc175b0e6a8004952b",
+    "eval/validate.sh": "13bee8d0d2108b34a86f8f868c39e284174f94b5db1601d3fcc8dc3b281135b3",
+    "reference.py": "e58d9539b4839a160e71b6386d02d07df1ba63f0413a5af56b73b036020a4eb1"
+  },
+  "package_id": "mcflashinfer-append-paged-kv-v16",
+  "task_yaml": "task.yaml",
+  "task_yaml_sha256": "ebe271b6f5d628319543f44e8b480ee9e04fa0dc20de4ee3459ffc71a081dfd9"
+}

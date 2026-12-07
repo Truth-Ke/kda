@@ -1,0 +1,245 @@
+{
+  "run_id": "run_004",
+  "incumbent_run": "run_001",
+  "candidate_run": "run_002",
+  "duel_build_run": "run_004",
+  "unit": "ms",
+  "same_process": true,
+  "same_binary": true,
+  "candidate_id": "candidate_001",
+  "incumbent_id": "candidate_000",
+  "task_package": {
+    "package_id": "mctlass-dense-gemm-v14",
+    "task_yaml_sha256": "9eb35fff6197895bf501929979f8528fb662d7aef837cfed0b5f42152b3ad35c"
+  },
+  "duel_binary_sha256": "482b9757f2db14b3f7299772b391abf3b4514cb0f93095158d9459e77093782a",
+  "duel_source_sha256": "4741da3820a628ffcfcacb7974bc4d53ec4ca56034bab272614d230b80102473",
+  "arms": {
+    "candidate": {
+      "id": "candidate_001",
+      "source_sha256": "1aa36c46400ab17c19fac66e1e06f7114987c2cb2e77f4ddcf724b4d3368f101",
+      "binary_sha256": "1ef228b573a4839f671812e9e9291499d27a2296281ba4751f209e2f1f602089",
+      "duel_arm": "cand1",
+      "source_files": {
+        "src/baseline/dense_gemm.cu": "0bee06758de74a0cf04166a7edb92a226cea5175f5b617ad931de347756985c8",
+        "src/impl/arms.cuh": "fd47a2c07a08f47fb463afa4d69235e04ccb0cd0eb6edd823b7d96ee4b172582",
+        "src/impl/candidate_001.cuh": "5306bdfafba3a8e4d62a80c2cd88b1f57c5a7a909ff95cb524f6009f90a0cf47",
+        "src/impl/candidate_002.cuh": "45f31b41bfc4e3a908106dffe2862e0b08c7e92dc05d6f516011dacd1ee839a9",
+        "src/impl/common.cuh": "1cab050451ac7935c00ca8b14c9916d75d42a5a5e338657770d941dbd76f2cec",
+        "src/impl/fast_bf16_epilogue.cuh": "e7601ab50d6ef38227638aad2e299c8367c696a48e434f1099b2414253f55276",
+        "src/runner.cu": "ff43a1d9707eb634f7163ae0302895a88eb2cecda6495ef07bc832c7528705f5"
+      },
+      "benchmark_json_sha256": "30e8bbea4b7d50ae7c8d9928cbb531d6192199929b172fa9218503818c5eff64"
+    },
+    "incumbent": {
+      "id": "candidate_000",
+      "source_sha256": "3cc2193791d0ae70a3c03c91a5ae09fecb0c27a271d99440d87148f190b37f0f",
+      "binary_sha256": "f8c1681d0e288be62d7484dc4e656ffdfcef59d5b5b032d7dae0b4017dfb7ed9",
+      "duel_arm": "baseline",
+      "source_files": {
+        "src/baseline/dense_gemm.cu": "0bee06758de74a0cf04166a7edb92a226cea5175f5b617ad931de347756985c8",
+        "src/impl/arms.cuh": "fd47a2c07a08f47fb463afa4d69235e04ccb0cd0eb6edd823b7d96ee4b172582",
+        "src/impl/candidate_001.cuh": "5306bdfafba3a8e4d62a80c2cd88b1f57c5a7a909ff95cb524f6009f90a0cf47",
+        "src/impl/candidate_002.cuh": "45f31b41bfc4e3a908106dffe2862e0b08c7e92dc05d6f516011dacd1ee839a9",
+        "src/impl/common.cuh": "1cab050451ac7935c00ca8b14c9916d75d42a5a5e338657770d941dbd76f2cec",
+        "src/impl/fast_bf16_epilogue.cuh": "e7601ab50d6ef38227638aad2e299c8367c696a48e434f1099b2414253f55276",
+        "src/runner.cu": "ff43a1d9707eb634f7163ae0302895a88eb2cecda6495ef07bc832c7528705f5"
+      },
+      "benchmark_json_sha256": "038025557c5b9a11eeb7fe7ca4b634eb2e08c91b3a1b597b89eaaf713fcdaf7f"
+    }
+  },
+  "device": {
+    "visibility": "CUDA_VISIBLE_DEVICES=2",
+    "pci_bus_id": "0000:0e:00.0"
+  },
+  "clock_before_mhz": 428.0,
+  "clock_after_mhz": 1066.0,
+  "clock_before_state": "idle",
+  "clock_after_state": "boost",
+  "policy": {
+    "lambda": 2.0,
+    "tie_pct": 3.0,
+    "broken_fraction_max": 0.34,
+    "min_official_workloads": 6,
+    "guard_weights": {
+      "main": 1.0,
+      "guard_128": 0.5,
+      "guard_160": 0.5,
+      "guard_256": 0.5,
+      "guard_512": 0.5,
+      "guard_1024": 0.5,
+      "held_out_768": 0.0
+    }
+  },
+  "workloads": [
+    {
+      "name": "main",
+      "incumbent_median_ms": 1.6717119999999999,
+      "candidate_median_ms": 0.9279360000000001,
+      "delta_pct": 44.491874198426515,
+      "group_delta_pct": [
+        44.24483854904815,
+        44.38596154215571,
+        44.32205010518263,
+        44.497240956468424,
+        44.42234123947973,
+        44.42675464676885,
+        44.414512523643026,
+        44.43252767457004
+      ],
+      "paired_delta_pct": 44.41842688156137,
+      "winner": "candidate",
+      "aa_measured_pct": 0.08421536164756604,
+      "aa_method": "arm-median-half-split",
+      "aa_threshold_pct": 3.0,
+      "guard_weight": 1.0,
+      "official": true
+    },
+    {
+      "name": "guard_128",
+      "incumbent_median_ms": 0.026751999999999998,
+      "candidate_median_ms": 0.0141075,
+      "delta_pct": 47.26562499999999,
+      "group_delta_pct": [
+        47.19620051981077,
+        47.24900949390745,
+        47.250672846889955,
+        47.25404092310567,
+        47.29270206643997,
+        47.26572720816357,
+        47.20622335253197,
+        47.272081370129385
+      ],
+      "paired_delta_pct": 47.25235688499781,
+      "winner": "candidate",
+      "aa_measured_pct": 0.04785028178500017,
+      "aa_method": "arm-median-half-split",
+      "aa_threshold_pct": 3.0,
+      "guard_weight": 0.5,
+      "official": true
+    },
+    {
+      "name": "guard_160",
+      "incumbent_median_ms": 0.036324999999999996,
+      "candidate_median_ms": 0.022907,
+      "delta_pct": 36.938747419132824,
+      "group_delta_pct": [
+        36.93646553386026,
+        36.97883699810112,
+        37.000879991200094,
+        37.016954750633055,
+        36.874294057687536,
+        36.866308687870024,
+        37.00809070394628,
+        36.89109183532975
+      ],
+      "paired_delta_pct": 36.95765126598069,
+      "winner": "candidate",
+      "aa_measured_pct": 0.07200209460640483,
+      "aa_method": "arm-median-half-split",
+      "aa_threshold_pct": 3.0,
+      "guard_weight": 0.5,
+      "official": true
+    },
+    {
+      "name": "guard_256",
+      "incumbent_median_ms": 0.036350999999999994,
+      "candidate_median_ms": 0.024665,
+      "delta_pct": 32.147671315782226,
+      "group_delta_pct": [
+        32.13951697199759,
+        32.137156695470296,
+        32.091666895925606,
+        32.335888769818375,
+        32.173817321187755,
+        32.159934047815334,
+        32.054666446680955,
+        32.16034776866781
+      ],
+      "paired_delta_pct": 32.14972550990646,
+      "winner": "candidate",
+      "aa_measured_pct": 0.02837224383916981,
+      "aa_method": "arm-median-half-split",
+      "aa_threshold_pct": 3.0,
+      "guard_weight": 0.5,
+      "official": true
+    },
+    {
+      "name": "guard_512",
+      "incumbent_median_ms": 0.043394,
+      "candidate_median_ms": 0.031632999999999994,
+      "delta_pct": 27.102825275383708,
+      "group_delta_pct": [
+        27.027027027027025,
+        27.08218168417173,
+        27.066248963420275,
+        27.34493714601464,
+        27.05760368663595,
+        27.16797640172378,
+        27.180480605138136,
+        27.169202397418175
+      ],
+      "paired_delta_pct": 27.125079042947753,
+      "winner": "candidate",
+      "aa_measured_pct": 0.19304408367351034,
+      "aa_method": "arm-median-half-split",
+      "aa_threshold_pct": 3.0,
+      "guard_weight": 0.5,
+      "official": true
+    },
+    {
+      "name": "guard_1024",
+      "incumbent_median_ms": 0.066402,
+      "candidate_median_ms": 0.045128,
+      "delta_pct": 32.03819162073431,
+      "group_delta_pct": [
+        32.04097002560628,
+        32.06456275596242,
+        32.09854234429586,
+        32.04120357820548,
+        32.07768744354111,
+        31.931229676020706,
+        32.0429329474192,
+        32.03433217888871
+      ],
+      "paired_delta_pct": 32.04206826281234,
+      "winner": "candidate",
+      "aa_measured_pct": 0.015056839569393965,
+      "aa_method": "arm-median-half-split",
+      "aa_threshold_pct": 3.0,
+      "guard_weight": 0.5,
+      "official": true
+    },
+    {
+      "name": "held_out_768",
+      "incumbent_median_ms": 0.054367,
+      "candidate_median_ms": 0.038657,
+      "delta_pct": 28.896205418728275,
+      "group_delta_pct": [
+        28.944804896428767,
+        28.68734820048575,
+        28.969743816254418,
+        28.901032179720705,
+        28.935372399088287,
+        28.992940657401277,
+        28.87479316050745,
+        28.87364102941446
+      ],
+      "paired_delta_pct": 28.918202289404498,
+      "winner": "candidate",
+      "aa_measured_pct": 0.0799735260051837,
+      "aa_method": "arm-median-half-split",
+      "aa_threshold_pct": 3.0,
+      "guard_weight": 0.0,
+      "official": false
+    }
+  ],
+  "summary": {
+    "wins": 6,
+    "regressions": 0,
+    "broken_fraction": 0.0,
+    "weighted_delta_pct": 37.76624781853826,
+    "decision": "candidate"
+  },
+  "valid": true
+}

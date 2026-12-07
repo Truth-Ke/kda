@@ -1,0 +1,25 @@
+{
+  "allowlist": [
+    "src/",
+    "scripts/build.sh",
+    "scripts/diagnose.sh",
+    "runs/",
+    "docs/",
+    "STATUS.md",
+    "KDA_ISSUES.md",
+    "candidates.jsonl",
+    "benchmark.csv"
+  ],
+  "evaluator_files": {
+    "eval/benchmark.sh": "59f1781c528334b7d3d63c9152ec83906e29b49a4b9b1dbd7e50079e11adfc5d",
+    "eval/make_benchmark.py": "5327d817fba0ad8252353b4090330d81780be8ec5504b4e86dc74003ba147fbb",
+    "eval/validate.py": "cd9b43e97374eea253f22c56c94a2a1474eb493de40ed3ab5dd5ea88263f5559",
+    "eval/validate.sh": "13bee8d0d2108b34a86f8f868c39e284174f94b5db1601d3fcc8dc3b281135b3",
+    "reference.py": "63e1bd59555091a496295e30f5892ad096b1d01fb8df60afcf2494d80ad46866",
+    "eval/duel.sh": "a0502a008c10fbb0a1edfad2e6327f63abdc4ed83b7e3c4dedd164cc174c2d22",
+    "eval/make_duel.py": "6444c7498b7de0a735633582485de18f5bd45c6edc1b6b9a0e5ca5f6b2a3d7b1"
+  },
+  "package_id": "mcflashinfer-block-sparse-offsets-v16",
+  "task_yaml": "task.yaml",
+  "task_yaml_sha256": "927a2d3e4e939d446c814d8e4266ce49f690a0f38d375e6efe3689de43ac6181"
+}

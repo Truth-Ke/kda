@@ -1,0 +1,183 @@
+{
+  "campaign_id": "rsi-v18-continuous",
+  "checks": {
+    "freeze": {
+      "detail": [],
+      "passed": true
+    },
+    "ledger/mcflashinfer-block-sparse-offsets": {
+      "detail": {
+        "formal": 7,
+        "stages": [
+          "benchmark",
+          "build",
+          "duel",
+          "validate"
+        ],
+        "total": 14
+      },
+      "passed": true
+    },
+    "ledger/mcoplib": {
+      "detail": {
+        "formal": 7,
+        "stages": [
+          "benchmark",
+          "build",
+          "duel",
+          "validate"
+        ],
+        "total": 16
+      },
+      "passed": true
+    },
+    "ledger/mctlass": {
+      "detail": {
+        "formal": 16,
+        "stages": [
+          "benchmark",
+          "build",
+          "duel",
+          "validate"
+        ],
+        "total": 24
+      },
+      "passed": true
+    },
+    "ledger/tileops-min-p-mask": {
+      "detail": {
+        "formal": 7,
+        "stages": [
+          "benchmark",
+          "build",
+          "duel",
+          "validate"
+        ],
+        "total": 14
+      },
+      "passed": true
+    },
+    "lineage-evidence": {
+      "detail": [],
+      "passed": true
+    },
+    "negative-controls": {
+      "detail": {
+        "duel-pair-mismatch": true,
+        "freeze-lineage-mismatch": true,
+        "freeze-without-preflight": true,
+        "lineage-run-missing": true,
+        "selection-lineage-swap": true,
+        "selection-run-swap": true,
+        "test-package-duel": true,
+        "test-without-selection": true,
+        "test-workload-in-validation": true
+      },
+      "passed": true
+    },
+    "paired-items": {
+      "detail": {
+        "declared": 44,
+        "expected": 44
+      },
+      "passed": true
+    },
+    "selection": {
+      "detail": [],
+      "passed": true
+    },
+    "unseen-test": {
+      "detail": [],
+      "passed": true
+    }
+  },
+  "families": {
+    "mcflashinfer-block-sparse-offsets": {
+      "duel": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v18/mcflashinfer-block-sparse-offsets/runs/run_003/duel.json",
+      "passed": true,
+      "problems": []
+    },
+    "mcoplib": {
+      "duel": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v18/mcoplib-moe-gate/runs/run_005/duel.json",
+      "passed": true,
+      "problems": []
+    },
+    "mctlass": {
+      "duel": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v18/mctlass-dense-gemm/runs/run_004/duel.json",
+      "passed": true,
+      "problems": []
+    },
+    "tileops-min-p-mask": {
+      "duel": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v18/tileops-min-p-mask/runs/run_006/duel.json",
+      "passed": true,
+      "problems": []
+    }
+  },
+  "freeze_sha256": "bd42465ccafbaa0d4fa523764e0379471f744953ccdcb30af076eaed6d4f1102",
+  "ledgers": {
+    "mcflashinfer-block-sparse-offsets": {
+      "formal": 7,
+      "stages": [
+        "benchmark",
+        "build",
+        "duel",
+        "validate"
+      ],
+      "total": 14
+    },
+    "mcoplib": {
+      "formal": 7,
+      "stages": [
+        "benchmark",
+        "build",
+        "duel",
+        "validate"
+      ],
+      "total": 16
+    },
+    "mctlass": {
+      "formal": 16,
+      "stages": [
+        "benchmark",
+        "build",
+        "duel",
+        "validate"
+      ],
+      "total": 24
+    },
+    "tileops-min-p-mask": {
+      "formal": 7,
+      "stages": [
+        "benchmark",
+        "build",
+        "duel",
+        "validate"
+      ],
+      "total": 14
+    }
+  },
+  "lineage_record_sha256": "6e871e2d440fc45e9d21589ae391bfb1965f9140013e2768f07dd7de1fed339c",
+  "lineage_sha256": "8e239f742b135da0ad93f196ebad7e1244b0f5898f98a56f5a513537fc23c8d9",
+  "manifest_sha256": "599d2b03eb8173fe2868c5d020e93e840b582dd52a5ce3d499b7881b671336f0",
+  "negative_controls": {
+    "duel-pair-mismatch": true,
+    "freeze-lineage-mismatch": true,
+    "freeze-without-preflight": true,
+    "lineage-run-missing": true,
+    "selection-lineage-swap": true,
+    "selection-run-swap": true,
+    "test-package-duel": true,
+    "test-without-selection": true,
+    "test-workload-in-validation": true
+  },
+  "passed": true,
+  "problems": [],
+  "selection_sha256": "261b1cc1b035da5410470c2cf2e627fc6aa39aad4b1bccea36962e1b052bf2c6",
+  "workspaces": {
+    "flashattn": [],
+    "mcflashinfer-block-sparse-offsets": [],
+    "mcoplib": [],
+    "mctlass": [],
+    "tileops-min-p-mask": []
+  }
+}

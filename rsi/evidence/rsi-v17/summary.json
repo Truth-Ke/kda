@@ -1,0 +1,930 @@
+{
+  "campaign_id": "rsi-v17-continuous",
+  "manifest_sha256": "6dbb1344cd0c10af56f34d3d184824c34a59d6b727acdb78261c4c3becb09fc4",
+  "freeze_sha256": "32c6c8e68d87576476a61e1d9da7dfa7bea303de0713578a66c90b6b22c02930",
+  "preflight_sha256": "bb60ab43352529d218101a994f55087b98c2cf1a80a76074e4bfaad39b954472",
+  "selection_sha256": "3eb65882ab05df3590311a4742e61b256ad345ff112746a6565ff894025ca962",
+  "verification_passed": true,
+  "files": {
+    "campaign.yaml": {
+      "source": "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/campaign-v17/campaign.yaml",
+      "copy": "/tmp/kda-v17/docs/evidence/rsi-v17/campaign.yaml",
+      "sha256": "6dbb1344cd0c10af56f34d3d184824c34a59d6b727acdb78261c4c3becb09fc4"
+    },
+    "preflight-inputs.json": {
+      "source": "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/campaign-v17/preflight-inputs.json",
+      "copy": "/tmp/kda-v17/docs/evidence/rsi-v17/preflight-inputs.json",
+      "sha256": "2506305d3eebe40998da3a9f623db7dbff1bd5e9441402d7249d9d8be4b43d94"
+    },
+    "campaign-preflight.json": {
+      "source": "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/campaign-v17/campaign-preflight.json",
+      "copy": "/tmp/kda-v17/docs/evidence/rsi-v17/campaign-preflight.json",
+      "sha256": "bb60ab43352529d218101a994f55087b98c2cf1a80a76074e4bfaad39b954472"
+    },
+    "campaign-freeze.json": {
+      "source": "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/campaign-v17/campaign-freeze.json",
+      "copy": "/tmp/kda-v17/docs/evidence/rsi-v17/campaign-freeze.json",
+      "sha256": "32c6c8e68d87576476a61e1d9da7dfa7bea303de0713578a66c90b6b22c02930"
+    },
+    "experiments.jsonl": {
+      "source": "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/campaign-v17/experiments.jsonl",
+      "copy": "/tmp/kda-v17/docs/evidence/rsi-v17/experiments.jsonl",
+      "sha256": "44fb405decb7de46737f915154b55bdf98b2f0dec745e17c6189d7ff2349b7de"
+    },
+    "experiments_check.json": {
+      "source": "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/campaign-v17/experiments_check.json",
+      "copy": "/tmp/kda-v17/docs/evidence/rsi-v17/experiments_check.json",
+      "sha256": "5a01699825734ede7f1cef8a63af1f6c9bc1a33743d05b52b91973ad5e595faf"
+    },
+    "experiments_v17.jsonl": {
+      "source": "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/campaign-v17/experiments_v17.jsonl",
+      "copy": "/tmp/kda-v17/docs/evidence/rsi-v17/experiments_v17.jsonl",
+      "sha256": "f81409ce671a03a92c8e5a8426a74fb550a2b4ff187a64a715d6cef1b2e8e2a7"
+    },
+    "experiments_v17_check.json": {
+      "source": "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/campaign-v17/experiments_v17_check.json",
+      "copy": "/tmp/kda-v17/docs/evidence/rsi-v17/experiments_v17_check.json",
+      "sha256": "c25ed1fafc8a0c980de6f13efa836552c6c8e088123898efcf3de22b3939ab65"
+    },
+    "selection.json": {
+      "source": "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/campaign-v17/selection.json",
+      "copy": "/tmp/kda-v17/docs/evidence/rsi-v17/selection.json",
+      "sha256": "3eb65882ab05df3590311a4742e61b256ad345ff112746a6565ff894025ca962"
+    },
+    "test-decision.json": {
+      "source": "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/campaign-v17/test-decision.json",
+      "copy": "/tmp/kda-v17/docs/evidence/rsi-v17/test-decision.json",
+      "sha256": "18271e145f3c22e2d2724ea93438c7824f2229f075416c05ff79cf74bf3ab0e6"
+    },
+    "verification.json": {
+      "source": "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/campaign-v17/verification.json",
+      "copy": "/tmp/kda-v17/docs/evidence/rsi-v17/verification.json",
+      "sha256": "50a460db9e2bf9b26a195c99d91a497bd0475231740e8b4f526b80bf8ea31ba4"
+    },
+    "token-usage.json": {
+      "source": "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/campaign-v17/token-usage.json",
+      "copy": "/tmp/kda-v17/docs/evidence/rsi-v17/token-usage.json",
+      "sha256": "4eb27733e96e8d63d0a5aa59169df8caf4bfbeea98d423ee056cfc1d10ecb2be"
+    },
+    "query-regression.jsonl": {
+      "source": "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/campaign-v17/query-regression.jsonl",
+      "copy": "/tmp/kda-v17/docs/evidence/rsi-v17/query-regression.jsonl",
+      "sha256": "34a2d42498f516879d2c150db291a45ab5d13ffaae1c53b7dfd4be43af5a217d"
+    },
+    "wiki_candidates.jsonl": {
+      "source": "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/campaign-v17/wiki_candidates.jsonl",
+      "copy": "/tmp/kda-v17/docs/evidence/rsi-v17/wiki_candidates.jsonl",
+      "sha256": "56bf535fb427758ab8519383dca575ed2a29e9a5bcfac616824626d060e9c180"
+    },
+    "WIKI_ISSUES.md": {
+      "source": "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/campaign-v17/WIKI_ISSUES.md",
+      "copy": "/tmp/kda-v17/docs/evidence/rsi-v17/WIKI_ISSUES.md",
+      "sha256": "693d97b88b0f526de397c34d94008e302b0b3d3ce46a4d5c1d6614b4b186a9b8"
+    },
+    "benchmark-mctlass-run_001.json": {
+      "source": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v17/mctlass-dense-gemm/runs/run_001/benchmark.json",
+      "copy": "/tmp/kda-v17/docs/evidence/rsi-v17/benchmark-mctlass-run_001.json",
+      "sha256": "d87b7d489a694f405788b6b0a3d5a600e91ceeb79081541064e3dd392daa6a77"
+    },
+    "correctness-mctlass-run_001.json": {
+      "source": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v17/mctlass-dense-gemm/runs/run_001/correctness.json",
+      "copy": "/tmp/kda-v17/docs/evidence/rsi-v17/correctness-mctlass-run_001.json",
+      "sha256": "7a5ac2ae3d419821cbcb12b2b09930e6f1df4fe9091b862f8a64254471796580"
+    },
+    "benchmark-mctlass-run_002.json": {
+      "source": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v17/mctlass-dense-gemm/runs/run_002/benchmark.json",
+      "copy": "/tmp/kda-v17/docs/evidence/rsi-v17/benchmark-mctlass-run_002.json",
+      "sha256": "7a0243994fe3a9b7f2f6290c42fe862a0242feb51bbba7f6bd7a1607bf71c04e"
+    },
+    "correctness-mctlass-run_002.json": {
+      "source": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v17/mctlass-dense-gemm/runs/run_002/correctness.json",
+      "copy": "/tmp/kda-v17/docs/evidence/rsi-v17/correctness-mctlass-run_002.json",
+      "sha256": "6bba52e02efafe9bc5f3701ea1b76a529f3b0343fdf62e5c514132ba17d771f6"
+    },
+    "benchmark-mctlass-run_003.json": {
+      "source": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v17/mctlass-dense-gemm/runs/run_003/benchmark.json",
+      "copy": "/tmp/kda-v17/docs/evidence/rsi-v17/benchmark-mctlass-run_003.json",
+      "sha256": "9508b5de26918383e9fd9f22688b76532cbd53f6a9488fb9b0e4bd38ed81c9c6"
+    },
+    "correctness-mctlass-run_003.json": {
+      "source": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v17/mctlass-dense-gemm/runs/run_003/correctness.json",
+      "copy": "/tmp/kda-v17/docs/evidence/rsi-v17/correctness-mctlass-run_003.json",
+      "sha256": "ad377e027a681ff16f59feb5a2892ef3c21578a52edbfb9dc446178a8f001350"
+    },
+    "duel-mctlass.json": {
+      "source": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v17/mctlass-dense-gemm/runs/run_004/duel.json",
+      "copy": "/tmp/kda-v17/docs/evidence/rsi-v17/duel-mctlass.json",
+      "sha256": "b9d383b79392157ee0a31738858ca71df381fcfa7d22ff185b9435e615d3d5b7"
+    },
+    "benchmark-mcoplib-run_001.json": {
+      "source": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v17/mcoplib-moe-gate/runs/run_001/benchmark.json",
+      "copy": "/tmp/kda-v17/docs/evidence/rsi-v17/benchmark-mcoplib-run_001.json",
+      "sha256": "0953219763737e7d25308d852833577dd6c075b4880e285a7679aedd2c3aaf54"
+    },
+    "correctness-mcoplib-run_001.json": {
+      "source": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v17/mcoplib-moe-gate/runs/run_001/correctness.json",
+      "copy": "/tmp/kda-v17/docs/evidence/rsi-v17/correctness-mcoplib-run_001.json",
+      "sha256": "92e0cfd03be4a772f586215011e540ccdc5f90e3b6a7d40f4c1b0b248289ea30"
+    },
+    "benchmark-mcoplib-run_002.json": {
+      "source": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v17/mcoplib-moe-gate/runs/run_002/benchmark.json",
+      "copy": "/tmp/kda-v17/docs/evidence/rsi-v17/benchmark-mcoplib-run_002.json",
+      "sha256": "ff51c428a8d346145a8daf5fedf46a0cfd7aa8366fc92ceb238554e1dbd714b4"
+    },
+    "correctness-mcoplib-run_002.json": {
+      "source": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v17/mcoplib-moe-gate/runs/run_002/correctness.json",
+      "copy": "/tmp/kda-v17/docs/evidence/rsi-v17/correctness-mcoplib-run_002.json",
+      "sha256": "6d85cae43504e3eefab455077ef7cf7db5d08c80b5d2ef8bb4f6eef722734835"
+    },
+    "benchmark-mcoplib-run_003.json": {
+      "source": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v17/mcoplib-moe-gate/runs/run_003/benchmark.json",
+      "copy": "/tmp/kda-v17/docs/evidence/rsi-v17/benchmark-mcoplib-run_003.json",
+      "sha256": "de7dba016a211797308ca642dcbd13fab2e1a8ca8fa6f13dcf99bcfd19ebe3f9"
+    },
+    "correctness-mcoplib-run_003.json": {
+      "source": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v17/mcoplib-moe-gate/runs/run_003/correctness.json",
+      "copy": "/tmp/kda-v17/docs/evidence/rsi-v17/correctness-mcoplib-run_003.json",
+      "sha256": "dae91fdd07cf5bac595fa614ac1cfc58be7a832a95cb7e2f3c9702ae557239d6"
+    },
+    "duel-mcoplib.json": {
+      "source": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v17/mcoplib-moe-gate/runs/run_005/duel.json",
+      "copy": "/tmp/kda-v17/docs/evidence/rsi-v17/duel-mcoplib.json",
+      "sha256": "ea30538bf9c99d64f5140e3a60f694f21ebfd64a1dce4de58cefb0e1055756c7"
+    },
+    "benchmark-bsparse-run_001.json": {
+      "source": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v17/mcflashinfer-block-sparse-offsets/runs/run_001/benchmark.json",
+      "copy": "/tmp/kda-v17/docs/evidence/rsi-v17/benchmark-bsparse-run_001.json",
+      "sha256": "1b61ed18f80a9f6c0a852f7e828cc2df2280c4d3713d6e2d984e32f423ae640c"
+    },
+    "correctness-bsparse-run_001.json": {
+      "source": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v17/mcflashinfer-block-sparse-offsets/runs/run_001/correctness.json",
+      "copy": "/tmp/kda-v17/docs/evidence/rsi-v17/correctness-bsparse-run_001.json",
+      "sha256": "a0e8b57c0f10d10c65d38545a5dbed6828abcb73749ccb7fdad871de88cde072"
+    },
+    "benchmark-bsparse-run_002.json": {
+      "source": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v17/mcflashinfer-block-sparse-offsets/runs/run_002/benchmark.json",
+      "copy": "/tmp/kda-v17/docs/evidence/rsi-v17/benchmark-bsparse-run_002.json",
+      "sha256": "1593edada371a888f64beb6da9eb3351e41bcf2faf7d3d84a1f5d56591e1c9e9"
+    },
+    "correctness-bsparse-run_002.json": {
+      "source": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v17/mcflashinfer-block-sparse-offsets/runs/run_002/correctness.json",
+      "copy": "/tmp/kda-v17/docs/evidence/rsi-v17/correctness-bsparse-run_002.json",
+      "sha256": "cc5f9c1f929e15259e4bcc4d711f2d018932591a79af90240fde3103d5ad5898"
+    },
+    "duel-bsparse.json": {
+      "source": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v17/mcflashinfer-block-sparse-offsets/runs/run_003/duel.json",
+      "copy": "/tmp/kda-v17/docs/evidence/rsi-v17/duel-bsparse.json",
+      "sha256": "a228b466989917736e8d06f27d849e118ff27a2c9d1458adeceb4e872d22f163"
+    },
+    "benchmark-minp-run_001.json": {
+      "source": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v17/tileops-min-p-mask/runs/run_001/benchmark.json",
+      "copy": "/tmp/kda-v17/docs/evidence/rsi-v17/benchmark-minp-run_001.json",
+      "sha256": "eb9e815b3ef58f53c10ed8164b5161a25fa1c48fa43dec076bf2fff8322871ac"
+    },
+    "correctness-minp-run_001.json": {
+      "source": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v17/tileops-min-p-mask/runs/run_001/correctness.json",
+      "copy": "/tmp/kda-v17/docs/evidence/rsi-v17/correctness-minp-run_001.json",
+      "sha256": "3e1044b90636fe32df6668f9beb4d359b12943eb08a5c6f650cdd8ba0f1fe5ef"
+    },
+    "decisions.jsonl": {
+      "source": "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/campaign-v17/decisions.jsonl",
+      "copy": "/tmp/kda-v17/docs/evidence/rsi-v17/decisions.jsonl",
+      "sha256": "110de3e3f7496f9c92cf8fb76ceb86d5bc423d04d60665c162f74b40403d8fd4"
+    },
+    "experience.jsonl": {
+      "source": "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/campaign-v17/experience.jsonl",
+      "copy": "/tmp/kda-v17/docs/evidence/rsi-v17/experience.jsonl",
+      "sha256": "43c913fd9c8f27fbcb3b04c4a14866a80ff955fea8b1ae9847b4a3d0cb4550ee"
+    },
+    "stage-log.jsonl": {
+      "source": "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/campaign-v17/stage-log.jsonl",
+      "copy": "/tmp/kda-v17/docs/evidence/rsi-v17/stage-log.jsonl",
+      "sha256": "039aff233e9bdbdcb58353cd0677ac90eee6d5519fec55b7f2f851c6d7610a67"
+    },
+    "ledger-bsparse.jsonl": {
+      "source": "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/campaign-v17/ledgers/bsparse.jsonl",
+      "copy": "/tmp/kda-v17/docs/evidence/rsi-v17/ledger-bsparse.jsonl",
+      "sha256": "565296e43c7b831da1bcb13cf5440af01b3671b2d7c03339091e1fde5f613975"
+    },
+    "ledger-mcoplib.jsonl": {
+      "source": "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/campaign-v17/ledgers/mcoplib.jsonl",
+      "copy": "/tmp/kda-v17/docs/evidence/rsi-v17/ledger-mcoplib.jsonl",
+      "sha256": "7d3224fe2358cbe84e0d72ec67e579b7ae48702d729054361a41f19c4112deaf"
+    },
+    "ledger-mctlass.jsonl": {
+      "source": "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/campaign-v17/ledgers/mctlass.jsonl",
+      "copy": "/tmp/kda-v17/docs/evidence/rsi-v17/ledger-mctlass.jsonl",
+      "sha256": "6a34545aac1438c82a7d43a68a7b414778a973f7af32c1f029b4600a7f420422"
+    },
+    "ledger-minp.jsonl": {
+      "source": "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/campaign-v17/ledgers/minp.jsonl",
+      "copy": "/tmp/kda-v17/docs/evidence/rsi-v17/ledger-minp.jsonl",
+      "sha256": "b5587b23e61b6bf951ab1dce6087dcea7effd05e74a382f94f146f5f8375e757"
+    },
+    "package-mctlass-dense-gemm-v14.json": {
+      "source": "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/packages/mctlass-dense-gemm-v14/package.json",
+      "copy": "/tmp/kda-v17/docs/evidence/rsi-v17/package-mctlass-dense-gemm-v14.json",
+      "sha256": "c0a270776ac530f0210860d42b8ea7ff975fefec56203cf1dc52533c1589ccd6"
+    },
+    "task-mctlass-dense-gemm-v14.yaml": {
+      "source": "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/packages/mctlass-dense-gemm-v14/task.yaml",
+      "copy": "/tmp/kda-v17/docs/evidence/rsi-v17/task-mctlass-dense-gemm-v14.yaml",
+      "sha256": "9eb35fff6197895bf501929979f8528fb662d7aef837cfed0b5f42152b3ad35c"
+    },
+    "package-mcoplib-moe-gate-v14.json": {
+      "source": "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/packages/mcoplib-moe-gate-v14/package.json",
+      "copy": "/tmp/kda-v17/docs/evidence/rsi-v17/package-mcoplib-moe-gate-v14.json",
+      "sha256": "203ea46d0ef8d00c0151abfe9e613d5c0a9ec90db6fe3c0e4c6d80c0b81fd407"
+    },
+    "task-mcoplib-moe-gate-v14.yaml": {
+      "source": "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/packages/mcoplib-moe-gate-v14/task.yaml",
+      "copy": "/tmp/kda-v17/docs/evidence/rsi-v17/task-mcoplib-moe-gate-v14.yaml",
+      "sha256": "d158583a6ef8bca255c29ce02c66e560b513e6bc64c05e3cdf5b96163034e302"
+    },
+    "package-mcflashinfer-block-sparse-offsets-v17.json": {
+      "source": "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/packages/mcflashinfer-block-sparse-offsets-v17/package.json",
+      "copy": "/tmp/kda-v17/docs/evidence/rsi-v17/package-mcflashinfer-block-sparse-offsets-v17.json",
+      "sha256": "2b9bd966ce2579e60eb750b89b8159ee7ae522a7ba78bf77704140eda0e43213"
+    },
+    "task-mcflashinfer-block-sparse-offsets-v17.yaml": {
+      "source": "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/packages/mcflashinfer-block-sparse-offsets-v17/task.yaml",
+      "copy": "/tmp/kda-v17/docs/evidence/rsi-v17/task-mcflashinfer-block-sparse-offsets-v17.yaml",
+      "sha256": "f6504c353c3bdd6eb920e6aedb11af1711a06c08d9d4579382dd1bf228af9531"
+    },
+    "package-tileops-min-p-mask-v17.json": {
+      "source": "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/packages/tileops-min-p-mask-v17/package.json",
+      "copy": "/tmp/kda-v17/docs/evidence/rsi-v17/package-tileops-min-p-mask-v17.json",
+      "sha256": "90f24d50a55c5e3db57f35b461d3d1a98fbec514d706c54fa35a1aa1ecf3b617"
+    },
+    "task-tileops-min-p-mask-v17.yaml": {
+      "source": "/mnt2/kezengxiang/inference/kerenl/metax-eval/round-cont-opt/packages/tileops-min-p-mask-v17/task.yaml",
+      "copy": "/tmp/kda-v17/docs/evidence/rsi-v17/task-tileops-min-p-mask-v17.yaml",
+      "sha256": "21a3d9806561eb29b458957283d262ba41e0930a414dd44a2783cbe9660ce258"
+    }
+  },
+  "families": {
+    "mctlass": {
+      "runs": {
+        "run_001": {
+          "candidate_id": "candidate_000",
+          "correctness": true,
+          "benchmark_valid": true,
+          "workloads": {
+            "main": {
+              "baseline_ms": 1.691392,
+              "candidate_ms": 1.6894719999999999,
+              "speedup": 1.0011364497310402,
+              "aa_pct": 0.14552189443046704,
+              "clock_before_mhz": 1125.0,
+              "clock_after_mhz": 1125.0
+            },
+            "guard_128": {
+              "baseline_ms": 0.026686,
+              "candidate_ms": 0.026658,
+              "speedup": 1.0010503413609424,
+              "aa_pct": 0.06750928252634569,
+              "clock_before_mhz": 1125.0,
+              "clock_after_mhz": 1125.0
+            },
+            "guard_160": {
+              "baseline_ms": 0.036135,
+              "candidate_ms": 0.036118,
+              "speedup": 1.0004706794396148,
+              "aa_pct": 0.05123802138149447,
+              "clock_before_mhz": 1125.0,
+              "clock_after_mhz": 1125.0
+            },
+            "guard_256": {
+              "baseline_ms": 0.036134,
+              "candidate_ms": 0.036096,
+              "speedup": 1.0010527482269502,
+              "aa_pct": 0.07334320468289635,
+              "clock_before_mhz": 1125.0,
+              "clock_after_mhz": 1125.0
+            },
+            "guard_512": {
+              "baseline_ms": 0.043292,
+              "candidate_ms": 0.043268,
+              "speedup": 1.0005546824443006,
+              "aa_pct": 0.039281835617077654,
+              "clock_before_mhz": 1125.0,
+              "clock_after_mhz": 1125.0
+            },
+            "guard_1024": {
+              "baseline_ms": 0.06636600000000001,
+              "candidate_ms": 0.066138,
+              "speedup": 1.0034473373854669,
+              "aa_pct": 0.010583130490005033,
+              "clock_before_mhz": 1125.0,
+              "clock_after_mhz": 1125.0
+            },
+            "held_out_768": {
+              "baseline_ms": 0.054154,
+              "candidate_ms": 0.054543999999999995,
+              "speedup": 0.9928498093282488,
+              "aa_pct": 0.07564575645756522,
+              "clock_before_mhz": 1125.0,
+              "clock_after_mhz": 1125.0
+            }
+          }
+        },
+        "run_002": {
+          "candidate_id": "candidate_001",
+          "correctness": true,
+          "benchmark_valid": true,
+          "workloads": {
+            "main": {
+              "baseline_ms": 1.669984,
+              "candidate_ms": 0.933344,
+              "speedup": 1.7892481228785957,
+              "aa_pct": 0.09872614517534295,
+              "clock_before_mhz": 1125.0,
+              "clock_after_mhz": 1125.0
+            },
+            "guard_128": {
+              "baseline_ms": 0.026666000000000002,
+              "candidate_ms": 0.015411000000000001,
+              "speedup": 1.730322496917786,
+              "aa_pct": 0.04405781885674642,
+              "clock_before_mhz": 1125.0,
+              "clock_after_mhz": 1125.0
+            },
+            "guard_160": {
+              "baseline_ms": 0.036217,
+              "candidate_ms": 0.025042,
+              "speedup": 1.4462502994968454,
+              "aa_pct": 0.059344723840004665,
+              "clock_before_mhz": 1125.0,
+              "clock_after_mhz": 1125.0
+            },
+            "guard_256": {
+              "baseline_ms": 0.036233,
+              "candidate_ms": 0.028880000000000003,
+              "speedup": 1.2546052631578946,
+              "aa_pct": 0.2602901367390942,
+              "clock_before_mhz": 1125.0,
+              "clock_after_mhz": 1125.0
+            },
+            "guard_512": {
+              "baseline_ms": 0.043171,
+              "candidate_ms": 0.037787,
+              "speedup": 1.1424828644772012,
+              "aa_pct": 0.0688295013832052,
+              "clock_before_mhz": 1125.0,
+              "clock_after_mhz": 1125.0
+            },
+            "guard_1024": {
+              "baseline_ms": 0.066038,
+              "candidate_ms": 0.05133,
+              "speedup": 1.286538086888759,
+              "aa_pct": 0.10459458230380747,
+              "clock_before_mhz": 1125.0,
+              "clock_after_mhz": 1125.0
+            },
+            "held_out_768": {
+              "baseline_ms": 0.054428,
+              "candidate_ms": 0.044842,
+              "speedup": 1.2137728022835734,
+              "aa_pct": 0.031224171181909455,
+              "clock_before_mhz": 1125.0,
+              "clock_after_mhz": 1125.0
+            }
+          }
+        },
+        "run_003": {
+          "candidate_id": "candidate_002",
+          "correctness": true,
+          "benchmark_valid": true,
+          "workloads": {
+            "main": {
+              "baseline_ms": 1.6947839999999998,
+              "candidate_ms": 1.484544,
+              "speedup": 1.1416192446973614,
+              "aa_pct": 0.25790921595597593,
+              "clock_before_mhz": 1125.0,
+              "clock_after_mhz": 1125.0
+            },
+            "guard_128": {
+              "baseline_ms": 0.0267015,
+              "candidate_ms": 0.0153515,
+              "speedup": 1.7393414324333125,
+              "aa_pct": 0.06276111433762832,
+              "clock_before_mhz": 1125.0,
+              "clock_after_mhz": 1125.0
+            },
+            "guard_160": {
+              "baseline_ms": 0.03629,
+              "candidate_ms": 0.024688,
+              "speedup": 1.4699449125081012,
+              "aa_pct": 0.07892340382474883,
+              "clock_before_mhz": 1125.0,
+              "clock_after_mhz": 1125.0
+            },
+            "guard_256": {
+              "baseline_ms": 0.036338999999999996,
+              "candidate_ms": 0.024687,
+              "speedup": 1.4719893061125287,
+              "aa_pct": 0.09722306617245824,
+              "clock_before_mhz": 1125.0,
+              "clock_after_mhz": 1125.0
+            },
+            "guard_512": {
+              "baseline_ms": 0.04333,
+              "candidate_ms": 0.031651,
+              "speedup": 1.368993080787337,
+              "aa_pct": 0.018951657480348327,
+              "clock_before_mhz": 1125.0,
+              "clock_after_mhz": 1125.0
+            },
+            "guard_1024": {
+              "baseline_ms": 0.06647,
+              "candidate_ms": 0.0507,
+              "speedup": 1.3110453648915188,
+              "aa_pct": 0.039125396897055076,
+              "clock_before_mhz": 1125.0,
+              "clock_after_mhz": 1125.0
+            },
+            "held_out_768": {
+              "baseline_ms": 0.054546,
+              "candidate_ms": 0.041216,
+              "speedup": 1.3234180900621118,
+              "aa_pct": 0.04123011253396314,
+              "clock_before_mhz": 1125.0,
+              "clock_after_mhz": 1125.0
+            }
+          }
+        }
+      },
+      "duel": {
+        "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v17/mctlass-dense-gemm/runs/run_004/duel.json",
+        "sha256": "b9d383b79392157ee0a31738858ca71df381fcfa7d22ff185b9435e615d3d5b7",
+        "incumbent_id": "candidate_000",
+        "candidate_id": "candidate_001",
+        "same_binary": true,
+        "clock_before_mhz": 428.0,
+        "clock_after_mhz": 1066.0,
+        "summary": {
+          "wins": 4,
+          "regressions": 1,
+          "broken_fraction": 0.16666666666666666,
+          "weighted_delta_pct": 18.801965642530302,
+          "decision": "candidate"
+        },
+        "workloads": {
+          "main": {
+            "incumbent_ms": 1.491072,
+            "candidate_ms": 0.934176,
+            "speedup": 1.596136060014387,
+            "delta_pct": 37.34869945918105,
+            "aa_pct": 0.03080029431392628,
+            "winner": "candidate"
+          },
+          "guard_128": {
+            "incumbent_ms": 0.0256325,
+            "candidate_ms": 0.0154815,
+            "speedup": 1.655685818557633,
+            "delta_pct": 39.60206768750609,
+            "aa_pct": 0.05951567896658183,
+            "winner": "candidate"
+          },
+          "guard_160": {
+            "incumbent_ms": 0.029547999999999998,
+            "candidate_ms": 0.025062,
+            "speedup": 1.17899608969755,
+            "delta_pct": 15.182076621091097,
+            "aa_pct": 0.08115510769960421,
+            "winner": "candidate"
+          },
+          "guard_256": {
+            "incumbent_ms": 0.02963,
+            "candidate_ms": 0.028846,
+            "speedup": 1.0271788116203286,
+            "delta_pct": 2.645966925413432,
+            "aa_pct": 0.10129830662997108,
+            "winner": "tie"
+          },
+          "guard_512": {
+            "incumbent_ms": 0.036139000000000004,
+            "candidate_ms": 0.037968,
+            "speedup": 0.9518278550358197,
+            "delta_pct": -5.06101441655828,
+            "aa_pct": 0.06182746191691901,
+            "winner": "incumbent"
+          },
+          "guard_1024": {
+            "incumbent_ms": 0.053896,
+            "candidate_ms": 0.051368,
+            "speedup": 1.0492135181435913,
+            "delta_pct": 4.690515066053144,
+            "aa_pct": 0.1593966254568202,
+            "winner": "candidate"
+          },
+          "held_out_768": {
+            "incumbent_ms": 0.04302,
+            "candidate_ms": 0.044986,
+            "speedup": 0.9562975147823768,
+            "delta_pct": -4.569967456996735,
+            "aa_pct": 0.17907809665567154,
+            "winner": "incumbent"
+          }
+        }
+      }
+    },
+    "mcoplib": {
+      "runs": {
+        "run_001": {
+          "candidate_id": "candidate_000",
+          "correctness": true,
+          "benchmark_valid": true,
+          "workloads": {
+            "main": {
+              "baseline_ms": 0.12098800018429756,
+              "candidate_ms": 0.12098400294780731,
+              "speedup": 1.000033039380355,
+              "aa_pct": 0.006607876070985341,
+              "clock_before_mhz": 1125.0,
+              "clock_after_mhz": 1125.0
+            },
+            "guard_e256_fp16": {
+              "baseline_ms": 0.008273249957710505,
+              "candidate_ms": 0.00823324965313077,
+              "speedup": 1.004858385967262,
+              "aa_pct": 0.018223742765366424,
+              "clock_before_mhz": 1125.0,
+              "clock_after_mhz": 1125.0
+            },
+            "guard_e320": {
+              "baseline_ms": 0.010404500178992748,
+              "candidate_ms": 0.010238000191748142,
+              "speedup": 1.0162629404303787,
+              "aa_pct": 0.0096085997101647,
+              "clock_before_mhz": 1125.0,
+              "clock_after_mhz": 1125.0
+            },
+            "guard_e384": {
+              "baseline_ms": 0.009481499902904034,
+              "candidate_ms": 0.009491500444710255,
+              "speedup": 0.9989463687154126,
+              "aa_pct": 0.015825755193543678,
+              "clock_before_mhz": 1125.0,
+              "clock_after_mhz": 1125.0
+            },
+            "guard_e448": {
+              "baseline_ms": 0.010645000264048576,
+              "candidate_ms": 0.010676000267267227,
+              "speedup": 0.9970962905168055,
+              "aa_pct": 0.023484308387122788,
+              "clock_before_mhz": 1125.0,
+              "clock_after_mhz": 1125.0
+            }
+          }
+        },
+        "run_002": {
+          "candidate_id": "candidate_001",
+          "correctness": true,
+          "benchmark_valid": true,
+          "workloads": {
+            "main": {
+              "baseline_ms": 0.12102799862623215,
+              "candidate_ms": 0.12128400057554245,
+              "speedup": 0.9978892356114948,
+              "aa_pct": 0.009896838209000336,
+              "clock_before_mhz": 1125.0,
+              "clock_after_mhz": 1125.0
+            },
+            "guard_e256_fp16": {
+              "baseline_ms": 0.008309750352054834,
+              "candidate_ms": 0.008350499905645847,
+              "speedup": 0.9951201060952696,
+              "aa_pct": 0.02105779147810738,
+              "clock_before_mhz": 1125.0,
+              "clock_after_mhz": 1125.0
+            },
+            "guard_e320": {
+              "baseline_ms": 0.010458500124514103,
+              "candidate_ms": 0.010451500304043293,
+              "speedup": 1.0006697431246403,
+              "aa_pct": 0.033463143259471195,
+              "clock_before_mhz": 1125.0,
+              "clock_after_mhz": 1125.0
+            },
+            "guard_e384": {
+              "baseline_ms": 0.009534499607980251,
+              "candidate_ms": 0.009537500329315662,
+              "speedup": 0.9996853765418819,
+              "aa_pct": 0.01310889575332208,
+              "clock_before_mhz": 1125.0,
+              "clock_after_mhz": 1125.0
+            },
+            "guard_e448": {
+              "baseline_ms": 0.010704999789595604,
+              "candidate_ms": 0.010883999988436699,
+              "speedup": 0.9835538222132243,
+              "aa_pct": 0.03675394812887589,
+              "clock_before_mhz": 1125.0,
+              "clock_after_mhz": 1125.0
+            }
+          }
+        },
+        "run_003": {
+          "candidate_id": "candidate_002",
+          "correctness": true,
+          "benchmark_valid": true,
+          "workloads": {
+            "main": {
+              "baseline_ms": 0.12093199789524078,
+              "candidate_ms": 0.10897599905729294,
+              "speedup": 1.1097122205015264,
+              "aa_pct": 0.0033084393296967107,
+              "clock_before_mhz": 1125.0,
+              "clock_after_mhz": 1125.0
+            },
+            "guard_e256_fp16": {
+              "baseline_ms": 0.008205000311136246,
+              "candidate_ms": 0.007345499936491251,
+              "speedup": 1.117010466554514,
+              "aa_pct": 0.013617514202657333,
+              "clock_before_mhz": 1125.0,
+              "clock_after_mhz": 1125.0
+            },
+            "guard_e320": {
+              "baseline_ms": 0.010347999632358551,
+              "candidate_ms": 0.010126999579370022,
+              "speedup": 1.02182285594627,
+              "aa_pct": 0.009876967381083901,
+              "clock_before_mhz": 1125.0,
+              "clock_after_mhz": 1125.0
+            },
+            "guard_e384": {
+              "baseline_ms": 0.00941499974578619,
+              "candidate_ms": 0.00943575007840991,
+              "speedup": 0.9978008814931206,
+              "aa_pct": 0.010601101715046468,
+              "clock_before_mhz": 1125.0,
+              "clock_after_mhz": 1125.0
+            },
+            "guard_e448": {
+              "baseline_ms": 0.010586000047624111,
+              "candidate_ms": 0.010595000348985195,
+              "speedup": 0.9991505142930981,
+              "aa_pct": 0.0141706739552383,
+              "clock_before_mhz": 1125.0,
+              "clock_after_mhz": 1125.0
+            }
+          }
+        }
+      },
+      "duel": {
+        "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v17/mcoplib-moe-gate/runs/run_005/duel.json",
+        "sha256": "ea30538bf9c99d64f5140e3a60f694f21ebfd64a1dce4de58cefb0e1055756c7",
+        "incumbent_id": "candidate_000",
+        "candidate_id": "candidate_002",
+        "same_binary": false,
+        "clock_before_mhz": 428.0,
+        "clock_after_mhz": 1125.0,
+        "summary": {
+          "wins": 2,
+          "regressions": 0,
+          "broken_fraction": 0.0,
+          "weighted_delta_pct": 5.5889704497939805,
+          "decision": "candidate"
+        },
+        "workloads": {
+          "main": {
+            "incumbent_ms": 0.12093199789524078,
+            "candidate_ms": 0.1089399978518486,
+            "speedup": 1.110078945106099,
+            "delta_pct": 9.91631681615021,
+            "aa_pct": 0.01101507338070462,
+            "winner": "candidate"
+          },
+          "guard_e256_fp16": {
+            "incumbent_ms": 0.00821550004184246,
+            "candidate_ms": 0.007359500043094158,
+            "speedup": 1.1163122486223145,
+            "delta_pct": 10.419329248233202,
+            "aa_pct": 0.00912886301329685,
+            "winner": "candidate"
+          },
+          "guard_e320": {
+            "incumbent_ms": 0.010217499919235706,
+            "candidate_ms": 0.010129500180482864,
+            "speedup": 1.008687470969436,
+            "delta_pct": 0.861264883273173,
+            "aa_pct": 0.00247086982386735,
+            "winner": "tie"
+          },
+          "guard_e384": {
+            "incumbent_ms": 0.00948124984279275,
+            "candidate_ms": 0.009437999688088894,
+            "speedup": 1.004582555216487,
+            "delta_pct": 0.45616511979939517,
+            "aa_pct": 0.014573812213947157,
+            "winner": "tie"
+          },
+          "guard_e448": {
+            "incumbent_ms": 0.010805999860167503,
+            "candidate_ms": 0.010590500198304653,
+            "speedup": 1.020348393166297,
+            "delta_pct": 1.9942593434339517,
+            "aa_pct": 0.03304685979645949,
+            "winner": "tie"
+          }
+        }
+      }
+    },
+    "bsparse": {
+      "runs": {
+        "run_001": {
+          "candidate_id": "candidate_001",
+          "correctness": true,
+          "benchmark_valid": true,
+          "workloads": {
+            "main": {
+              "baseline_ms": 0.0157955,
+              "candidate_ms": 0.013107500000000001,
+              "speedup": 1.2050734312416556,
+              "aa_pct": 0.41279832982746845,
+              "clock_before_mhz": 1125.0,
+              "clock_after_mhz": 1125.0
+            },
+            "large": {
+              "baseline_ms": 0.010395999999999999,
+              "candidate_ms": 0.0156,
+              "speedup": 0.6664102564102564,
+              "aa_pct": 1.295859979804792,
+              "clock_before_mhz": 1125.0,
+              "clock_after_mhz": 1125.0
+            },
+            "mixed": {
+              "baseline_ms": 0.01086,
+              "candidate_ms": 0.015578499999999999,
+              "speedup": 0.6971146130885516,
+              "aa_pct": 0.5358747272493747,
+              "clock_before_mhz": 1125.0,
+              "clock_after_mhz": 1125.0
+            },
+            "block24": {
+              "baseline_ms": 0.00917175,
+              "candidate_ms": 0.01188525,
+              "speedup": 0.7716918028648955,
+              "aa_pct": 0.3242304613840008,
+              "clock_before_mhz": 1125.0,
+              "clock_after_mhz": 1125.0
+            },
+            "batch1": {
+              "baseline_ms": 0.045273,
+              "candidate_ms": 0.0133735,
+              "speedup": 3.385276853478895,
+              "aa_pct": 0.27774403374892787,
+              "clock_before_mhz": 1125.0,
+              "clock_after_mhz": 1125.0
+            }
+          }
+        },
+        "run_002": {
+          "candidate_id": "candidate_002",
+          "correctness": true,
+          "benchmark_valid": true,
+          "workloads": {
+            "main": {
+              "baseline_ms": 0.0148575,
+              "candidate_ms": 0.00718075,
+              "speedup": 2.0690735647390595,
+              "aa_pct": 0.13586956521738358,
+              "clock_before_mhz": 1125.0,
+              "clock_after_mhz": 1125.0
+            },
+            "large": {
+              "baseline_ms": 0.0081915,
+              "candidate_ms": 0.00718675,
+              "speedup": 1.1398058927888128,
+              "aa_pct": 0.34553404886401573,
+              "clock_before_mhz": 1125.0,
+              "clock_after_mhz": 1125.0
+            },
+            "mixed": {
+              "baseline_ms": 0.009642000000000001,
+              "candidate_ms": 0.0062457499999999996,
+              "speedup": 1.543769763439139,
+              "aa_pct": 0.48837840282174305,
+              "clock_before_mhz": 1125.0,
+              "clock_after_mhz": 1125.0
+            },
+            "block24": {
+              "baseline_ms": 0.00822025,
+              "candidate_ms": 0.00496975,
+              "speedup": 1.6540570451229941,
+              "aa_pct": 0.20186076160697564,
+              "clock_before_mhz": 1125.0,
+              "clock_after_mhz": 1125.0
+            },
+            "batch1": {
+              "baseline_ms": 0.0451162490234375,
+              "candidate_ms": 0.00558625,
+              "speedup": 8.0763032487693,
+              "aa_pct": 0.09178008595989162,
+              "clock_before_mhz": 1125.0,
+              "clock_after_mhz": 1125.0
+            }
+          }
+        }
+      },
+      "duel": {
+        "path": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v17/mcflashinfer-block-sparse-offsets/runs/run_003/duel.json",
+        "sha256": "a228b466989917736e8d06f27d849e118ff27a2c9d1458adeceb4e872d22f163",
+        "incumbent_id": "candidate_001",
+        "candidate_id": "candidate_002",
+        "same_binary": true,
+        "clock_before_mhz": 1125.0,
+        "clock_after_mhz": 1125.0,
+        "summary": {
+          "wins": 5,
+          "regressions": 0,
+          "broken_fraction": 0.0,
+          "weighted_delta_pct": 27.97329353002602,
+          "decision": "candidate"
+        },
+        "workloads": {
+          "main": {
+            "incumbent_ms": 0.013279,
+            "candidate_ms": 0.011636,
+            "speedup": 1.1411997249914059,
+            "delta_pct": 12.372919647563812,
+            "aa_pct": 0.28643036161832836,
+            "winner": "candidate"
+          },
+          "large": {
+            "incumbent_ms": 0.0156595,
+            "candidate_ms": 0.011619500000000001,
+            "speedup": 1.3476913808683677,
+            "delta_pct": 25.799035729110116,
+            "aa_pct": 0.18302004607799738,
+            "winner": "candidate"
+          },
+          "mixed": {
+            "incumbent_ms": 0.0154475,
+            "candidate_ms": 0.009662500000000001,
+            "speedup": 1.5987063389391978,
+            "delta_pct": 37.44942547337756,
+            "aa_pct": 0.022657021249039566,
+            "winner": "candidate"
+          },
+          "block24": {
+            "incumbent_ms": 0.011761750000000001,
+            "candidate_ms": 0.006909,
+            "speedup": 1.7023809523809526,
+            "delta_pct": 41.25874125874127,
+            "aa_pct": 0.11769179235547877,
+            "winner": "candidate"
+          },
+          "batch1": {
+            "incumbent_ms": 0.013364000000000001,
+            "candidate_ms": 0.00797275,
+            "speedup": 1.6762095889122322,
+            "delta_pct": 40.34158934450763,
+            "aa_pct": 0.10987976014817935,
+            "winner": "candidate"
+          }
+        }
+      }
+    }
+  },
+  "test": {
+    "package_id": "tileops-min-p-mask-v17",
+    "candidate_id": "candidate_001",
+    "correctness": true,
+    "workloads": {
+      "main": {
+        "baseline_ms": 0.247104,
+        "candidate_ms": 0.17180800000000002,
+        "speedup": 1.4382566585956416,
+        "aa_pct": 0.3111503274044525
+      },
+      "bf16": {
+        "baseline_ms": 0.072232,
+        "candidate_ms": 0.04603,
+        "speedup": 1.5692374538344558,
+        "aa_pct": 0.08689040947105209
+      },
+      "small": {
+        "baseline_ms": 0.0191365,
+        "candidate_ms": 0.0364275,
+        "speedup": 0.5253311371903095,
+        "aa_pct": 0.16605214298790472
+      },
+      "large_batch": {
+        "baseline_ms": 0.170192,
+        "candidate_ms": 0.194968,
+        "speedup": 0.8729227360387346,
+        "aa_pct": 0.08407497026616806
+      },
+      "fp32": {
+        "baseline_ms": 0.13304,
+        "candidate_ms": 0.075626,
+        "speedup": 1.7591833496416576,
+        "aa_pct": 0.06689868232148122
+      }
+    }
+  }
+}

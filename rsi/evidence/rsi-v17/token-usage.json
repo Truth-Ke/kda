@@ -1,0 +1,11 @@
+{
+  "campaign_id": "rsi-v17-continuous",
+  "measured_at": "2026-12-05T22:39:13.574141+00:00",
+  "assistant_messages": 602,
+  "input_tokens": 258302350,
+  "output_tokens": 341196,
+  "total_tokens": 258643546,
+  "source": "claude-code session transcript 072ad3dc-4be1-476e-967a-3e6a4f9097c8.jsonl",
+  "per_stage": "not_instrumented",
+  "reason": "per-stage counts are not instrumented; the total is the deduplicated assistant-message usage in this session"
+}

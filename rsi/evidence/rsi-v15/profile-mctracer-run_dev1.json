@@ -1,0 +1,24 @@
+{
+  "tool": "mctracer",
+  "status": "failed",
+  "returncode": 124,
+  "message": "mcTracer did not finish within 60 s; its RPC endpoint or counter access may be unavailable",
+  "tool_version": "3.8.2",
+  "timeout_s": 60.0,
+  "output_dir": "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v15/mcflashinfer-block-sparse-offsets/runs/run_dev1/profile",
+  "command": [
+    "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v15/mcflashinfer-block-sparse-offsets/runs/run_dev1/build/runner",
+    "check",
+    "candidate",
+    "8",
+    "16384",
+    "16",
+    "1024",
+    "16",
+    "0",
+    "/mnt2/kezengxiang/inference/kerenl/metax-tasks/v15/mcflashinfer-block-sparse-offsets/runs/run_dev1/profile/check",
+    "main"
+  ],
+  "cwd": null,
+  "device": 1
+}
