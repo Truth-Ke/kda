@@ -18,15 +18,32 @@ the change.
 - Backend changes must keep `PATH`, `LD_LIBRARY_PATH`, `MACA_PATH`, `CUCC_PATH`
   and `CUDA_PATH` merge-safe and must not fabricate profiling evidence.
 
+## Commit shape
+
+History after the MetaX baseline (`56a12a2`) has two segments: `core:` commits
+change operator functionality, then `rsi:` commits add the evaluation harness,
+its tests and its records. Keep the segments in that order: `core:` first,
+then `rsi:`. Spend each commit on a functional change and fold a structural
+move into the commit that needs it.
+
+- `core:` — `scripts/`, `platforms/`, `prompts/`, `tests/`, operator docs.
+- `rsi:` — `rsi/`, the RSI tests, and campaign records under `rsi/docs` /
+  `rsi/evidence`; raw campaign evidence may instead live in the external
+  `metax-eval` repository.
+
+Keep one meaning per commit: the code, its tests and its documentation land
+together. The pre-rewrite history remains at `archive/v26-full-history`.
+
 ## Validation
 
-Run the unit tests before opening a pull request:
+Run the full suite before opening a pull request:
 
 ```bash
-python3 -m unittest discover -s tests
+python3 -m pytest -q
 ```
 
-A backend change should also be validated on a real MetaX environment with
+It collects `tests/`, `platforms/tests/` and `rsi/tests/`. A backend change
+should also be validated on a real MetaX environment with
 `python3 scripts/kda.py probe --platform metax --output <path>` and, when
 relevant, one `run`/`profile` invocation. Record the environment in the pull
 request description.
